@@ -10,3 +10,4 @@ title: Definition of Done
 - De applicatie werkt zonder fouten bij normaal gebruik.
 - Veranderingen aan de UX/UI van de applicatie zijn waar nodig opgesteld volgens het Think-Make-Check (TMC) principe en daar is ook documentatie van.
 - De applicatie dient zowel op mobiele- als desktop-apparaten gebruikt te kunnen worden.
+- De code is beoordeeld volgens het afgesproken proces.
