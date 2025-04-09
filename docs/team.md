@@ -13,5 +13,5 @@ Kenzo: Het maken van de game ging goed. Ik heb geleerd hoe je een game maakt met
 _Reflecteer heel kort op hoe The Game je afging. Wat heb je geleerd? Waar heb je nog moeite mee wat je voor je gevoel wel zou moeten kunnen?_
 
 ### Project: Webshop
-Kenzo: Ik hoop te kunnen zeggen aan het einde van dit project over mijn ontwikkeling dat ik genoeg ben ontwikkeld dat ik geslaagd ben voor dit jaar. Ik wil dit gaan bereiken door hard te werken aan de leeruitkomsten. Ik heb daar voor nodig wat hulp met het krijgen van feedback en goed bewijs bedenken voor leeruitkomsten waar ik nog weinig over weet en/of snap.
+Kenzo: Ik hoop te kunnen zeggen aan het einde van dit project dat over mijn ontwikkeling dat ik genoeg ben ontwikkeld dat ik geslaagd ben voor dit jaar. Ik wil dit gaan bereiken door hard te werken aan de leeruitkomsten. Ik heb daar voor nodig wat hulp met het krijgen van feedback en hulp met het bedenken van goed bewijs voor leeruitkomsten waar ik nog weinig over weet en/of snap.
 _Beschrijf wat je hoopt te kunnen zeggen over je ontwikkeling aan het eind van dit project. Hoe wil je dat gaan bereiken? Wat is daarvoor nodig?_
