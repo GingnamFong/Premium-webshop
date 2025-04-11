@@ -3,7 +3,12 @@ title: Samenwerkingscontract
 ---
 # Samenwerkingscontract
 
-> Dit samenwerkingscontract beschrijft de afspraken tussen de projectleden van [PROJECTNAAM], opgesteld op [DATUM].
+> Dit samenwerkingscontract beschrijft de afspraken tussen de projectleden van RETRO ENTERTAINERS, opgesteld op Vri 11 Apr.
+
+punten om te verwerken
+- Mergen naar dev branch dag voor sprint review; niks aanraken, niks toevoegen. mocht er wat toegevoegd worden altijd vragen aan teamleden.
+- duidelijke comments toevoegen in code voor uitleg `// documentaar`
+- Voor het mergen moet een ander teamlid de code reviewen en kijken of het voldoet aan de eisen die we hebben als team.
 
 ---
 
@@ -21,7 +26,7 @@ title: Samenwerkingscontract
 
 We streven ernaar om gezamenlijk het volgende projectresultaat te behalen:
 
-> _[Omschrijf het eindproduct of het doel van het project duidelijk en concreet.]_
+> Een webshop leveren voor onze game; Escape The Lab. De webshop moet een (nep)betalingssysteem hebben, een registratie- en inlogmodel, ... . Verder werken wij met een Product Owner.  
 
 ---
 
