@@ -77,4 +77,4 @@ Ref: cart.user_id > user.id
 Ref: cart_product.cart_id > cart.id
 Ref: cart_product.product_id > product.id
 ```
-![alt text](https://file%2B.vscode-resource.vscode-cdn.net/var/folders/gh/clpv743s0xnbhrbtctdp6z8m0000gn/T/TemporaryItems/NSIRD_screencaptureui_DQobxs/Screenshot%202025-04-24%20at%2010.34.45.png?version%3D1745483687639)
+https://dbdiagram.io/d/EERD-Premium-Webshop-6807a4861ca52373f5e6f967
