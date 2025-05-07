@@ -24,7 +24,7 @@ In dit document zie je een aantal maatschappelijke en ethische aspecten/dilemma'
 
 2. Gokken en microtransacties – Moeten loot boxen en in-game aankopen anders worden gereguleerd?
 
-3. Cultuursensitiviteit – Moeten webshops rekening houden met games die controversiële of discriminerende thema’s hebben?
+3. Cultuursensitiviteit – Moeten webshops rekening houden met games die discriminerende thema’s hebben?
 
 4. Misleidende advertenties - Laten we game-publishers gebruik maken misleidende of vage marketing, zoals het tonen van gameplay dat niet lijkt op het daadwerkelijke product?
 
@@ -33,6 +33,34 @@ In dit document zie je een aantal maatschappelijke en ethische aspecten/dilemma'
 6. Controversiële games - Laten we bepaalde games in onze webshop staan die bepaalde controversiële onderwerpen bevatten en/of gemaakte zijn door een controversieel persoon?
 
 ### Onze mening
+
+#### Maatschappelijke kwesties:
+
+1. 
+
+2. 
+
+3. 
+
+4. 
+
+5. 
+
+6. 
+
+#### Ethische kwesties:
+
+1. 
+
+2. 
+
+3. 
+
+4. 
+
+5. 
+
+6. 
 
 ### Wat gaan we eraan doen?
 
