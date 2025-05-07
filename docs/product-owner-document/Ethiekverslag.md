@@ -71,7 +71,7 @@ Ik vindt van niet, dit is oneerlijk voor sommige games. Ik vindt dat iedere game
 
 #### Kenzo:
 
-1. Ik vind dat als iemand een AAA-titel wilt kopen en vind het te duur zou die persoon zelf moeten sparen of een andere game kopen. We kun je punten ruilen voor kortingen bij bepaalde games, zelfs AAA-titels, maar dan moet het gelden voor iedereen en niet alleen lage inkomen groepen.
+1. Ik vind dat als iemand een AAA-titel wilt kopen en vind het te duur zou die persoon zelf moeten sparen of een andere game kopen. Wel kun je punten ruilen voor kortingen bij bepaalde games, zelfs AAA-titels, maar dan moet het gelden voor iedereen en niet alleen lage inkomen groepen.
 
 2. Ik vind dat we het wel moeten doen, omdat die ontwikkelaars normaal een klein budget hebben en kunnen moeilijk hun game adverteren daarmee. Daarvoor denk ik om misschien een betaalbare advertentie plekken te geven op onze website door ze iets hoger in de lijst zetten dan normaal, zodat meer mensen de game kunnen tegen komen en kunnen die ontwikkelaars meer geld uiteindelijk krijgen, waardoor zij meer games kunnen maken. 
 
@@ -129,5 +129,29 @@ Ik vindt dat, maakt niet uit welke regio de gebruiker is, de prijs voor iedereen
 
 ### Wat gaan we eraan doen?
 
+Maatschappelijke kwesties:
 
+1. We doen er niks aan.
+
+2. We doen er iets aan. We maken het makkelijk om een game toe te voegen aan onze webshop, ze moeten dan contact zoeken met ons om de game op de webshop te doen.
+
+3. We doen er niks aan.
+
+4. We doen er niks aan.
+
+5. We doen er iets aan. We bekijken de game en checken voor controversiële en discriminerende topics en als ze dat bevatten dan zetten we een waarschuwing bij de game-omschrijving.
+
+6. We doen er niks aan.
+
+Ethische kwesties:
+
+1. We doen er iets aan. We bekijken de game en checken voor Geweld en expliciete content en als ze dat bevatten dan zetten we een waarschuwing bij de game-omschrijving en een pegi-rating.
+
+2. We doen er iets aan. Games mogen geen lootboxes, maar in-game purchases zijn ok.
+
+3. We doen er iets aan. Als we een game reviewen kijken we of het vergelijkbaar is met de marketing.
+
+4. We doen er niks aan.
+
+5. We doen er iets aan. We veranderen de prijs gebaseerd op modale inkomen van een land/regio.
 
