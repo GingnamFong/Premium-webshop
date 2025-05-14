@@ -1,23 +1,14 @@
 import { Router } from "express";
 import { WelcomeController } from "./controllers/WelcomeController";
 import { requireValidSessionMiddleware, sessionMiddleware } from "./middleware/sessionMiddleware";
-import { DatabaseService } from "./services/DatabaseService";
-
-//TODO: Voeg datbase service toe, call m in route
 
 // Create a router
 export const router: Router = Router();
-
-const databaseService: DatabaseService = new DatabaseService();
-const connection = await databaseService.openConnection();
-const result = await databaseService.query(connection, "SELECT * FROM product");
 
 // Setup endpoints
 router.get("/", (_, res) => {
     res.send("Welcome to the API!");
 });
-
-
 
 // Forward endpoints to other routers
 const welcomeController: WelcomeController = new WelcomeController();

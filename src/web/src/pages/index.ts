@@ -1,15 +1,25 @@
 import "@web/components/NavigationComponent";
 import "@web/components/WelcomeComponent";
+import "@web/components/HomepageComponent";
+import "@web/components/FooterComponent";
 import { WebshopEvent } from "@web/enums/WebshopEvent";
-
 import { html } from "@web/helpers/webComponents";
 import { WebshopEventService } from "@web/services/WebshopEventService";
+import { bootstrapSheetPromise } from "@web/components/BootstrapSheetLoader";
+
+interface ShadowRootWithAdopted extends ShadowRoot {
+    adoptedStyleSheets: CSSStyleSheet[];
+}
 
 export class IndexPageComponent extends HTMLElement {
     private _webshopEventService: WebshopEventService = new WebshopEventService();
 
-    public connectedCallback(): void {
+    public async connectedCallback(): Promise<void> {
         this.attachShadow({ mode: "open" });
+
+        const root: ShadowRootWithAdopted = this.shadowRoot as ShadowRootWithAdopted;
+        const sheet: CSSStyleSheet = await bootstrapSheetPromise;
+        root.adoptedStyleSheets = [...root.adoptedStyleSheets, sheet];
 
         // NOTE: This is just an example event, remove it!
         this._webshopEventService.addEventListener<string>(WebshopEvent.Welcome, message => {
@@ -27,14 +37,8 @@ export class IndexPageComponent extends HTMLElement {
         const element: HTMLElement = html`
             <div>
                 <webshop-navigation></webshop-navigation>
-
-                <div>
-                    <h1>
-                        Welkom bij de LucaStars Webshop!
-                    </h1>
-
-                    <webshop-welcome></webshop-welcome>
-                </div>
+                <webshop-homepage></webshop-homepage>
+                <webshop-footer></webshop-footer>
             </div>
         `;
 
