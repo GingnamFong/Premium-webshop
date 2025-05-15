@@ -17,6 +17,7 @@ export class NavigationComponent extends HTMLElement {
                 <a href="/index.html">Home</a>
                 <a href="/example.html">Example</a>
                 <a href="/login.html">login</a>
+                <a href="/register.html">register</a>
             </nav>
         `;
 
