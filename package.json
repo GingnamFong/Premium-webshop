@@ -12,6 +12,7 @@
         "typedoc": "npx typedoc"
     },
     "devDependencies": {
+        "@eslint/eslintrc": "^3.3.1",
         "@hboictcloud/eslint-plugin": "^2.x",
         "@hboictcloud/eslint-plugin-webshop": "^1.x",
         "@hboictcloud/metadata": "^1.x",
