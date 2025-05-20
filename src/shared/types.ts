@@ -23,3 +23,12 @@ export type SecretResponse = {
     /** ID of the user */
     userId: string;
 };
+
+export interface Product {
+    productId: number;
+    title: string;
+    body_header: string;
+    body_description: string;
+    editions: string;
+    price: number;
+};

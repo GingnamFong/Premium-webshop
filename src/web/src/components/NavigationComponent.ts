@@ -24,16 +24,17 @@ export class NavigationComponent extends HTMLElement {
         }
 
         const element: HTMLElement = html`
-            <nav class="navbar bg-white border-bottom">
+            <nav class="navbar bg-white border-bottom py-3 shadow-sm">
                 <div class="container d-flex justify-content-between align-items-center">
                     <!-- Logo -->
-                    <span class="navbar-brand fw-bold fs-4">game<span class="text-dark">hub</span></span>
+                    <a href="/"><span class="navbar-brand"><img src="/assets/img/gamehub-logo.svg"></span></a>
 
                     <!-- Icons Right -->
                     <div class="d-flex gap-3 ms-auto">
-                        <a href="#" class="text-dark"><i class="bi bi-heart fs-5"></i></a>
-                        <a href="#" class="text-dark"><i class="bi bi-cart fs-5"></i></a>
-                        <a href="#" class="text-dark"><i class="bi bi-person fs-5"></i></a>
+                        <a href="#" class="text-dark"><img src="/assets/img/icons/heart.svg"></a>
+                        <!-- <a href="/products.html" class="text-dark"><i class="bi bi-heart fs-5">Products</i></a> -->
+                        <a href="#" class="text-dark"><img src="/assets/img/icons/cart.svg"></a>
+                        <a href="#" class="text-dark"><img src="/assets/img/icons/account.svg"></a>
                     </div>
                 </div>
             </nav>

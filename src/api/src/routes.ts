@@ -1,5 +1,6 @@
 import { Router } from "express";
 import { WelcomeController } from "./controllers/WelcomeController";
+import { ProductController } from "./controllers/ProductController";
 import { requireValidSessionMiddleware, sessionMiddleware } from "./middleware/sessionMiddleware";
 
 // Create a router
@@ -12,9 +13,13 @@ router.get("/", (_, res) => {
 
 // Forward endpoints to other routers
 const welcomeController: WelcomeController = new WelcomeController();
+const productController: ProductController = new ProductController();
 
 // NOTE: After this line, all endpoints will check for a session.
 router.use(sessionMiddleware);
+
+router.get("/product/:id", (req, res) => productController.getProduct(req, res));
+router.get("/products", (req, res) => productController.getAllProducts(req, res));
 
 router.get("/session", (req, res) => welcomeController.getSession(req, res));
 router.delete("/session", (req, res) => welcomeController.deleteSession(req, res));
@@ -27,9 +32,6 @@ router.use(requireValidSessionMiddleware);
 router.get("/secret", (req, res) => welcomeController.getSecret(req, res));
 
 // TODO: The following endpoints have to be implemented in their own respective controller
-router.get("/products", (_req, _res) => {
-    throw new Error("Return a list of products");
-});
 
 router.get("/products/:id", (_req, _res) => {
     throw new Error("Return a specific product");
@@ -37,6 +39,10 @@ router.get("/products/:id", (_req, _res) => {
 
 router.post("/cart/add", (_req, _res) => {
     throw new Error("Add a product to the cart");
+});
+
+router.get("/products", (_req, _res) => {
+    throw new Error("Return a list of products");
 });
 
 router.get("/cart", (_req, _res) => {

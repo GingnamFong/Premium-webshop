@@ -2,6 +2,7 @@ import "@web/components/NavigationComponent";
 import "@web/components/WelcomeComponent";
 import "@web/components/HomepageComponent";
 import "@web/components/FooterComponent";
+import "@web/components/ProductComponent";
 import { WebshopEvent } from "@web/enums/WebshopEvent";
 import { html } from "@web/helpers/webComponents";
 import { WebshopEventService } from "@web/services/WebshopEventService";
@@ -38,6 +39,7 @@ export class IndexPageComponent extends HTMLElement {
             <div>
                 <webshop-navigation></webshop-navigation>
                 <webshop-homepage></webshop-homepage>
+                <webshop-product></webshop-product>
                 <webshop-footer></webshop-footer>
             </div>
         `;
