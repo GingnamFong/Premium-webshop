@@ -1,8 +1,19 @@
 import { html } from "@web/helpers/webComponents";
+import { bootstrapSheetPromise } from "@web/components/BootstrapSheetLoader";
+
+interface ShadowRootWithAdopted extends ShadowRoot {
+    adoptedStyleSheets: CSSStyleSheet[];
+}
 
 export class NavigationComponent extends HTMLElement {
-    public connectedCallback(): void {
-        this.attachShadow({ mode: "open" });
+    public async connectedCallback(): Promise<void> {
+        if (!this.shadowRoot) {
+            this.attachShadow({ mode: "open" });
+        }
+
+        const root: ShadowRootWithAdopted = this.shadowRoot as ShadowRootWithAdopted;
+        const sheet: CSSStyleSheet = await bootstrapSheetPromise;
+        root.adoptedStyleSheets = [...root.adoptedStyleSheets, sheet];
 
         this.render();
     }
@@ -13,11 +24,19 @@ export class NavigationComponent extends HTMLElement {
         }
 
         const element: HTMLElement = html`
-            <nav>
-                <a href="/index.html">Home</a>
-                <a href="/example.html">Example</a>
-                <a href="/login.html">login</a>
-                <a href="/register.html">register</a>
+            <nav class="navbar bg-white border-bottom py-3 shadow-sm">
+                <div class="container d-flex justify-content-between align-items-center">
+                    <!-- Logo -->
+                    <a href="/"><span class="navbar-brand"><img src="/assets/img/gamehub-logo.svg"></span></a>
+
+                    <!-- Icons Right -->
+                    <div class="d-flex gap-3 ms-auto">
+                        <a href="#" class="text-dark"><img src="/assets/img/icons/heart.svg"></a>
+                        <!-- <a href="/products.html" class="text-dark"><i class="bi bi-heart fs-5">Products</i></a> -->
+                        <a href="#" class="text-dark"><img src="/assets/img/icons/cart.svg"></a>
+                        <a href="#" class="text-dark"><img src="/assets/img/icons/account.svg"></a>
+                    </div>
+                </div>
             </nav>
         `;
 

@@ -1,3 +1,6 @@
+@import "bootstrap-icons";
+@import "bootstrap";
+
 body {
-    font-family: sans-serif;
+    font-family: 'Lato', sans-serif;
 }
