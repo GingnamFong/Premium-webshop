@@ -19,23 +19,26 @@ export class LoginController {
             const emailInput: HTMLInputElement = document.getElementById("emailInput") as HTMLInputElement;
             const passwordInput: HTMLInputElement = document.getElementById("passwordInput") as HTMLInputElement;
 
-            if (!emailInput.value && !passwordInput.value) {
+            // Clear previous error messages
+            (document.querySelector(".emailError") as HTMLSpanElement).innerHTML = "";
+            (document.querySelector(".passwordError") as HTMLSpanElement).innerHTML = "";
+            (document.querySelector(".loginError") as HTMLSpanElement).innerHTML = "";
+
+            let hasError = false;
+
+            if (!emailInput.value.trim()) {
                 errorHandler(document.querySelector(".emailError") as HTMLSpanElement, "* Een <u>email</u> is verplicht!");
-                errorHandler(document.querySelector(".passwordError") as HTMLSpanElement, "* Een <u>wachtwoord</u> is verplicht");
-                return;
+                hasError = true;
             }
 
-            if (!emailInput.value) {
-                errorHandler(document.querySelector(".emailError") as HTMLSpanElement, "* Een <u>email<u/> is verplicht!");
-                return;
+            if (!passwordInput.value.trim()) {
+                errorHandler(document.querySelector(".passwordError") as HTMLSpanElement, "* Een <u>wachtwoord</u> is verplicht");
+                hasError = true;
             }
 
-            if (!passwordInput.value) {
-                errorHandler(document.querySelector(".passwordError") as HTMLSpanElement, "* Een <u>wachtwoord</u> is verplicht");
-                return;
-            };
+            if (hasError) return;
 
-            // Bekijkt of de user bestaat in het database
+            // Check user credentials
             const user: User | null = await User.getUserByEmailAndPassword(emailInput.value, passwordInput.value);
 
             if (user) {
@@ -51,17 +54,14 @@ export class LoginController {
                 };
                 localStorage.setItem("sessionKey", JSON.stringify(sessionData));
                 url.redirect("home.html");
-            }
-            else {
+            } else {
                 errorHandler(document.querySelector(".loginError") as HTMLSpanElement, "* Deze gebruiker is niet bekend in ons systeem");
             }
+        } catch (error) {
+            console.error(error);
         }
-        catch (error) {
-            console.log(error);
-        };
-    };
+    }
 
-    // Genereert een unieke key voor de SessionData
     private generateSessionKey(): string {
         return Math.random().toString(36).substring(2) + Date.now().toString(36);
     }

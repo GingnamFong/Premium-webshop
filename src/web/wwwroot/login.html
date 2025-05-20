@@ -9,10 +9,10 @@
 <body>
     
     <nav class="nav" id="nav"></nav>
+
     <main class="login-main">
         <div class="container box">
             <div class="left">
-
                 <div class="heading-info">
                     <h1>Welcome back</h1>
                     <p>Log in to continue where you left off — all your games, always within reach.</p>
@@ -21,29 +21,31 @@
                 <div class="info">
                     <div class="inputs">
                         <div class="input-data">
-                            <label>Email: </label>
-                            <input type="text" id="emailInput">
+                            <label>Email:</label>
+                            <input type="email" id="emailInput">
                             <span class="emailError"></span>
                         </div>
                         <div class="input-data">
-                            <label>assword: </label>
-                                <input type="password" id="passwordInput">
+                            <label>Password:</label>
+                            <input type="password" id="passwordInput">
                             <span class="passwordError"></span>
                         </div>
                         <span class="loginError"></span>
                     </div>
-
+                    <div class="forgot-password">
+                        <p><u>Forgot your password?</u></p>
                     <div class="actions">
-                        <button id="loginButton">Inloggen</button>
+                        <button id="loginButton">Sign In</button>
                     </div>
                 </div>
 
-                <span class="redirect">Geen account? <p class="redirect-button"><u>Meld je aan</u></p></span>
+                <span class="redirect">Don’t have an account?<p class="redirect-button"><u>Create an account.</u></p></span>
             </div>
 
             <div class="right">
                 <img src="assets/img/..." alt="login">
-
+            </div>
+        </div>
     </main>
     
     <script type="module" src="../src/views/login.ts"></script>

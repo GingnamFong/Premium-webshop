@@ -15,7 +15,7 @@ export class User {
         this._firstName = firstName;
         this._lastName = lastName;
     };
-
+ 
     public get id(): number {
         return this._user_id;
     }

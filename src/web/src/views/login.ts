@@ -1,4 +1,3 @@
-import "../hicConfig";
 import { url } from "@hboictcloud/api";
 import { LoginController } from "../controllers/LoginController";
 
