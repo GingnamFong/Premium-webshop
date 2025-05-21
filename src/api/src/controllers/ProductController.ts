@@ -10,7 +10,7 @@ export class ProductController {
         const id: number = parseInt(req.params.id);
 
         try {
-            const product = await this._productService.getProduct(id);
+            const product: Product = await this._productService.getProduct(id);
             res.json(product);
         }
         catch (error) {
@@ -18,7 +18,7 @@ export class ProductController {
         }
     }
 
-    public async getAllProducts(req: Request, res: Response): Promise<Product> {
+    public async getAllProducts(req: Request, res: Response): Promise<void> {
         try {
             const products: Product[] = await this._productService.getAllProducts();
             res.json(products);

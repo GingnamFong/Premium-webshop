@@ -1,11 +1,30 @@
+import { Product } from "@shared/types";
+import { bootstrapSheetPromise } from "@web/components/BootstrapSheetLoader";
 import "@web/components/NavigationComponent";
 import "@web/components/WelcomeComponent";
+import "@web/components/FooterComponent";
 
 import { html } from "@web/helpers/webComponents";
+import { ProductService } from "@web/services/ProductService";
 
-class ExamplePageComponent extends HTMLElement {
-    public connectedCallback(): void {
+interface ShadowRootWithAdopted extends ShadowRoot {
+    adoptedStyleSheets: CSSStyleSheet[];
+}
+
+class ProductPageComponent extends HTMLElement {
+    private _productService = new ProductService();
+    private _products: Product[] = [];
+
+    public async connectedCallback(): Promise<void> {
         this.attachShadow({ mode: "open" });
+
+        const root: ShadowRootWithAdopted = this.shadowRoot as ShadowRootWithAdopted;
+        const sheet: CSSStyleSheet = await bootstrapSheetPromise;
+        root.adoptedStyleSheets = [...root.adoptedStyleSheets, sheet];
+
+        this._products = await this._productService.getAllProducts();
+
+        console.log(this._products);
 
         this.render();
     }
@@ -14,20 +33,17 @@ class ExamplePageComponent extends HTMLElement {
         if (!this.shadowRoot) {
             return;
         }
-
         const element: HTMLElement = html`
             <div>
                 <webshop-navigation></webshop-navigation>
 
-                <div>
-                    <h1>
-                        Single Game Product Page
-                    </h1>
+                <main>
+                    <section class="container">
+                        <span class="text-2xl">GAME TITEL HIER</span>
+                    </section>
+                </main>
 
-                    <p>
-                        Dit is products.html!
-                    </p>
-                </div>
+                <webshop-footer></webshop-footer>
             </div>
         `;
 
@@ -36,4 +52,4 @@ class ExamplePageComponent extends HTMLElement {
     }
 }
 
-window.customElements.define("webshop-page-example", ExamplePageComponent);
+window.customElements.define("webshop-page-product", ProductPageComponent);

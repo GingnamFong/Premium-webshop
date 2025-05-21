@@ -1,11 +1,14 @@
 import { html } from "@web/helpers/webComponents";
 import { bootstrapSheetPromise } from "@web/components/BootstrapSheetLoader";
+import { ProductService } from "@web/services/ProductService";
 
 interface ShadowRootWithAdopted extends ShadowRoot {
     adoptedStyleSheets: CSSStyleSheet[];
 }
 
 export class HomepageComponent extends HTMLElement {
+    private _productService = new ProductService();
+
     public async connectedCallback(): Promise<void> {
         if (!this.shadowRoot) {
             this.attachShadow({ mode: "open" });
@@ -43,7 +46,7 @@ export class HomepageComponent extends HTMLElement {
                         <h1 class="display-4 fw-bold">Where Quality<br>Meets Passion</h1>
                         <p class="lead">This isn't just a shop — it's a showcase.</p>
                         <div class="mt-4">
-                        <a href="#" class="btn btn-light me-2">Explore All Games</a>
+                        <a href="/products" class="btn btn-light me-2">Explore All Games</a>
                         <a href="#" class="btn btn-outline-light">Learn More</a>
                         </div>
                     </div>
@@ -55,9 +58,10 @@ export class HomepageComponent extends HTMLElement {
                     <p class="text-muted mb-5">A showcase of titles that go beyond the ordinary. Curated for excellence in design, gameplay, and experience.</p>
                     <div class="row g-4 justify-content-center">
                         <!-- Game Card 1 -->
+                         
                         <div class="col-md-4">
                             <div class="game-placeholder" style="background-color: #1b263b; border-radius: 10px; height: 200px;"></div>
-                            <h5 class="game-title">Lord of the Rings</h5>
+                            <h5 class="game-title">ss</h5>
                             <div class="game-price">90,00€</div>
                         </div>
                         <!-- Game Card 2 -->

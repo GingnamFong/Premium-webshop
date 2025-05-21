@@ -25,7 +25,7 @@ export type SecretResponse = {
 };
 
 export interface Product {
-    productId: number;
+    product_id: number;
     title: string;
     body_header: string;
     body_description: string;

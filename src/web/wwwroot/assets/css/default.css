@@ -1,6 +1,8 @@
 @import "bootstrap-icons";
 @import "bootstrap";
+/* @import "tailwindcss"; */
 
 body {
     font-family: 'Lato', sans-serif;
 }
+

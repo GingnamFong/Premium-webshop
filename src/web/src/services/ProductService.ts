@@ -9,11 +9,11 @@ export class ProductService {
         return await response.json() as Product;
     }
 
-    public async getAllProducts(): Promise<Product> {
+    public async getAllProducts(): Promise<Product[]> {
         const response: Response = await fetch(`${VITE_API_URL}products`, {
             credentials: "include",
         });
 
-        return await response.json() as Product;
+        return await response.json() as Product[];
     }
 }
