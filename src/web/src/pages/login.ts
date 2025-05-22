@@ -62,22 +62,46 @@ class LoginPageComponent extends HTMLElement {
     }
 
     private addEventListeners(): void {
-        const loginButton: HTMLButtonElement | null = this.shadowRoot?.querySelector("#loginButton") as HTMLButtonElement;
-        const emailInput: HTMLInputElement | null = this.shadowRoot?.querySelector("#emailInput") as HTMLInputElement;
-        const passwordInput: HTMLInputElement | null = this.shadowRoot?.querySelector("#passwordInput") as HTMLInputElement;
-        const loginError: HTMLSpanElement | null = this.shadowRoot?.querySelector(".loginError") as HTMLSpanElement;
+        const loginButton: HTMLButtonElement = this.shadowRoot?.querySelector("#loginButton") as HTMLButtonElement;
+        const emailInput: HTMLInputElement = this.shadowRoot?.querySelector("#emailInput") as HTMLInputElement;
+        const passwordInput: HTMLInputElement = this.shadowRoot?.querySelector("#passwordInput") as HTMLInputElement;
+        const loginError: HTMLSpanElement = this.shadowRoot?.querySelector(".loginError") as HTMLSpanElement;
 
-        loginButton.addEventListener("click", () => {
-            const email: string = emailInput.value;
+        loginButton.addEventListener("click", async () => {
+            const email: string = emailInput.value.trim();
             const password: string = passwordInput.value;
 
             if (!email || !password) {
                 loginError.textContent = "Please enter both email and password.";
+                return;
             }
-            else {
-                loginError.textContent = "";
-                console.log("Logging in with", { email, password });
-                // TODO: Add actual login logic here.
+
+            loginError.textContent = "";
+
+            try {
+                const response = await fetch("http://localhost:3000/login", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({ email, password }),
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    loginError.textContent = data.error || "Login failed.";
+                    return;
+                }
+
+                console.log("Login success:", data);
+
+                window.location.href = "/home.html";
+            }
+            catch (error: unknown) {
+                const err: Error = error instanceof Error ? error : new Error(String(error));
+                console.error("Login error:", err);
+                loginError.textContent = "Server error, please try again.";
             }
         });
     }
