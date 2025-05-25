@@ -47,14 +47,13 @@ class ProductPageComponent extends HTMLElement {
 
                 <main>
                     <section class="position-relative overflow-hidden" style="height: 60vh;">
-                        <video autoplay muted loop playsinline
-                            class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover"
-                            style="z-index: -2;">
-                            <source src="/assets/img/video.mp4" type="video/mp4">
-                        </video>
+                        <img src="${product.banner}" 
+                                alt="${product.title}"
+                                class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover"
+                                style="z-index: -2;">
 
                         <div class="position-absolute top-0 start-0 w-100 h-100"
-                            style="background: linear-gradient(to bottom, rgba(0,0,0,0.5), rgba(0,0,0,0.8)); z-index: -1;">
+                            style="background: linear-gradient(90deg,rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.7) 46%, rgba(0, 0, 0, 0) 100%); z-index: -1;">
                         </div>  
 
                         <div class="container text-white d-flex flex-column justify-content-center align-items-start h-100" style="z-index: 1;">

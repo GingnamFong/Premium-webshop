@@ -116,7 +116,8 @@ class ProductsPageComponent extends HTMLElement {
         return filteredProducts.map(product => `
             <div class="col-md-4">
                 <div class="h-100 product-card" data-product-id="${product.product_id}" style="cursor: pointer;">
-                    <div class="position-relative bg-secondary" style="height: 200px; border-radius: 10px">
+                    <div class="position-relative" style="height: 200px; border-radius: 10px; overflow: hidden;">
+                        <img src="${product.cover}" alt="${product.title}" class="w-100 h-100 object-fit-cover" style="border-radius: 10px;">
                         <div class="position-absolute top-0 end-0 m-2">
                             <button class="btn btn-light rounded-sm wishlist-btn" type="button">
                                 <img src="/assets/img/icons/heart.svg">
