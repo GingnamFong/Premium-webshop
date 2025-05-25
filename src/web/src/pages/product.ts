@@ -13,7 +13,7 @@ interface ShadowRootWithAdopted extends ShadowRoot {
 
 class ProductPageComponent extends HTMLElement {
     private _productService = new ProductService();
-    private _products: Product[] = [];
+    private _product: Product | null = null;
 
     public async connectedCallback(): Promise<void> {
         this.attachShadow({ mode: "open" });
@@ -22,9 +22,14 @@ class ProductPageComponent extends HTMLElement {
         const sheet: CSSStyleSheet = await bootstrapSheetPromise;
         root.adoptedStyleSheets = [...root.adoptedStyleSheets, sheet];
 
-        this._products = await this._productService.getAllProducts();
+        const urlParams: URLSearchParams = new URLSearchParams(window.location.search);
+        const productId: string | null = urlParams.get("id");
 
-        console.log(this._products);
+        if (productId) {
+            this._product = await this._productService.getProduct(Number(productId));
+        }
+
+        document.title = `GameHub | ${this._product?.title}`;
 
         this.render();
     }
@@ -33,14 +38,83 @@ class ProductPageComponent extends HTMLElement {
         if (!this.shadowRoot) {
             return;
         }
+
+        const product: Product | null = this._product;
+
         const element: HTMLElement = html`
             <div>
                 <webshop-navigation></webshop-navigation>
 
                 <main>
-                    <section class="container">
-                        <span class="text-2xl">GAME TITEL HIER</span>
+                    <section class="position-relative overflow-hidden" style="height: 60vh;">
+                        <video autoplay muted loop playsinline
+                            class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover"
+                            style="z-index: -2;">
+                            <source src="/assets/img/video.mp4" type="video/mp4">
+                        </video>
+
+                        <div class="position-absolute top-0 start-0 w-100 h-100"
+                            style="background: linear-gradient(to bottom, rgba(0,0,0,0.5), rgba(0,0,0,0.8)); z-index: -1;">
+                        </div>  
+
+                        <div class="container text-white d-flex flex-column justify-content-center align-items-start h-100" style="z-index: 1;">
+                            <nav class="mb-2">
+                                <small>
+                                    <a href="/" class="text-white text-decoration-none me-2">Home</a>
+                                    <span class="me-2">/</span>
+                                    <a href="/products" class="text-white text-decoration-none me-2">All Games</a>
+                                    <span class="me-2">/</span>
+                                    <a href="/" class="text-white text-decoration-none">${product.title}</a>
+                                </small>
+                            </nav>
+                            <h1 class="display-4 fw-bold" style="margin-top: 10px; line-height: 1">${product.title}</h1>
+                            <small class="text-muted fw-lighter">Mojang Studios</small>
+                            <h4 class="fw-lighter" style="margin-top: 15px;">${product?.price}€</h4>
+                            <div class="d-flex align-center">
+                                <button class="btn btn-light me-2" style="width: 150px">Add to Cart</button>
+                                <button class="btn btn-light me-2"><img src="/assets/img/icons/heart.svg"></button>
+                            </div>
+                            <small class="d-block text-white text-decoration-none my-2 fw-lighter">Adventure, Action</small>
+                        </div>
                     </section>
+
+                    <section class="py-5 bg-light">
+                        <div class="container">
+                            <div class="row g-4">
+                                <div class="col-md-4">
+                                    <div class="image-container">
+                                        <img src="minecraft1.jpg" alt="${product.title}">
+                                        <div class="gradient-overlay"></div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="image-container">
+                                        <img src="minecraft2.jpg" alt="${product.title}">
+                                        <div class="gradient-overlay"></div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="image-container">
+                                        <img src="minecraft3.jpg" alt="${product.title}">
+                                        <div class="gradient-overlay"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>   
+                    
+                    <section class="py-5">
+                        <div class="container">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h2>${product?.body_header}</h2>
+                                </div>
+                                <div class="col-md-6">
+                                    <p>${product?.body_description}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>                    
                 </main>
 
                 <webshop-footer></webshop-footer>

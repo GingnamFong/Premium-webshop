@@ -14,7 +14,6 @@ interface ShadowRootWithAdopted extends ShadowRoot {
 class ProductsPageComponent extends HTMLElement {
     private _productService = new ProductService();
     private _products: Product[] = [];
-    // Variabele om de waarde in de search input op te slaan
     private _searchTerms: string = "";
 
     public async connectedCallback(): Promise<void> {
@@ -30,6 +29,7 @@ class ProductsPageComponent extends HTMLElement {
 
         this.render();
         this.searchFunctionality();
+        this.productClickListeners();
     }
 
     private render(): void {
@@ -49,7 +49,6 @@ class ProductsPageComponent extends HTMLElement {
                         <h1 class="">A Library Built with Intention</h1>
                         <p class="text-muted">Not just a list of games — but a handpicked experience.<br>Explore, discover, and play with purpose.</p>
 
-                    <!-- Search bar & Filter -->
                         <div class="d-flex justify-content-center align-items-center gap-2 mt-4 flex-wrap ">
                             <div class="input-group w-auto">
                                 <span class="input-group-text bg-white border-end-0"><img src="/assets/img/icons/search.svg"></span>
@@ -96,18 +95,22 @@ class ProductsPageComponent extends HTMLElement {
         const searchButtonElement: HTMLButtonElement = this.shadowRoot?.querySelector(".search-close-function") as HTMLButtonElement;
 
         searchInputElement.addEventListener("input", (e: Event) => {
+            // Haal de waardes op die wordt gegeven in de inputveld.
             this._searchTerms = (e.target as HTMLInputElement).value.toLowerCase();
             productListElement.innerHTML = this.renderProducts();
+            this.productClickListeners();
         });
 
         searchButtonElement.addEventListener("click", () => {
             this._searchTerms = "";
             searchInputElement.value = "";
             productListElement.innerHTML = this.renderProducts();
+            this.productClickListeners();
         });
     }
 
     private renderProducts(): string {
+        // Retourneer elke product in de database die beginnen met de letters in de zoekbalk.
         const filteredProducts: Product[] = this._products.filter(product => product.title.toLowerCase().startsWith(this._searchTerms));
 
         return filteredProducts.map(product => `
@@ -127,6 +130,17 @@ class ProductsPageComponent extends HTMLElement {
                 </div>
             </div>
         `).join("");
+    }
+
+    private productClickListeners(): void {
+        this.shadowRoot?.querySelectorAll(".product-card").forEach(card => {
+            card.addEventListener("click", () => {
+                const productId: string | null = card.getAttribute("data-product-id");
+                if (productId) {
+                    window.location.href = `/product?id=${productId}`;
+                }
+            });
+        });
     }
 }
 

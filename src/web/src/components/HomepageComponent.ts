@@ -1,13 +1,13 @@
 import { html } from "@web/helpers/webComponents";
 import { bootstrapSheetPromise } from "@web/components/BootstrapSheetLoader";
-import { ProductService } from "@web/services/ProductService";
+// import { ProductService } from "@web/services/ProductService";
 
 interface ShadowRootWithAdopted extends ShadowRoot {
     adoptedStyleSheets: CSSStyleSheet[];
 }
 
 export class HomepageComponent extends HTMLElement {
-    private _productService = new ProductService();
+    // private _productService = new ProductService();
 
     public async connectedCallback(): Promise<void> {
         if (!this.shadowRoot) {
