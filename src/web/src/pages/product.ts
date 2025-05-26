@@ -68,7 +68,7 @@ class ProductPageComponent extends HTMLElement {
                             </nav>
                             <h1 class="display-4 fw-bold" style="margin-top: 10px; line-height: 1">${product.title}</h1>
                             <small class="text-muted fw-lighter">Mojang Studios</small>
-                            <h4 class="fw-lighter" style="margin-top: 15px;">${product?.price}€</h4>
+                            <h4 class="fw-lighter" style="margin-top: 15px;">€${Number(product!.price).toFixed(2)}</h4>
                             <div class="d-flex align-center">
                                 <button class="btn btn-light me-2" style="width: 150px">Add to Cart</button>
                                 <button class="btn btn-light me-2"><img src="/assets/img/icons/heart.svg"></button>

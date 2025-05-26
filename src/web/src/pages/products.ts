@@ -126,7 +126,7 @@ class ProductsPageComponent extends HTMLElement {
                     </div>
                     <div class="card-body py-3">
                         <h5 class="card-title">${product.title}</h5>
-                        <p class="card-text">${product.price}€</p>
+                        <p class="card-text">€${Number(product.price).toFixed(2)}</p>
                     </div>
                 </div>
             </div>
