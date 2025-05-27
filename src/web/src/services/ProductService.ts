@@ -16,4 +16,12 @@ export class ProductService {
 
         return await response.json() as Product[];
     }
+
+    public async getProductEditions(productName: string): Promise<Product[]> {
+        const response: Response = await fetch(`${VITE_API_URL}editions/${productName}`, {
+            credentials: "include",
+        });
+
+        return await response.json() as Product[];
+    }
 }

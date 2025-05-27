@@ -19,7 +19,8 @@ const productController: ProductController = new ProductController();
 router.use(sessionMiddleware);
 
 router.get("/product/:id", (req, res) => productController.getProduct(req, res));
-router.get("/products", (req, res) => productController.getAllProducts(req, res));
+router.get("/products", (_req, res) => productController.getAllProducts(res));
+router.get("/editions/:name", (req, res) => productController.getProductEditions(req, res));
 
 router.get("/session", (req, res) => welcomeController.getSession(req, res));
 router.delete("/session", (req, res) => welcomeController.deleteSession(req, res));

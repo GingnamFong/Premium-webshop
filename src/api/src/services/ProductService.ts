@@ -28,7 +28,7 @@ export class ProductService implements IProductService {
         const connection: PoolConnection = await this._dbService.openConnection();
 
         try {
-            const query: string = "SELECT * FROM product";
+            const query: string = "SELECT * FROM product WHERE editions = 'standard'";
             const result: Product[] = await this._dbService.query<Product[]>(connection, query);
 
             if (result.length === 0) {
@@ -40,6 +40,26 @@ export class ProductService implements IProductService {
             connection.release();
         }
     }
-}
 
-// 2bc14c216cf64edebeb3677e10fe6c76
+    public async getProductEditions(productName: string): Promise<Product[]> {
+        const connection: PoolConnection = await this._dbService.openConnection();
+
+        try {
+            const query: string = `
+                    SELECT * 
+                    FROM product 
+                    WHERE title = ? 
+                    AND editions IN ('standard', 'collectors', 'premium')
+                `;
+            const result: Product[] = await this._dbService.query<Product[]>(connection, query, productName);
+
+            if (result.length === 0) {
+                throw new Error("Edities niet gevonden");
+            }
+            return result;
+        }
+        finally {
+            connection.release();
+        }
+    }
+}

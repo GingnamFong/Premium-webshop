@@ -77,7 +77,7 @@ class ProductPageComponent extends HTMLElement {
                         </div>
                     </section>
 
-                    <section class="py-5 bg-light">
+                    <section class="py-5">
                         <div class="container">
                             <div class="row g-4">
                                 <div class="col-md-4">
@@ -109,11 +109,71 @@ class ProductPageComponent extends HTMLElement {
                                     <h2>${product?.body_header}</h2>
                                 </div>
                                 <div class="col-md-6">
-                                    <p>${product?.body_description}</p>
+                                    <p >${product?.body_description}</p>
                                 </div>
                             </div>
                         </div>
-                    </section>                    
+                    </section>   
+                    
+                    <section class="py-5 bg-light">
+                    <div class="container">
+                        <div class="row g-4">
+                        <!-- Standard Edition -->
+                        <div class="col-md-6">
+                            <div class="card shadow-sm rounded-4 h-100">
+                            <img src="${product?.banner}" class="card-img-top rounded-top-4" alt="Minecraft Standard Edition">
+                            <div class="card-body d-flex flex-column justify-content-between h-100">
+                                <div>
+                                <small class="text-muted">Minecraft</small>
+                                <div class="d-flex justify-content-between align-items-center mt-1 mb-2">
+                                    <h5 class="card-title m-0">Standard Edition</h5>
+                                    <span class="fw-semibold">45,00€</span>
+                                </div>
+                                </div>
+                                <button class="btn btn-dark w-100 mt-3">Add to Cart</button>
+                            </div>
+                            </div>
+                        </div>
+
+                        <!-- Deluxe Edition -->
+                        <div class="col-md-6">
+                        <div class="card shadow-sm rounded-4 h-100">
+                            <img src="${product?.banner}" class="card-img-top rounded-top-4" alt="Minecraft Deluxe Edition">
+                            <div class="card-body d-flex flex-column justify-content-between h-100">
+                            <div>
+                                <small class="text-muted">Minecraft</small>
+                                <div class="d-flex justify-content-between align-items-center mt-1">
+                                <h5 class="card-title m-0">Deluxe Edition</h5>
+                                <span class="fw-semibold">35,00€</span>
+                                </div>
+
+                                <!-- Gesplitste lijst in 2 kolommen -->
+                                <div class="row mt-2">
+                                <div class="col-6">
+                                    <ul class="mb-0 ps-3">
+                                    <li>10 skins</li>
+                                    <li>3 emotes</li>
+                                    <li>1600 tokens</li>
+                                    </ul>
+                                </div>
+                                <div class="col-6">
+                                    <ul class="mb-0 ps-3">
+                                    <li>Minecraft Legends (PS4)</li>
+                                    <li>Minecraft Dungeons (PS5)</li>
+                                    </ul>
+                                </div>
+                                </div>
+                            </div>
+
+                            <button class="btn btn-dark w-100 mt-3">Add to Cart</button>
+                            </div>
+                        </div>
+                        </div>
+
+                        </div>
+                    </div>
+                    </section>
+
                 </main>
 
                 <webshop-footer></webshop-footer>
