@@ -14,6 +14,7 @@ interface ShadowRootWithAdopted extends ShadowRoot {
 class ProductPageComponent extends HTMLElement {
     private _productService = new ProductService();
     private _product: Product | null = null;
+    private _editions: Product[] = [];
 
     public async connectedCallback(): Promise<void> {
         this.attachShadow({ mode: "open" });
@@ -27,9 +28,13 @@ class ProductPageComponent extends HTMLElement {
 
         if (productId) {
             this._product = await this._productService.getProduct(Number(productId));
+            this._editions = await this._productService.getProductEditions(this._product.title);
         }
 
         document.title = `GameHub | ${this._product?.title}`;
+
+        console.log(this._product);
+        console.log(this._editions);
 
         this.render();
     }
@@ -46,133 +51,80 @@ class ProductPageComponent extends HTMLElement {
                 <webshop-navigation></webshop-navigation>
 
                 <main>
-                    <section class="position-relative overflow-hidden" style="height: 60vh;">
-                        <img src="${product.banner}" 
-                                alt="${product.title}"
-                                class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover"
-                                style="z-index: -2;">
-
-                        <div class="position-absolute top-0 start-0 w-100 h-100"
-                            style="background: linear-gradient(90deg,rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.7) 46%, rgba(0, 0, 0, 0) 100%); z-index: -1;">
-                        </div>  
-
-                        <div class="container text-white d-flex flex-column justify-content-center align-items-start h-100" style="z-index: 1;">
-                            <nav class="mb-2">
-                                <small>
-                                    <a href="/" class="text-white text-decoration-none me-2">Home</a>
-                                    <span class="me-2">/</span>
-                                    <a href="/products" class="text-white text-decoration-none me-2">All Games</a>
-                                    <span class="me-2">/</span>
-                                    <a href="/" class="text-white text-decoration-none">${product.title}</a>
-                                </small>
-                            </nav>
-                            <h1 class="display-4 fw-bold" style="margin-top: 10px; line-height: 1">${product.title}</h1>
-                            <small class="text-muted fw-lighter">Mojang Studios</small>
-                            <h4 class="fw-lighter" style="margin-top: 15px;">€${Number(product!.price).toFixed(2)}</h4>
-                            <div class="d-flex align-center">
-                                <button class="btn btn-light me-2" style="width: 150px">Add to Cart</button>
-                                <button class="btn btn-light me-2"><img src="/assets/img/icons/heart.svg"></button>
-                            </div>
-                            <small class="d-block text-white text-decoration-none my-2 fw-lighter">Adventure, Action</small>
-                        </div>
-                    </section>
-
-                    <section class="py-5">
-                        <div class="container">
-                            <div class="row g-4">
-                                <div class="col-md-4">
-                                    <div class="image-container">
-                                        <img src="minecraft1.jpg" alt="${product.title}">
-                                        <div class="gradient-overlay"></div>
-                                    </div>
-                                </div>
-                                <div class="col-md-4">
-                                    <div class="image-container">
-                                        <img src="minecraft2.jpg" alt="${product.title}">
-                                        <div class="gradient-overlay"></div>
-                                    </div>
-                                </div>
-                                <div class="col-md-4">
-                                    <div class="image-container">
-                                        <img src="minecraft3.jpg" alt="${product.title}">
-                                        <div class="gradient-overlay"></div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </section>   
-                    
-                    <section class="py-5">
-                        <div class="container">
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <h2>${product?.body_header}</h2>
-                                </div>
-                                <div class="col-md-6">
-                                    <p >${product?.body_description}</p>
-                                </div>
-                            </div>
-                        </div>
-                    </section>   
+                    ${this.renderBanner()}
+                    ${this.renderImageGallery()}
+                    ${this.renderHeading()}
                     
                     <section class="py-5 bg-light">
-                    <div class="container">
-                        <div class="row g-4">
-                        <!-- Standard Edition -->
-                        <div class="col-md-6">
-                            <div class="card shadow-sm rounded-4 h-100">
-                            <img src="${product?.banner}" class="card-img-top rounded-top-4" alt="Minecraft Standard Edition">
-                            <div class="card-body d-flex flex-column justify-content-between h-100">
-                                <div>
-                                <small class="text-muted">Minecraft</small>
-                                <div class="d-flex justify-content-between align-items-center mt-1 mb-2">
-                                    <h5 class="card-title m-0">Standard Edition</h5>
-                                    <span class="fw-semibold">45,00€</span>
-                                </div>
-                                </div>
-                                <button class="btn btn-dark w-100 mt-3">Add to Cart</button>
-                            </div>
-                            </div>
-                        </div>
-
-                        <!-- Deluxe Edition -->
-                        <div class="col-md-6">
-                        <div class="card shadow-sm rounded-4 h-100">
-                            <img src="${product?.banner}" class="card-img-top rounded-top-4" alt="Minecraft Deluxe Edition">
-                            <div class="card-body d-flex flex-column justify-content-between h-100">
-                            <div>
-                                <small class="text-muted">Minecraft</small>
-                                <div class="d-flex justify-content-between align-items-center mt-1">
-                                <h5 class="card-title m-0">Deluxe Edition</h5>
-                                <span class="fw-semibold">35,00€</span>
-                                </div>
-
-                                <!-- Gesplitste lijst in 2 kolommen -->
-                                <div class="row mt-2">
-                                <div class="col-6">
-                                    <ul class="mb-0 ps-3">
-                                    <li>10 skins</li>
-                                    <li>3 emotes</li>
-                                    <li>1600 tokens</li>
-                                    </ul>
-                                </div>
-                                <div class="col-6">
-                                    <ul class="mb-0 ps-3">
-                                    <li>Minecraft Legends (PS4)</li>
-                                    <li>Minecraft Dungeons (PS5)</li>
-                                    </ul>
-                                </div>
-                                </div>
-                            </div>
-
-                            <button class="btn btn-dark w-100 mt-3">Add to Cart</button>
+                        <div class="container">
+                            <div class="row g-4">
+                            <!-- Standard Edition -->
+                                ${this._editions.filter(edition => edition.editions !== "Collectors").map(product =>
+                                `<div class="col-md-6">
+                                    <div class="card shadow-sm rounded-4 h-100">
+                                        <img src="${product.banner}" class="card-img-top rounded-top-4" alt="Minecraft Standard Edition">
+                                        <div class="card-body d-flex flex-column justify-content-between h-100">
+                                            <div>
+                                                <small class="text-muted">${product.title}</small>
+                                                <div class="d-flex justify-content-between align-items-center mt-1 mb-2">
+                                                    <h5 class="card-title m-0">${product.editions} Edition</h5>
+                                                    <span class="fw-semibold">€${Number(product.price).toFixed(2)}</span>
+                                                </div>
+                                            </div>
+                                            <button class="btn btn-dark w-100 mt-3" data-product-id="${product.product_id}">Add to Cart</button>
+                                        </div>
+                                    </div>
+                                </div>`).join("")}
                             </div>
                         </div>
-                        </div>
-
-                        </div>
-                    </div>
                     </section>
+
+                    ${this._editions.filter(edition => edition.editions === "Collectors")}
+                    <section class="bg-dark text-white py-5">
+                        <div class="container text-center">
+                            <p class="text-warning mb-1">COLLECTORS EDITION</p>
+                            <h2 class="mb-4">Own a Piece of Gaming History.</h2>
+                            
+                            <div class="row justify-content-center align-items-center">
+                            <!-- Image -->
+                            <div class="col-md-5 mb-4 mb-md-0">
+                                <img src="path/to/your-image.png" alt="Minecraft Premium Edition" class="img-fluid rounded">
+                            </div>
+
+                            <!-- Info Card -->
+                            <div class="col-md-5">
+                                <div class="bg-secondary text-white p-4 rounded">
+                                <h5 class="text-muted">Minecraft</h5>
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h3 class="mb-0">Premium Edition</h3>
+                                    <span class="fw-bold">75,00€</span>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-6">
+                                    <ul class="list-unstyled text-start">
+                                        <li>• 20.000 tokens</li>
+                                        <li>• Minecraft Cook Book</li>
+                                        <li>• In-Game Cape</li>
+                                    </ul>
+                                    </div>
+                                    <div class="col-6">
+                                    <ul class="list-unstyled text-start">
+                                        <li>• 24/7 Game Hosting</li>
+                                        <li>• Limited Edition Soundtrack Vinyl</li>
+                                    </ul>
+                                    </div>
+                                </div>
+
+                                <button class="btn btn-light w-100 mt-3">Add to Cart</button>
+                                </div>
+                            </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    ${this.renderEditions()}
+
 
                 </main>
 
@@ -182,6 +134,164 @@ class ProductPageComponent extends HTMLElement {
 
         this.shadowRoot.firstChild?.remove();
         this.shadowRoot.append(element);
+    }
+
+    private renderBanner(): HTMLElement {
+        const product: Product | null = this._product;
+        return html`
+            <section class="position-relative overflow-hidden" style="height: 60vh;">
+                <img src="${product.banner}" 
+                        alt="${product.title}"
+                        class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover"
+                        style="z-index: -2;">
+
+                <div class="position-absolute top-0 start-0 w-100 h-100"
+                    style="background: linear-gradient(90deg,rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.7) 46%, rgba(0, 0, 0, 0) 100%); z-index: -1;">
+                </div>  
+
+                <div class="container text-white d-flex flex-column justify-content-center align-items-start h-100" style="z-index: 1;">
+                    <nav class="mb-2">
+                        <small>
+                            <a href="/" class="text-white text-decoration-none me-2">Home</a>
+                            <span class="me-2">/</span>
+                            <a href="/products" class="text-white text-decoration-none me-2">All Games</a>
+                            <span class="me-2">/</span>
+                            <a href="/" class="text-white text-decoration-none">${product.title}</a>
+                        </small>
+                    </nav>
+                    <h1 class="display-4 fw-bold" style="margin-top: 10px; line-height: 1">${product.title}</h1>
+                    <small class="text-muted fw-lighter">Mojang Studios</small>
+                    <h4 class="fw-lighter" style="margin-top: 15px;">€${Number(product!.price).toFixed(2)}</h4>
+                    <div class="d-flex align-center">
+                        <button class="btn btn-light me-2" style="width: 150px">Add to Cart</button>
+                        <button class="btn btn-light me-2"><img src="/assets/img/icons/heart.svg"></button>
+                    </div>
+                    <small class="d-block text-white text-decoration-none my-2 fw-lighter">Adventure, Action</small>
+                </div>
+            </section>        
+        `;
+    }
+
+    private renderImageGallery(): HTMLElement {
+        const product: Product | null = this._product;
+        return html`
+                <section class="py-5">
+                    <div class="container">
+                        <div class="row g-4">
+                            <div class="col-md-4">
+                                <div class="image-container">
+                                    <img src="" alt="${product.title}">
+                                    <div class="gradient-overlay"></div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="image-container">
+                                    <img src="" alt="${product.title}">
+                                    <div class="gradient-overlay"></div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="image-container">
+                                    <img src="" alt="${product.title}">
+                                    <div class="gradient-overlay"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>`;
+    }
+
+    private renderHeading(): HTMLElement {
+        const product: Product | null = this._product;
+        return html`
+                <section class="py-5">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h2>${product?.body_header}</h2>
+                            </div>
+                            <div class="col-md-6">
+                                <p >${product?.body_description}</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>`;
+    }
+
+    private renderEditions(): HTMLElement {
+        const product: Product | null = this._product;
+        const collectors = this._editions.filter(edition => edition.editions === "Collectors");
+
+        return html`
+                <section class="py-5 bg-light">
+                    <div>
+                        <div class="container">
+                            <div class="row g-4">
+                            <!-- Standard Edition -->
+                                ${this._editions.filter(edition => edition.editions !== "Collectors").map(product =>
+                                `<div class="col-md-6">
+                                    <div class="card shadow-sm rounded-4 h-100">
+                                        <img src="${product.banner}" class="card-img-top rounded-top-4" alt="Minecraft Standard Edition">
+                                        <div class="card-body d-flex flex-column justify-content-between h-100">
+                                            <div>
+                                                <small class="text-muted">${product.title}</small>
+                                                <div class="d-flex justify-content-between align-items-center mt-1 mb-2">
+                                                    <h5 class="card-title m-0">${product.editions} Edition</h5>
+                                                    <span class="fw-semibold">€${Number(product.price).toFixed(2)}</span>
+                                                </div>
+                                            </div>
+                                            <button class="btn btn-dark w-100 mt-3" data-product-id="${product.product_id}">Add to Cart</button>
+                                        </div>
+                                    </div>
+                                </div>`).join("")}
+                            </div>
+                        </div>
+
+                        <div class="bg-dark text-white py-5">
+                            <div class="container text-center">
+                                <p class="text-warning mb-1">COLLECTORS EDITION</p>
+                                <h2 class="mb-4">Own a Piece of Gaming History.</h2>
+                                
+                                <div class="row justify-content-center align-items-center">
+                                <!-- Image -->
+                                <div class="col-md-5 mb-4 mb-md-0">
+                                    <img src="path/to/your-image.png" alt="Minecraft Premium Edition" class="img-fluid rounded">
+                                </div>
+
+                                <!-- Info Card -->
+                                <div class="col-md-5">
+                                    <div class="bg-secondary text-white p-4 rounded">
+                                    <h5 class="text-muted">Minecraft</h5>
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <h3 class="mb-0">Premium Edition</h3>
+                                        <span class="fw-bold">75,00€</span>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-6">
+                                        <ul class="list-unstyled text-start">
+                                            <li>• 20.000 tokens</li>
+                                            <li>• Minecraft Cook Book</li>
+                                            <li>• In-Game Cape</li>
+                                        </ul>
+                                        </div>
+                                        <div class="col-6">
+                                        <ul class="list-unstyled text-start">
+                                            <li>• 24/7 Game Hosting</li>
+                                            <li>• Limited Edition Soundtrack Vinyl</li>
+                                        </ul>
+                                        </div>
+                                    </div>
+
+                                    <button class="btn btn-light w-100 mt-3">Add to Cart</button>
+                                    </div>
+                                </div>
+                                </div>
+                            </div>
+                        </div>                        
+                    </div>
+                </section>        
+        `
     }
 }
 
