@@ -2,6 +2,7 @@ import { Router } from "express";
 import { WelcomeController } from "./controllers/WelcomeController";
 import { ProductController } from "./controllers/ProductController";
 import { requireValidSessionMiddleware, sessionMiddleware } from "./middleware/sessionMiddleware";
+import { WishlistController } from "./controllers/WishlistController";
 
 // Create a router
 export const router: Router = Router();
@@ -14,6 +15,7 @@ router.get("/", (_, res) => {
 // Forward endpoints to other routers
 const welcomeController: WelcomeController = new WelcomeController();
 const productController: ProductController = new ProductController();
+const wishlistController: WishlistController = new WishlistController();
 
 // NOTE: After this line, all endpoints will check for a session.
 router.use(sessionMiddleware);
@@ -21,6 +23,8 @@ router.use(sessionMiddleware);
 router.get("/product/:id", (req, res) => productController.getProduct(req, res));
 router.get("/products", (_req, res) => productController.getAllProducts(res));
 router.get("/editions/:name", (req, res) => productController.getProductEditions(req, res));
+
+router.get("/wishlist/:id", (req, res) => wishlistController.getUserWishlistProducts(req, res));
 
 router.get("/session", (req, res) => welcomeController.getSession(req, res));
 router.delete("/session", (req, res) => welcomeController.deleteSession(req, res));

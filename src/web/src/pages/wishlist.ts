@@ -1,11 +1,28 @@
+import { Product } from "@shared/types";
+import { bootstrapSheetPromise } from "@web/components/BootstrapSheetLoader";
 import "@web/components/NavigationComponent";
 import "@web/components/WelcomeComponent";
+import "@web/components/FooterComponent";
 
 import { html } from "@web/helpers/webComponents";
+import { WishlistService } from "@web/services/WishlistService";
 
-class ExamplePageComponent extends HTMLElement {
-    public connectedCallback(): void {
+interface ShadowRootWithAdopted extends ShadowRoot {
+    adoptedStyleSheets: CSSStyleSheet[];
+}
+
+class WishlistPageComponent extends HTMLElement {
+    private _wishlistService = new WishlistService();
+
+    public async connectedCallback(): Promise<void> {
         this.attachShadow({ mode: "open" });
+
+        const root: ShadowRootWithAdopted = this.shadowRoot as ShadowRootWithAdopted;
+        const sheet: CSSStyleSheet = await bootstrapSheetPromise;
+        root.adoptedStyleSheets = [...root.adoptedStyleSheets, sheet];
+
+        const userId: number = 1;
+        const wishlist = await this._wishlistService.getUserWishlistProducts(userId);
 
         this.render();
     }
@@ -19,15 +36,9 @@ class ExamplePageComponent extends HTMLElement {
             <div>
                 <webshop-navigation></webshop-navigation>
 
-                <div>
-                    <h1>
-                        Wishlist page
-                    </h1>
+                
 
-                    <p>
-                        Dit is wishlist.html!
-                    </p>
-                </div>
+                <webshop-footer></webshop-footer>
             </div>
         `;
 
@@ -36,4 +47,4 @@ class ExamplePageComponent extends HTMLElement {
     }
 }
 
-window.customElements.define("webshop-page-example", ExamplePageComponent);
+window.customElements.define("webshop-page-wishlist", WishlistPageComponent);
