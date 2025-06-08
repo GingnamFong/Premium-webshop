@@ -40,6 +40,7 @@ export class IndexPageComponent extends HTMLElement {
                 <webshop-navigation></webshop-navigation>
                 <webshop-homepage></webshop-homepage>
                 <webshop-product></webshop-product>
+                <webshop-user></webshop-user>
                 <webshop-footer></webshop-footer>
             </div>
         `;
