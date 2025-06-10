@@ -1,6 +1,7 @@
 import "@web/components/NavigationComponent";
 import "@web/components/WelcomeComponent";
 import "@web/components/FooterComponent";
+import "@web/components/CartComponent";
 
 import { html } from "@web/helpers/webComponents";
 
@@ -19,16 +20,7 @@ class CartPageComponent extends HTMLElement {
         const element: HTMLElement = html`
             <div>
                 <webshop-navigation></webshop-navigation>
-
-                <div>
-                    <h1>
-                        Cart page
-                    </h1>
-
-                    <p>
-                        Dit is cart.html!
-                    </p>
-                </div>
+                <webshop-cart></webshop-cart>
                 <webshop-footer></webshop-footer>
             </div>
         `;
