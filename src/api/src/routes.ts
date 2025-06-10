@@ -3,28 +3,31 @@ import { WelcomeController } from "./controllers/WelcomeController";
 import { ProductController } from "./controllers/ProductController";
 import { LoginController } from "./controllers/LoginController";
 import { requireValidSessionMiddleware, sessionMiddleware } from "./middleware/sessionMiddleware";
+import { WishlistController } from "./controllers/WishlistController";
 
 // Create a router
 export const router: Router = Router();
 
-// Controllers instances
-const welcomeController: WelcomeController = new WelcomeController();
-const productController: ProductController = new ProductController();
-const loginController: LoginController = new LoginController();
-
-// Public routes
+// Setup endpoints
 router.get("/", (_, res) => {
     res.send("Welcome to the API!");
 });
 
 router.post("/login", (req, res) => loginController.login(req, res));
+// Forward endpoints to other routers
+const welcomeController: WelcomeController = new WelcomeController();
+const productController: ProductController = new ProductController();
+const wishlistController: WishlistController = new WishlistController();
 
 // Middleware to parse/check session
 router.use(sessionMiddleware);
 
 // Routes accessible with session
 router.get("/product/:id", (req, res) => productController.getProduct(req, res));
-router.get("/products", (req, res) => productController.getAllProducts(req, res));
+router.get("/products", (_req, res) => productController.getAllProducts(res));
+router.get("/editions/:name", (req, res) => productController.getProductEditions(req, res));
+
+router.get("/wishlist/:id", (req, res) => wishlistController.getUserWishlistProducts(req, res));
 
 router.get("/session", (req, res) => welcomeController.getSession(req, res));
 router.delete("/session", (req, res) => welcomeController.deleteSession(req, res));
