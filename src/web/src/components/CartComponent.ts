@@ -37,7 +37,8 @@ class CartPageComponent extends HTMLElement {
 
         this._cartItems = products.map((product, index) => ({
             product: {
-                ...product,
+                id: (product as any).id ?? (product as any).product_id,
+                title: product.title,
                 price: Number(product.price),
             },
             quantity: cart[index].quantity,
@@ -63,17 +64,17 @@ class CartPageComponent extends HTMLElement {
             <h1 class="mb-4">Your Cart</h1>
             <ul class="list-group mb-4">
                 ${this._cartItems.map(({ product, quantity }) => {
-    console.log("Rendering select for productId:", product.id); // Debug log
+                console.log("Rendering select for productId:", product.id); // Debug log
 
-    return `
+                return `
         <li class="list-group-item d-flex justify-content-between align-items-center" data-product-id="${product.id}">
             <div>
                 <strong>${product.title}</strong><br />
                 €${product.price.toFixed(2)} x 
                 <select class="quantity-select" data-product-id="${product.id}">
                     ${[...Array(10).keys()]
-                        .map(i => `<option value="${i + 1}" ${i + 1 === quantity ? "selected" : ""}>${i + 1}</option>`)
-                        .join("")}
+                    .map(i => `<option value="${i + 1}" ${i + 1 === quantity ? "selected" : ""}>${i + 1}</option>`)
+                    .join("")}
                 </select>
             </div>
             <div class="actions">
@@ -82,7 +83,7 @@ class CartPageComponent extends HTMLElement {
             </div>
         </li>
     `;
-}).join("")
+            }).join("")
 }
             </ul>
             <h5 class="text-end">
@@ -129,8 +130,8 @@ class CartPageComponent extends HTMLElement {
             console.log("Updated _cartItems:", this._cartItems);
 
             // Persist to sessionStorage
-            const updatedCart = this._cartItems.map(({ product, quantity }) => ({
-                productId: product.id,
+            const updatedCart: { productId: number; quantity: number }[] = this._cartItems.map(({ product, quantity }) => ({
+                productId: (product as Product).id,
                 quantity,
             }));
 
@@ -138,7 +139,6 @@ class CartPageComponent extends HTMLElement {
             sessionStorage.setItem("cart", JSON.stringify(updatedCart));
 
             this.render(); // Force full re-render so new value is reflected
-
         }
     }
 
