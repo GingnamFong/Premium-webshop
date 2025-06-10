@@ -33,7 +33,7 @@ export class NavigationComponent extends HTMLElement {
                     <div class="d-flex gap-3 ms-auto">
                         <a href="/wishlist" class="text-dark"><img src="/assets/img/icons/heart.svg"></a>
                         <!-- <a href="/products.html" class="text-dark"><i class="bi bi-heart fs-5">Products</i></a> -->
-                        <a href="#" class="text-dark"><img src="/assets/img/icons/cart.svg"></a>
+                        <a href="/cart.html" class="text-dark"><img src="/assets/img/icons/cart.svg"></a>
                         <a href="/login.html" class="text-dark"><img src="/assets/img/icons/account.svg"></a>
                     </div>
                 </div>

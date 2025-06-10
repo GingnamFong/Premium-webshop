@@ -1,5 +1,6 @@
 import "@web/components/NavigationComponent";
 import { html } from "@web/helpers/webComponents";
+import "@web/components/FooterComponent";
 
 class LoginPageComponent extends HTMLElement {
     public connectedCallback(): void {
@@ -12,7 +13,8 @@ class LoginPageComponent extends HTMLElement {
         if (!this.shadowRoot) return;
 
         const element: HTMLElement = html`
-            <main class="login-main">
+        <main class="login-main">
+            <webshop-navigation></webshop-navigation>
                 <div class="container box">
                     <div class="left">
                         <div class="heading-info">
@@ -54,6 +56,7 @@ class LoginPageComponent extends HTMLElement {
                         <img src="assets/img/..." alt="login" />
                     </div>
                 </div>
+                <webshop-footer></webshop-footer>
             </main>
         `;
 
