@@ -53,66 +53,61 @@ class CartPageComponent extends HTMLElement {
         container.className = "container py-5";
 
         if (this._cartItems.length === 0) {
-            container.innerHTML = "<h1 class=\"mb-4\">Your Cart</h1><p>Your cart is empty.</p>";
+            container.innerHTML = `
+            <h1 class="mb-4">Your Cart</h1>
+            <p>Your cart is empty.</p>
+        `;
         }
         else {
             container.innerHTML = `
             <h1 class="mb-4">Your Cart</h1>
             <ul class="list-group mb-4">
-                ${this._cartItems
-                .map(
-                    ({ product, quantity }) => `
-                            <li class="list-group-item d-flex justify-content-between align-items-center" data-product-id="${product.id}">
-                                <div>
-                                    <strong>${product.title}</strong><br />
-                                    €${product.price.toFixed(2)} x 
-                                    <select class="quantity-select" data-product-id="${product.id}">
-                                        ${[...Array(10).keys()]
-                        .map(
-                            i => `<option value="${i + 1}" ${
-                                                    i + 1 === quantity ? "selected" : ""
-                                                }>${i + 1}</option>`
-                        )
+                ${this._cartItems.map(({ product, quantity }) => {
+    console.log("Rendering select for productId:", product.id); // Debug log
+
+    return `
+        <li class="list-group-item d-flex justify-content-between align-items-center" data-product-id="${product.id}">
+            <div>
+                <strong>${product.title}</strong><br />
+                €${product.price.toFixed(2)} x 
+                <select class="quantity-select" data-product-id="${product.id}">
+                    ${[...Array(10).keys()]
+                        .map(i => `<option value="${i + 1}" ${i + 1 === quantity ? "selected" : ""}>${i + 1}</option>`)
                         .join("")}
-                                    </select>
-                                </div>
-                                <div class="actions">
-                                    <span class="fw-bold">€${(product.price * quantity).toFixed(2)}</span>
-                                    <button class="btn-trash" data-product-id="${product.id}" title="Remove item">🗑️</button>
-                                </div>
-                            </li>
-                        `
-                )
-                .join("")}
+                </select>
+            </div>
+            <div class="actions">
+                <span class="fw-bold">€${(product.price * quantity).toFixed(2)}</span>
+                <button class="btn-trash" data-product-id="${product.id}" title="Remove item">🗑️</button>
+            </div>
+        </li>
+    `;
+}).join("")
+}
             </ul>
             <h5 class="text-end">
                 Total: €
-                ${this._cartItems
-                    .reduce((sum, item) => sum + item.product.price * item.quantity, 0)
-                    .toFixed(2)}
+                ${this._cartItems.reduce((sum, item) => sum + item.product.price * item.quantity, 0).toFixed(2)}
             </h5>
             <h4 class="mt-4 text-end border-top pt-3">
                 Grand Total: €
                 <span class="text-success fw-bold">
-                    ${this._cartItems
-                        .reduce((sum, item) => sum + item.product.price * item.quantity, 0)
-                        .toFixed(2)}
+                    ${this._cartItems.reduce((sum, item) => sum + item.product.price * item.quantity, 0).toFixed(2)}
                 </span>
             </h4>
             <button class="btn btn-dark w-100 mt-3">Proceed to checkout</button>
         `;
         }
 
-        // Clear and append container
-        this.shadowRoot.innerHTML = "";
+        this.shadowRoot.innerHTML = ""; // safer than while-removeChild
         this.shadowRoot.appendChild(container);
 
-        // Quantity change listeners
         this.shadowRoot.querySelectorAll("select.quantity-select").forEach(select => {
             select.addEventListener("change", event => {
                 const target = event.target as HTMLSelectElement;
                 const productId = Number(target.dataset.productId);
                 const newQuantity = Number(target.value);
+                console.log("Quantity changed:", { productId, newQuantity });
                 this.handleQuantityChange(productId, newQuantity);
             });
         });
@@ -124,6 +119,43 @@ class CartPageComponent extends HTMLElement {
                 this.handleRemoveItem(productId);
             });
         });
+    }
+
+    private handleQuantityChange(productId: number, newQuantity: number): void {
+        const itemIndex = this._cartItems.findIndex(item => item.product.id === productId);
+        if (itemIndex !== -1) {
+            this._cartItems[itemIndex].quantity = newQuantity;
+
+            console.log("Updated _cartItems:", this._cartItems);
+
+            // Persist to sessionStorage
+            const updatedCart = this._cartItems.map(({ product, quantity }) => ({
+                productId: product.id,
+                quantity,
+            }));
+
+            console.log("Saving to sessionStorage:", updatedCart);
+            sessionStorage.setItem("cart", JSON.stringify(updatedCart));
+
+            this.render(); // Force full re-render so new value is reflected
+
+        }
+    }
+
+    private handleRemoveItem(productId: number): void {
+    // Verwijder uit cart
+        this._cartItems = this._cartItems.filter(item => item.product.id !== productId);
+
+        // Update sessionStorage
+        const updatedCart: { productId: number; quantity: number }[] = this._cartItems
+            .filter(({ product }) => typeof product === "object" && product !== null && "id" in product && typeof (product as Product).id === "number")
+            .map(({ product, quantity }) => ({
+                productId: (product).id,
+                quantity,
+            }));
+        sessionStorage.setItem("cart", JSON.stringify(updatedCart));
+
+        this.render();
     }
 }
 
