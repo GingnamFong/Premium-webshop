@@ -57,8 +57,24 @@ class ProductPageComponent extends HTMLElement {
                     ${this.renderHeading()}
                     ${this.renderEditions()}
                 </main>
-
                 <webshop-footer></webshop-footer>
+                <div id="toast" style="
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #ffffff;
+            color: #212529;
+            padding: 12px 20px;
+            border-radius: 8px;
+            border: 1px solid #212529;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+            z-index: 9999;
+            pointer-events: none;
+        ">
+            Added to cart!
+        </div>
             </div>
         `;
 
@@ -311,8 +327,23 @@ class ProductPageComponent extends HTMLElement {
 
                 sessionStorage.setItem("cart", JSON.stringify(cart));
                 console.log(`Product ${productId} added to cart`, cart);
+                this.showToast("Added to cart!");
             });
         });
+    }
+
+    private showToast(message: string): void {
+        if (!this.shadowRoot) return;
+
+        const toast: HTMLElement | null = this.shadowRoot.querySelector("#toast") as HTMLElement | null;
+        if (!toast) return;
+
+        toast.textContent = message;
+        toast.style.opacity = "1";
+
+        setTimeout(() => {
+            toast.style.opacity = "0";
+        }, 3000);
     }
 }
 window.customElements.define("webshop-page-product", ProductPageComponent);
