@@ -21,7 +21,7 @@ export class UserService implements IUserService {
                 throw new Error("Email bestaat al!");
             }
 
-            const hashedPassword = await bcrypt.hash(password, 10);
+            const hashedPassword: string = await bcrypt.hash(password, 10);
 
             const result: ResultSetHeader = await this._dbService.query<ResultSetHeader>(
                 connection,
@@ -36,7 +36,7 @@ export class UserService implements IUserService {
             );
 
             return {
-                id: result.insertId,
+                user_id: result.insertId,
                 first_name: firstName,
                 last_name: lastName,
                 email,
