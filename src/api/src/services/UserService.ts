@@ -66,14 +66,10 @@ export class UserService implements IUserService {
                 throw new Error("Onjuiste email en/of wachtwoord");
             }
 
-            return {
-                id: result.insertId,
-                email,
-                password,
-            };
+            return result[0];
         }
         catch (e) {
-            throw new Error(`Login mislukt: ${e}`);
+            throw new Error(`${e}`);
         }
         finally {
             connection.release();

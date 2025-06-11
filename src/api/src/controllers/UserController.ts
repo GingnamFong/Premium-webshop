@@ -11,7 +11,7 @@ export class UserController {
 
         try {
             const user: User = await this._userService.register(first_name, last_name, email, password);
-            res.status(201).json({ message: "User registered succesfully", userId: user.id });
+            res.status(201).json({ message: "User registered succesfully", userId: user.user_id });
         }
         catch (error) {
             res.status(400).json({ error: (error as Error).message });
@@ -23,8 +23,10 @@ export class UserController {
 
         try {
             const user: User = await this._userService.login(email, password);
-            // req.session.userId = user.id;
-            res.status(201).json({ message: "Login successful", userId: user.id });
+            res.status(200).json({
+                message: "Login successful",
+                userId: user.user_id,
+                email: user.email });
         }
         catch (error) {
             res.status(400).json({ error: (error as Error).message });

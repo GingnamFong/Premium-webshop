@@ -109,19 +109,19 @@ class ProductPageComponent extends HTMLElement {
                         <div class="row g-4">
                             <div class="col-md-4">
                                 <div class="image-container">
-                                    <img src="" alt="${product.title}">
+                                    <img src="https://placehold.co/300x300" alt="${product.title}">
                                     <div class="gradient-overlay"></div>
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="image-container">
-                                    <img src="" alt="${product.title}">
+                                    <img src="https://placehold.co/300x300" alt="${product.title}">
                                     <div class="gradient-overlay"></div>
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="image-container">
-                                    <img src="" alt="${product.title}">
+                                    <img src="https://placehold.co/300x300" alt="${product.title}">
                                     <div class="gradient-overlay"></div>
                                 </div>
                             </div>

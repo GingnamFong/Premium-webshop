@@ -1,5 +1,3 @@
-import { User } from "@shared/types";
-
 export class UserService {
     public async login(email: string, password: string): Promise<{ message: string; userId: number }> {
         const response: Response = await fetch(`${VITE_API_URL}login`, {
