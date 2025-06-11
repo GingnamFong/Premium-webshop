@@ -13,6 +13,9 @@ export class UserService {
         const response: Response = await fetch(`${VITE_API_URL}register`, {
             credentials: "include",
             method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
             body: JSON.stringify({ firstName, lastName, email, password }),
         });
         if (!response.ok) {

@@ -19,16 +19,10 @@ export class UserControllerNew {
     }
 
     public async createUser(req: Request, res: Response): Promise<void> {
-        const firstName: string = req.params.firstName;
-        const lastName: string = req.params.lastName;
-        const email: string = req.params.email;
-        const password: string = req.params.password;
-        console.log(firstName);
+        const { firstName, lastName, email, password } = req.body;
+
         try {
-            const createUser: boolean = await this._userService.createUser(firstName, lastName, email, password);
-            console.log(firstName);
-            res.json(createUser);
-            console.log(firstName);
+            const createUser: User = await this._userService.createUser(firstName, lastName, email, password);
         }
         catch (error) {
             res.status(404).json({ error: (error as Error).message });
