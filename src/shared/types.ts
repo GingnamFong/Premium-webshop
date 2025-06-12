@@ -36,13 +36,10 @@ export interface Product {
 };
 
 export interface User {
-    userId: number;
     user_id: number;
     first_name: string;
     last_name: string;
     email: string;
     password: string;
-    rank: string;
-    created_at: Date;
-    updated_at: Date;
+    rank_id: null;
 };

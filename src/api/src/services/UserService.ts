@@ -2,6 +2,7 @@ import { IUserService } from "@api/interfaces/IUserService";
 import { PoolConnection, ResultSetHeader } from "mysql2/promise";
 import { DatabaseService } from "./DatabaseService";
 import { User } from "@shared/types";
+import bcrypt from "bcryptjs";
 
 export class UserService implements IUserService {
     private readonly _dbService: DatabaseService = new DatabaseService();
@@ -20,6 +21,8 @@ export class UserService implements IUserService {
                 throw new Error("Email bestaat al!");
             }
 
+            const hashedPassword: string = await bcrypt.hash(password, 10);
+
             const result: ResultSetHeader = await this._dbService.query<ResultSetHeader>(
                 connection,
                 `
@@ -29,7 +32,7 @@ export class UserService implements IUserService {
                 firstName,
                 lastName,
                 email,
-                password
+                hashedPassword
             );
 
             return {
@@ -53,26 +56,32 @@ export class UserService implements IUserService {
         const connection: PoolConnection = await this._dbService.openConnection();
 
         try {
-            const result: User[] = await this._dbService.query<User[]>(
+            const users: User[] = await this._dbService.query<User[]>(
                 connection,
-                `SELECT * FROM user 
-                WHERE email = ? 
-                AND password = ?`,
-                email,
-                password
+                "SELECT * FROM user WHERE email = ?",
+                email
             );
 
-            if (result.length !== 1) {
+            if (users.length !== 1) {
                 throw new Error("Onjuiste email en/of wachtwoord");
             }
 
-            return result[0];
+            const user: User = users[0];
+
+            const passwordMatch: boolean = await bcrypt.compare(password, user.password);
+
+            if (!passwordMatch) {
+                throw new Error("Onjuiste email en/of wachtwoord");
+            }
+
+            return user;
         }
         catch (e) {
-            throw new Error(`${e}`);
+            throw new Error(`Login mislukt: ${(e as Error).message}`);
         }
         finally {
             connection.release();
         }
     }
+
 }

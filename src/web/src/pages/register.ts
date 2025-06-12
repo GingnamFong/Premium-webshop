@@ -107,7 +107,7 @@ class RegisterPageComponent extends HTMLElement {
             try {
                 await this._userService.register(firstName, lastName, email, password);
                 window.alert("Registratie succesvol!");
-                window.location.href = "/login"; // of direct naar dashboard
+                window.location.href = "/login";
             }
             catch (error) {
                 errorLine.textContent = (error as Error).message;

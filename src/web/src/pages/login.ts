@@ -105,7 +105,7 @@ class LoginPageComponent extends HTMLElement {
 
             try {
                 await this._userService.login(email, password);
-                // window.location.href = "/";
+                window.location.href = "/";
                 window.alert("Login succesvol!");
             }
             catch (error) {
