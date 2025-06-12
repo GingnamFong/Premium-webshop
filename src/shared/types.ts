@@ -24,6 +24,13 @@ export type SecretResponse = {
     userId: string;
 };
 
+export interface User {
+    firstName: string;
+    lastName: string;
+    email: string;
+    password: string;
+}
+
 export type AuthResponse = {
     message: string;
     userId: number;
