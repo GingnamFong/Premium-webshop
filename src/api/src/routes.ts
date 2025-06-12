@@ -4,6 +4,7 @@ import { ProductController } from "./controllers/ProductController";
 import { LoginController } from "./controllers/LoginController";
 import { requireValidSessionMiddleware, sessionMiddleware } from "./middleware/sessionMiddleware";
 import { WishlistController } from "./controllers/WishlistController";
+import { UserController } from "./controllers/UserController";
 
 // Create a router
 export const router: Router = Router();
@@ -18,6 +19,7 @@ router.post("/login", (req, res) => loginController.login(req, res));
 const welcomeController: WelcomeController = new WelcomeController();
 const productController: ProductController = new ProductController();
 const wishlistController: WishlistController = new WishlistController();
+const userController: UserController = new UserController();
 
 // Middleware to parse/check session
 router.use(sessionMiddleware);
@@ -28,6 +30,9 @@ router.get("/products", (_req, res) => productController.getAllProducts(res));
 router.get("/editions/:name", (req, res) => productController.getProductEditions(req, res));
 
 router.get("/wishlist/:id", (req, res) => wishlistController.getUserWishlistProducts(req, res));
+
+router.post("/register", (req, res) => userController.register(req, res));
+router.post("/login", (req, res) => userController.login(req, res));
 
 router.get("/session", (req, res) => welcomeController.getSession(req, res));
 router.delete("/session", (req, res) => welcomeController.deleteSession(req, res));
