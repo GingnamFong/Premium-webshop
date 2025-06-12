@@ -54,77 +54,72 @@ class CartPageComponent extends HTMLElement {
 
         const subtotal: number = this._cartItems.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
         const element: HTMLElement = html`
-            <div class="d-flex flex-column">
-                <main class="flex-grow-1">
-                    <div class="container-fluid">
-                        <div class="row">
-                            <!-- Cart items (left) -->
-                            <div class="col-md-8 bg-light p-5">
-                                <h2 class="mb-4">Shopping Cart</h2>
-                                ${this._cartItems.length === 0
-                                    ? "<p>Your cart is empty.</p>"
-                                    : `
-                                        <ul class="list-group">
-                                            ${this._cartItems.map(({ product, quantity }) => `
-                                            <li class="list-group-item p-3 mb-3 shadow-sm rounded-4 border-0 bg-white">
-                                                <div class="row align-items-center g-3">
-                                                
-                                                <!-- Spel afbeelding -->
-                                                <div class="col-auto">
-                                                    <img src="${product.cover}" alt="${product.title}" class="rounded-3" style="width: 130px; height: auto;">
-                                                </div>
-
-                                                <!-- Spelinformatie -->
-                                                <div class="col">
-                                                    <h5 class="mb-1">${product.title}</h5>
-                                                    <p class="mb-2 text-muted small">${product.editions} Edition</p>
-
-                                                    <!-- Quantity & verwijderen -->
-                                                    <div class="d-flex align-items-center">
-                                                    <select class="form-select form-select-sm w-auto quantity-select me-3" data-product-id="${product.id}">
-                                                        ${[...Array(10).keys()].map(i => `
-                                                        <option value="${i + 1}" ${i + 1 === quantity ? "selected" : ""}>${i + 1}</option>
-                                                        `).join("")}
-                                                    </select>
-                                                    <button class="btn btn-sm btn-outline-secondary btn-trash" data-product-id="${product.id}" title="Verwijder"><img style='width: 18px; height: 18px;' src="/assets/img/icons/trash.svg"></button>
-                                                    </div>
-                                                </div>
-
-                                                <!-- Prijzen -->
-                                                <div class="col-auto text-end">
-                                                    <div class="text-muted small">€${product.price.toFixed(2)} / piece</div>
-                                                    <div class="fw-bold fs-5">€${(product.price * quantity).toFixed(2)}</div>
-                                                </div>
-                                                
-                                                </div>
-                                            </li>
-                                            `).join("")}
-                                        </ul>
-                                    `}
+        <div class="d-flex flex-column">
+            <main class="flex-grow-1">
+            <div class="row g-0">
+                <!-- Linkerhelft: bg-light (van rand tot rand) -->
+                <div class="col-md-8 bg-light py-5 px-3">
+                <div class="container">
+                    <h2 class="mb-4">Shopping Cart</h2>
+                    ${this._cartItems.length === 0
+                    ? "<p>Your cart is empty.</p>"
+                    : `
+                        <ul class="list-group">
+                        ${this._cartItems.map(({ product, quantity }) => `
+                            <li class="list-group-item p-3 mb-3 shadow-sm rounded-4 border-0 bg-white">
+                            <div class="row align-items-center g-3">
+                                <div class="col-auto">
+                                <img src="${product.cover}" alt="${product.title}" class="rounded-3" style="width: 130px;">
+                                </div>
+                                <div class="col">
+                                <h5 class="mb-1">${product.title}</h5>
+                                <p class="mb-2 text-muted small">${product.editions || "Standard"} Edition</p>
+                                <div class="d-flex align-items-center">
+                                    <select class="form-select form-select-sm w-auto quantity-select me-3" data-product-id="${product.id}">
+                                    ${[...Array(10).keys()].map(i => `
+                                        <option value="${i + 1}" ${i + 1 === quantity ? "selected" : ""}>${i + 1}</option>
+                                    `).join("")}
+                                    </select>
+                                    <button class="btn btn-sm btn-outline-secondary btn-trash" data-product-id="${product.id}">
+                                    <img style="width: 18px; height: 18px;" src="/assets/img/icons/trash.svg">
+                                    </button>
+                                </div>
+                                </div>
+                                <div class="col-auto text-end">
+                                <div class="text-muted small">€${product.price.toFixed(2)} / stuk</div>
+                                <div class="fw-bold fs-5">€${(product.price * quantity).toFixed(2)}</div>
+                                </div>
                             </div>
+                            </li>
+                        `).join("")}
+                        </ul>
+                    `}
+                </div>
+                </div>
 
-                            <!-- Cost Summary (right) -->
-                            <div class="col-md-4 bg-white p-5">
-                                <h4 class="mb-4">Order Summary</h4>
-                                <div class="d-flex justify-content-between mb-2">
-                                    <span>Subtotal</span><span>€${subtotal.toFixed(2)}</span>
-                                </div>
-                                <div class="d-flex justify-content-between mb-2">
-                                    <span>Handling</span><span>€0.00</span>
-                                </div>
-                                <hr>
-                                <div class="d-flex justify-content-between fw-bold mb-4">
-                                    <span>Total</span><span>€${subtotal.toFixed(2)}</span>
-                                </div>
-                                <button class="btn btn-dark w-100 mb-4">Proceed to Checkout</button>
-                                <p class="text-muted small">
-                                    By proceeding, you agree to our Terms of Service and Refund Policy.
-                                </p>
-                            </div>
-                        </div>
+                <!-- Rechterhelft: bg-white (van rand tot rand) -->
+                <div class="col-md-4 bg-white py-5 px-4">
+                <div class="container">
+                    <h4 class="mb-4">Order Summary</h4>
+                    <div class="d-flex justify-content-between mb-2">
+                    <span>Subtotal</span><span>€${subtotal.toFixed(2)}</span>
                     </div>
-                </main>
+                    <div class="d-flex justify-content-between mb-2">
+                    <span>Handling</span><span>€0.00</span>
+                    </div>
+                    <hr>
+                    <div class="d-flex justify-content-between fw-bold mb-4">
+                    <span>Total</span><span>€${subtotal.toFixed(2)}</span>
+                    </div>
+                    <button class="btn btn-dark w-100 mb-4">Proceed to Checkout</button>
+                    <p class="text-muted small">
+                    By proceeding, you agree to our Terms of Service and Refund Policy.
+                    </p>
+                </div>
+                </div>
             </div>
+            </main>
+        </div>
         `;
 
         this.shadowRoot.innerHTML = "";

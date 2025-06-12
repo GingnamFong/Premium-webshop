@@ -30,5 +30,6 @@
         "@types/supertest": "6.0.3",
         "esbuild": "0.25.2",
         "supertest": "7.1.0"
-    }
+    },
+    "overrides":    {      "minimatch": "10.0.1"   }
 }
