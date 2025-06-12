@@ -33,9 +33,6 @@ class ProductPageComponent extends HTMLElement {
 
         document.title = `GameHub | ${this._product?.title}`;
 
-        console.log("PRODUCT:", this._product);
-        console.log("EDITIONS:", this._editions);
-
         this.render();
         this.AddToCart();
         this.AddToWishlist();
@@ -45,8 +42,6 @@ class ProductPageComponent extends HTMLElement {
         if (!this.shadowRoot) {
             return;
         }
-
-        const product: Product | null = this._product;
 
         const element: HTMLElement = html`
             <div>
@@ -58,8 +53,24 @@ class ProductPageComponent extends HTMLElement {
                     ${this.renderHeading()}
                     ${this.renderEditions()}
                 </main>
-
                 <webshop-footer></webshop-footer>
+                <div id="toast" style="
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #ffffff;
+            color: #212529;
+            padding: 12px 20px;
+            border-radius: 8px;
+            border: 1px solid #212529;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+            z-index: 9999;
+            pointer-events: none;
+        ">
+            Added to cart!
+        </div>
             </div>
         `;
 
@@ -91,7 +102,6 @@ class ProductPageComponent extends HTMLElement {
                         </small>
                     </nav>
                     <h1 class="display-4 fw-bold" style="margin-top: 10px; line-height: 1">${product.title}</h1>
-                    <small class="text-muted fw-lighter">Mojang Studios</small>
                     <h4 class="fw-lighter" style="margin-top: 15px;">€${Number(product!.price).toFixed(2)}</h4>
                     <div class="d-flex align-center">
                         <button class="btn btn-light me-2" style="width: 150px" data-product-id="${product.product_id}" data-action="cart">Add to Cart</button>
@@ -111,19 +121,19 @@ class ProductPageComponent extends HTMLElement {
                         <div class="row g-4">
                             <div class="col-md-4">
                                 <div class="image-container">
-                                    <img src="" alt="${product.title}">
+                                    <img src="https://placehold.co/300x300" alt="${product.title}">
                                     <div class="gradient-overlay"></div>
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="image-container">
-                                    <img src="" alt="${product.title}">
+                                    <img src="https://placehold.co/300x300" alt="${product.title}">
                                     <div class="gradient-overlay"></div>
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="image-container">
-                                    <img src="" alt="${product.title}">
+                                    <img src="https://placehold.co/300x300" alt="${product.title}">
                                     <div class="gradient-overlay"></div>
                                 </div>
                             </div>
@@ -150,9 +160,7 @@ class ProductPageComponent extends HTMLElement {
     }
 
     private renderEditions(): HTMLElement {
-        const product: Product | null = this._product;
-        const collectors: Product = this._editions.find(edition => edition.editions === "Collectors");
-        console.log("COLLECTORS:", collectors);
+        const editions: Product[] = this._editions;
 
         if (!collectors) {
             return html`

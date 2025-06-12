@@ -24,6 +24,15 @@ export type SecretResponse = {
     userId: string;
 };
 
+export type AuthResponse = {
+    message: string;
+    userId: number;
+};
+
+export type ErrorResponse = {
+    error: string;
+};
+
 export interface Product {
     product_id: number;
     title: string;
@@ -33,4 +42,16 @@ export interface Product {
     body_description: string;
     editions: string;
     price: number;
+};
+
+export interface User {
+    userId: number;
+    user_id: number;
+    first_name: string;
+    last_name: string;
+    email: string;
+    password: string;
+    rank: string;
+    created_at: Date;
+    updated_at: Date;
 };

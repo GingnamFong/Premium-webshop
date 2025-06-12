@@ -1,9 +1,11 @@
 import "@web/components/NavigationComponent";
 import "@web/components/WelcomeComponent";
+import "@web/components/FooterComponent";
+import "@web/components/CartComponent";
 
 import { html } from "@web/helpers/webComponents";
 
-class ExamplePageComponent extends HTMLElement {
+class CartPageComponent extends HTMLElement {
     public connectedCallback(): void {
         this.attachShadow({ mode: "open" });
 
@@ -18,16 +20,8 @@ class ExamplePageComponent extends HTMLElement {
         const element: HTMLElement = html`
             <div>
                 <webshop-navigation></webshop-navigation>
-
-                <div>
-                    <h1>
-                        Cart page
-                    </h1>
-
-                    <p>
-                        Dit is cart.html!
-                    </p>
-                </div>
+                <webshop-cart></webshop-cart>
+                <webshop-footer></webshop-footer>
             </div>
         `;
 
@@ -36,4 +30,4 @@ class ExamplePageComponent extends HTMLElement {
     }
 }
 
-window.customElements.define("webshop-page-example", ExamplePageComponent);
+window.customElements.define("webshop-page-cart", CartPageComponent);
