@@ -2,6 +2,10 @@ import { html } from "@web/helpers/webComponents";
 import { Product, ProductService } from "@web/services/ProductService";
 import { bootstrapSheetPromise } from "@web/components/BootstrapSheetLoader";
 
+interface ShadowRootWithAdopted extends ShadowRoot {
+    adoptedStyleSheets: CSSStyleSheet[];
+}
+
 class CartPageComponent extends HTMLElement {
     private _productService = new ProductService();
     private _cartItems: { product: Product; quantity: number }[] = [];
@@ -9,7 +13,7 @@ class CartPageComponent extends HTMLElement {
     public async connectedCallback(): Promise<void> {
         this.attachShadow({ mode: "open" });
 
-        const root = this.shadowRoot as ShadowRoot & { adoptedStyleSheets: CSSStyleSheet[] };
+        const root: ShadowRootWithAdopted = this.shadowRoot as ShadowRootWithAdopted;
         const sheet: CSSStyleSheet = await bootstrapSheetPromise;
         root.adoptedStyleSheets = [...root.adoptedStyleSheets, sheet];
 
@@ -19,7 +23,7 @@ class CartPageComponent extends HTMLElement {
     }
 
     private async loadCartProducts(): Promise<void> {
-        const cartRaw = sessionStorage.getItem("cart");
+        const cartRaw: string | null = sessionStorage.getItem("cart");
         const cart = cartRaw ? JSON.parse(cartRaw) : [];
 
         const products = await Promise.all(
@@ -135,23 +139,23 @@ class CartPageComponent extends HTMLElement {
 
         this.shadowRoot.querySelectorAll("select.quantity-select").forEach(select => {
             select.addEventListener("change", event => {
-                const target = event.target as HTMLSelectElement;
-                const productId = Number(target.dataset.productId);
-                const newQuantity = Number(target.value);
+                const target: HTMLSelectElement = event.target as HTMLSelectElement;
+                const productId: number = Number(target.dataset.productId);
+                const newQuantity: number = Number(target.value);
                 this.handleQuantityChange(productId, newQuantity);
             });
         });
 
         this.shadowRoot.querySelectorAll("button.btn-trash").forEach(button => {
             button.addEventListener("click", () => {
-                const productId = Number(button.dataset.productId);
+                const productId: number = Number((button as HTMLElement).dataset.productId);
                 this.handleRemoveItem(productId);
             });
         });
     }
 
     private handleQuantityChange(productId: number, newQuantity: number): void {
-        const itemIndex = this._cartItems.findIndex(item => item.product.id === productId);
+        const itemIndex: number = this._cartItems.findIndex(item => item.product.id === productId);
         if (itemIndex !== -1) {
             this._cartItems[itemIndex].quantity = newQuantity;
             sessionStorage.setItem("cart", JSON.stringify(this._cartItems.map(({ product, quantity }) => ({ productId: product.id, quantity }))));
