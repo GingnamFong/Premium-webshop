@@ -37,6 +37,7 @@ class ProductPageComponent extends HTMLElement {
         console.log("EDITIONS:", this._editions);
 
         this.render();
+        this.AddToCart();
     }
 
     private render(): void {
@@ -56,8 +57,24 @@ class ProductPageComponent extends HTMLElement {
                     ${this.renderHeading()}
                     ${this.renderEditions()}
                 </main>
-
                 <webshop-footer></webshop-footer>
+                <div id="toast" style="
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #ffffff;
+            color: #212529;
+            padding: 12px 20px;
+            border-radius: 8px;
+            border: 1px solid #212529;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+            z-index: 9999;
+            pointer-events: none;
+        ">
+            Added to cart!
+        </div>
             </div>
         `;
 
@@ -92,7 +109,7 @@ class ProductPageComponent extends HTMLElement {
                     <small class="text-muted fw-lighter">Mojang Studios</small>
                     <h4 class="fw-lighter" style="margin-top: 15px;">€${Number(product!.price).toFixed(2)}</h4>
                     <div class="d-flex align-center">
-                        <button class="btn btn-light me-2" style="width: 150px">Add to Cart</button>
+                        <button class="btn btn-light me-2" style="width: 150px" data-product-id="${product.product_id}">Add to Cart</button>
                         <button class="btn btn-light me-2"><img src="/assets/img/icons/heart.svg"></button>
                     </div>
                     <small class="d-block text-white text-decoration-none my-2 fw-lighter">Adventure, Action</small>
@@ -267,6 +284,48 @@ class ProductPageComponent extends HTMLElement {
             </section>
         `;
     }
-}
 
+    private AddToCart(): void {
+        if (!this.shadowRoot) return;
+
+        const buttons: NodeListOf<Element> = this.shadowRoot.querySelectorAll("[data-product-id]");
+
+        buttons.forEach(button => {
+            button.addEventListener("click", () => {
+                const productId: string | null = (button as HTMLElement).getAttribute("data-product-id");
+                if (!productId) return;
+
+                // Load existing cart from sessionStorage
+                const cartRaw: string | null = sessionStorage.getItem("cart");
+                const cart: { productId: number; quantity: number }[] = cartRaw ? JSON.parse(cartRaw) as { productId: number; quantity: number }[] : [];
+
+                const existingItem: { productId: number; quantity: number } | undefined = cart.find(item => item.productId === Number(productId));
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                }
+                else {
+                    cart.push({ productId: Number(productId), quantity: 1 });
+                }
+
+                sessionStorage.setItem("cart", JSON.stringify(cart));
+                console.log(`Product ${productId} added to cart`, cart);
+                this.showToast("Added to cart!");
+            });
+        });
+    }
+
+    private showToast(message: string): void {
+        if (!this.shadowRoot) return;
+
+        const toast: HTMLElement | null = this.shadowRoot.querySelector("#toast") as HTMLElement | null;
+        if (!toast) return;
+
+        toast.textContent = message;
+        toast.style.opacity = "1";
+
+        setTimeout(() => {
+            toast.style.opacity = "0";
+        }, 3000);
+    }
+}
 window.customElements.define("webshop-page-product", ProductPageComponent);

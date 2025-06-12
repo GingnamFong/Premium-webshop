@@ -21,12 +21,11 @@ class LoginPageComponent extends HTMLElement {
         root.adoptedStyleSheets = [...root.adoptedStyleSheets, sheet];
 
         this.render();
+        this.addEventListeners();
     }
 
     private render(): void {
-        if (!this.shadowRoot) {
-            return;
-        }
+        if (!this.shadowRoot) return;
 
         const element: HTMLElement = html`
             <div class="vh-100">
@@ -111,6 +110,51 @@ class LoginPageComponent extends HTMLElement {
             }
             catch (error) {
                 errorLine.textContent = (error as Error).message;
+            }
+        });
+    }
+
+    private addEventListeners(): void {
+        const loginButton: HTMLButtonElement = this.shadowRoot?.querySelector("#loginButton") as HTMLButtonElement;
+        const emailInput: HTMLInputElement = this.shadowRoot?.querySelector("#emailInput") as HTMLInputElement;
+        const passwordInput: HTMLInputElement = this.shadowRoot?.querySelector("#passwordInput") as HTMLInputElement;
+        const loginError: HTMLSpanElement = this.shadowRoot?.querySelector(".loginError") as HTMLSpanElement;
+
+        loginButton.addEventListener("click", async () => {
+            const email: string = emailInput.value.trim();
+            const password: string = passwordInput.value;
+
+            if (!email || !password) {
+                loginError.textContent = "Please enter both email and password.";
+                return;
+            }
+
+            loginError.textContent = "";
+
+            try {
+                const response = await fetch("http://localhost:3000/login", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({ email, password }),
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    loginError.textContent = data.error || "Login failed.";
+                    return;
+                }
+
+                console.log("Login success:", data);
+
+                window.location.href = "/home.html";
+            }
+            catch (error: unknown) {
+                const err: Error = error instanceof Error ? error : new Error(String(error));
+                console.error("Login error:", err);
+                loginError.textContent = "Server error, please try again.";
             }
         });
     }
