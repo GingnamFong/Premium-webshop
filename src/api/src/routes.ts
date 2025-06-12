@@ -1,7 +1,6 @@
 import { Router } from "express";
 import { WelcomeController } from "./controllers/WelcomeController";
 import { ProductController } from "./controllers/ProductController";
-import { LoginController } from "./controllers/LoginController";
 import { requireValidSessionMiddleware, sessionMiddleware } from "./middleware/sessionMiddleware";
 import { WishlistController } from "./controllers/WishlistController";
 import { UserController } from "./controllers/UserController";
@@ -14,7 +13,6 @@ router.get("/", (_, res) => {
     res.send("Welcome to the API!");
 });
 
-router.post("/login", (req, res) => loginController.login(req, res));
 // Forward endpoints to other routers
 const welcomeController: WelcomeController = new WelcomeController();
 const productController: ProductController = new ProductController();
