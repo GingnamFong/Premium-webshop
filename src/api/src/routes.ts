@@ -2,6 +2,7 @@ import { Router } from "express";
 import { WelcomeController } from "./controllers/WelcomeController";
 import { ProductController } from "./controllers/ProductController";
 import { UserControllerNew } from "./controllers/UserControllerNew";
+import { LoginController } from "./controllers/LoginController";
 import { requireValidSessionMiddleware, sessionMiddleware } from "./middleware/sessionMiddleware";
 
 // Create a router
@@ -16,6 +17,9 @@ router.get("/", (_, res) => {
 const welcomeController: WelcomeController = new WelcomeController();
 const productController: ProductController = new ProductController();
 const userControllerNew: UserControllerNew = new UserControllerNew();
+const wishlistController: WishlistController = new WishlistController();
+const userController: UserController = new UserController();
+
 
 // NOTE: After this line, all endpoints will check for a session.
 router.use(sessionMiddleware);
