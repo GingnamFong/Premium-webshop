@@ -24,7 +24,7 @@ Table product {
   created_at timestamp
   updated_at timestamp
   editions enum
-  price decimal
+  price number
 }
  
 Table cart {
@@ -75,7 +75,7 @@ Table order_product {
   order_id integer
   product_id integer
   quantity integer
-  price_each decimal
+  price_each number
 }
  
 Ref: user.rank_id > rank.id

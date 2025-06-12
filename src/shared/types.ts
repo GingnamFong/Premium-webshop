@@ -50,3 +50,15 @@ export interface Product {
     editions: string;
     price: number;
 };
+
+export interface User {
+    userId: number;
+    user_id: number;
+    first_name: string;
+    last_name: string;
+    email: string;
+    password: string;
+    rank: string;
+    created_at: Date;
+    updated_at: Date;
+};
