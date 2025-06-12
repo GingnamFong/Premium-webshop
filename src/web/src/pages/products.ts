@@ -30,6 +30,7 @@ class ProductsPageComponent extends HTMLElement {
         this.render();
         this.searchFunctionality();
         this.productClickListeners();
+        this.AddToWishlist();
     }
 
     private render(): void {
@@ -82,6 +83,25 @@ class ProductsPageComponent extends HTMLElement {
                 </main>
 
                 <webshop-footer></webshop-footer>
+
+                <div id="toast" style="
+                    position: fixed;
+                    top: 20px;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    background-color: #ffffff;
+                    color: #212529;
+                    padding: 12px 20px;
+                    border-radius: 8px;
+                    border: 1px solid #212529;
+                    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+                    opacity: 0;
+                    transition: opacity 0.3s ease-in-out;
+                    z-index: 9999;
+                    pointer-events: none;
+                ">
+                    Added to cart!
+                </div>
             </div>
         `;
 
@@ -99,6 +119,7 @@ class ProductsPageComponent extends HTMLElement {
             this._searchTerms = (e.target as HTMLInputElement).value.toLowerCase();
             productListElement.innerHTML = this.renderProducts();
             this.productClickListeners();
+            this.AddToWishlist();
         });
 
         searchButtonElement.addEventListener("click", () => {
@@ -106,6 +127,7 @@ class ProductsPageComponent extends HTMLElement {
             searchInputElement.value = "";
             productListElement.innerHTML = this.renderProducts();
             this.productClickListeners();
+            this.AddToWishlist();
         });
     }
 
@@ -119,7 +141,7 @@ class ProductsPageComponent extends HTMLElement {
                     <div class="position-relative" style="height: 200px; border-radius: 10px; overflow: hidden;">
                         <img src="${product.cover}" alt="${product.title}" class="w-100 h-100 object-fit-cover" style="border-radius: 10px;">
                         <div class="position-absolute top-0 end-0 m-2">
-                            <button class="btn btn-light rounded-sm wishlist-btn" type="button">
+                            <button class="btn btn-light rounded-sm wishlist-btn" type="button" data-product-id="${product.product_id}" data-action="wishlist">
                                 <img src="/assets/img/icons/heart.svg">
                             </button>
                         </div>
@@ -142,6 +164,49 @@ class ProductsPageComponent extends HTMLElement {
                 }
             });
         });
+    }
+
+    private AddToWishlist(): void {
+        if (!this.shadowRoot) return;
+
+        const buttons: NodeListOf<Element> = this.shadowRoot.querySelectorAll("[data-product-id][data-action='wishlist']");
+
+        buttons.forEach(button => {
+            button.addEventListener("click", event => {
+                event.stopPropagation();
+
+                const productId: string | null = (button as HTMLElement).getAttribute("data-product-id");
+                if (!productId) return;
+
+                const wishlistRaw: string | null = sessionStorage.getItem("wishlist");
+                const wishlist: { productId: number; quantity: number }[] = wishlistRaw ? JSON.parse(wishlistRaw) as { productId: number; quantity: number }[] : [];
+
+                const existingItem: { productId: number; quantity: number } | undefined = wishlist.find(item => item.productId === Number(productId));
+                if (existingItem) {
+                    existingItem.quantity += 0;
+                }
+                else {
+                    wishlist.push({ productId: Number(productId), quantity: 1 });
+                }
+
+                sessionStorage.setItem("wishlist", JSON.stringify(wishlist));
+                this.showToast("Added to wishlist!");
+            });
+        });
+    }
+
+    private showToast(message: string): void {
+        if (!this.shadowRoot) return;
+
+        const toast: HTMLElement | null = this.shadowRoot.querySelector("#toast") as HTMLElement | null;
+        if (!toast) return;
+
+        toast.textContent = message;
+        toast.style.opacity = "1";
+
+        setTimeout(() => {
+            toast.style.opacity = "0";
+        }, 3000);
     }
 }
 

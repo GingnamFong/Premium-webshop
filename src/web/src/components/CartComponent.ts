@@ -75,7 +75,7 @@ class CartPageComponent extends HTMLElement {
                                                 
                                                 <!-- Spel afbeelding -->
                                                 <div class="col-auto">
-                                                    <img src="${product.cover}" alt="${product.title}" class="rounded-3" style="width: 130px; height: auto;">
+                                                    <img src="${product.cover}" alt="${product.title}" class="rounded-3" style="width: 130px; height: 130px; object-fit: cover;">
                                                 </div>
 
                                                 <!-- Spelinformatie -->
