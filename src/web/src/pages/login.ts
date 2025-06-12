@@ -33,15 +33,6 @@ class LoginPageComponent extends HTMLElement {
                 <webshop-navigation></webshop-navigation>
 
                 <main>
-                    <!-- <form class="container py-5" id="login-form">
-                        <h2>Login</h2>
-                        <input type="email" id="email" placeholder="Email" required />
-                        <input type="password" id="password" placeholder="Password" required />
-                        <button type="submit">Login</button>
-                        <div id="error" class="error"></div>
-
-                        <a href="/register">Registreren?</a>
-                    </form> -->
                 <div class="d-flex align-items-center justify-content-center bg-light">
                     <div class="container-fluid">
                         <div class="row h-100">
