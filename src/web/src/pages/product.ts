@@ -35,6 +35,7 @@ class ProductPageComponent extends HTMLElement {
 
         this.render();
         this.AddToCart();
+        this.AddToWishlist();
     }
 
     private render(): void {
@@ -106,7 +107,7 @@ class ProductPageComponent extends HTMLElement {
                     <h4 class="fw-lighter" style="margin-top: 15px;">€${Number(product!.price).toFixed(2)}</h4>
                     <div class="d-flex align-center">
                         <button class="btn btn-light me-2" style="width: 150px" data-product-id="${product.product_id}">Add to Cart</button>
-                        <button class="btn btn-light me-2"><img src="/assets/img/icons/heart.svg"></button>
+                        <button class="btn btn-light me-2" data-product-id="${product.product_id}" data-action="wishlist"><img src="/assets/img/icons/heart.svg"></button>
                     </div>
                     <small class="d-block text-white text-decoration-none my-2 fw-lighter">Adventure, Action</small>
                 </div>
@@ -322,6 +323,33 @@ class ProductPageComponent extends HTMLElement {
         setTimeout(() => {
             toast.style.opacity = "0";
         }, 3000);
+    }
+
+    private AddToWishlist(): void {
+        if (!this.shadowRoot) return;
+
+        const buttons: NodeListOf<Element> = this.shadowRoot.querySelectorAll("[data-product-id][data-action='wishlist']");
+
+        buttons.forEach(button => {
+            button.addEventListener("click", () => {
+                const productId: string | null = (button as HTMLElement).getAttribute("data-product-id");
+                if (!productId) return;
+
+                const wishlistRaw: string | null = sessionStorage.getItem("wishlist");
+                const wishlist: { productId: number; quantity: number }[] = wishlistRaw ? JSON.parse(wishlistRaw) as { productId: number; quantity: number }[] : [];
+
+                const existingItem: { productId: number; quantity: number } | undefined = wishlist.find(item => item.productId === Number(productId));
+                if (existingItem) {
+                    existingItem.quantity += 0;
+                }
+                else {
+                    wishlist.push({ productId: Number(productId), quantity: 1 });
+                }
+
+                sessionStorage.setItem("wishlist", JSON.stringify(wishlist));
+                this.showToast("Added to wishlist!");
+            });
+        });
     }
 }
 window.customElements.define("webshop-page-product", ProductPageComponent);
