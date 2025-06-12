@@ -35,6 +35,7 @@ class ProductPageComponent extends HTMLElement {
 
         this.render();
         this.AddToCart();
+        this.AddToWishlist();
     }
 
     private render(): void {
@@ -103,8 +104,8 @@ class ProductPageComponent extends HTMLElement {
                     <h1 class="display-4 fw-bold" style="margin-top: 10px; line-height: 1">${product.title}</h1>
                     <h4 class="fw-lighter" style="margin-top: 15px;">€${Number(product!.price).toFixed(2)}</h4>
                     <div class="d-flex align-center">
-                        <button class="btn btn-light me-2" style="width: 150px" data-product-id="${product.product_id}">Add to Cart</button>
-                        <button class="btn btn-light me-2"><img src="/assets/img/icons/heart.svg"></button>
+                        <button class="btn btn-light me-2" style="width: 150px" data-product-id="${product.product_id}" data-action="cart">Add to Cart</button>
+                        <button class="btn btn-light me-2" data-product-id="${product.product_id}" data-action="wishlist"><img src="/assets/img/icons/heart.svg"></button>
                     </div>
                     <small class="d-block text-white text-decoration-none my-2 fw-lighter">Adventure, Action</small>
                 </div>
@@ -161,127 +162,144 @@ class ProductPageComponent extends HTMLElement {
     private renderEditions(): HTMLElement {
         const editions: Product[] = this._editions;
 
-        const standardEdition: Product[] = editions.filter(edition => edition.editions !== "Collectors");
-        const collectorEdition: Product[] = editions.find(edition => edition.editions === "Collectors");
-
-        const standardEditionHTML: string = standardEdition.map(product => `
-            <div class="col-md-6">
-                <div class="card shadow-sm rounded-4 h-100">
-                    <img src="${product.banner}" class="card-img-top rounded-top-4" alt="Minecraft ${product.editions} Edition">
-                    <div class="card-body d-flex flex-column justify-content-between h-100">
-                        <div>
-                            <small class="text-muted">${product.title}</small>
-                            <div class="d-flex justify-content-between align-items-center mt-1 mb-2">
-                                <h5 class="card-title m-0">${product.editions} Edition</h5>
-                                <span class="fw-semibold">€${Number(product.price).toFixed(2)}</span>
-                            </div>
-                        </div>
-                        <button class="btn btn-dark w-100 mt-3" data-product-id="${product.product_id}">Add to Cart</button>
-                    </div>
-                </div>
-            </div>            
-            `).join("");
-
-        const collectorEditionHTML: string = collectorEdition
-            ? `
-            <div class="bg-dark text-white py-5">
-                <div class="container text-center">
-                    <p class="text-warning mb-1">COLLECTORS EDITION</p>
-                    <h2 class="mb-4">Own a Piece of Gaming History.</h2>
-
-                    <div class="row justify-content-center align-items-stretch" style="gap: 0;">
-                    <!-- Image -->
-                    <div class="col-md-5 p-0" style="max-width: 400px;">
-                        <div style="
-                        position: relative;
-                        width: 100%;
-                        aspect-ratio: 1 / 1;
-                        overflow: hidden;
-                        border-top-left-radius: 0.5rem;
-                        border-bottom-left-radius: 0.5rem;
-                        ">
-                        <img 
-                            src="${collectorEdition.cover}" 
-                            alt="${collectorEdition.title} ${collectorEdition.editions} Edition" 
-                            style="
-                            width: 100%;
-                            height: 100%;
-                            object-fit: cover;
-                            "
-                        />
-                        </div>
-                    </div>
-
-                    <!-- Info Card -->
-                    <div class="col-md-5 p-0">
-                        <div style="
-                        background-color: #6c757d;
-                        color: white;
-                        display: flex;
-                        flex-direction: column;
-                        padding: 1.5rem;
-                        justify-content: center;
-                        height: 100%;
-                        border-top-right-radius: 0.5rem;
-                        border-bottom-right-radius: 0.5rem;
-                        ">
-                        <h5 style="color: #dee2e6;">${collectorEdition.title}</h5>
-                        <div class="d-flex justify-content-between align-items-center mb-3">
-                            <h3 class="mb-0">${collectorEdition.editions} Edition</h3>
-                            <span class="fw-bold">€${collectorEdition.price}</span>
-                        </div>
-
-                        <div class="row">
-                            <div class="col-6">
-                            <ul class="list-unstyled text-start">
-                                <li>• 20.000 tokens</li>
-                                <li>• Minecraft Cook Book</li>
-                                <li>• In-Game Cape</li>
-                            </ul>
-                            </div>
-                            <div class="col-6">
-                            <ul class="list-unstyled text-start">
-                                <li>• 24/7 Game Hosting</li>
-                                <li>• Limited Edition Soundtrack Vinyl</li>
-                            </ul>
-                            </div>
-                        </div>
-
-                        <button class="btn btn-light w-100 mt-3" data-product-id="${collectorEdition.product_id}">
-                            Add to Cart
-                        </button>
-                        </div>
-                    </div>
-                    </div>
-
-                </div>
-            </div>
-            `
-            : "";
-
-        return html`
-            <section class="py-5 bg-light">
-                <div>
-                    ${standardEdition.length > 0
-                    ? `
+        if (!collectors) {
+            return html`
+                <section class="py-5 bg-light">
+                    <div>
                         <div class="container py-5">
                             <div class="row g-4">
-                                ${standardEditionHTML}
+                            <!-- Standard Edition -->
+                                ${this._editions.filter(edition => edition.editions !== "Collectors").map(product =>
+                                `<div class="col-md-6">
+                                    <div class="card shadow-sm rounded-4 h-100">
+                                        <img src="${product.banner}" class="card-img-top rounded-top-4" alt="Minecraft Standard Edition">
+                                        <div class="card-body d-flex flex-column justify-content-between h-100">
+                                            <div>
+                                                <small class="text-muted">${product.title}</small>
+                                                <div class="d-flex justify-content-between align-items-center mt-1 mb-2">
+                                                    <h5 class="card-title m-0">${product.editions} Edition</h5>
+                                                    <span class="fw-semibold">€${Number(product.price).toFixed(2)}</span>
+                                                </div>
+                                            </div>
+                                            <button class="btn btn-dark w-100 mt-3" data-product-id="${product.product_id}" data-action="cart">Add to Cart</button>
+                                        </div>
+                                    </div>
+                                </div>`).join("")}
                             </div>
                         </div>
-                    `
-                    : ""}
+                    </div>
+                </section>        
+        `;
+        }
 
-                    ${collectorEditionHTML}
-                </div>
-            </section>
+        return html`
+                <section class="py-5 bg-light">
+                    <div>
+                        <div class="container py-5">
+                            <div class="row g-4">
+                            <!-- Standard Edition -->
+                                ${this._editions.filter(edition => edition.editions !== "Collectors").map(product =>
+                                `<div class="col-md-6">
+                                    <div class="card shadow-sm rounded-4 h-100">
+                                        <img src="${product.banner}" class="card-img-top rounded-top-4" alt="Minecraft Standard Edition">
+                                        <div class="card-body d-flex flex-column justify-content-between h-100">
+                                            <div>
+                                                <small class="text-muted">${product.title}</small>
+                                                <div class="d-flex justify-content-between align-items-center mt-1 mb-2">
+                                                    <h5 class="card-title m-0">${product.editions} Edition</h5>
+                                                    <span class="fw-semibold">€${Number(product.price).toFixed(2)}</span>
+                                                </div>
+                                            </div>
+                                            <button class="btn btn-dark w-100 mt-3" data-product-id="${product.product_id}">Add to Cart</button>
+                                        </div>
+                                    </div>
+                                </div>`).join("")}
+                            </div>
+                        </div>
+
+                        <div class="bg-dark text-white py-5">
+                            <div class="container text-center">
+                                <p class="text-warning mb-1">COLLECTORS EDITION</p>
+                                <h2 class="mb-4">Own a Piece of Gaming History.</h2>
+
+                                <div class="row justify-content-center align-items-stretch" style="gap: 0;">
+
+                                <!-- Image -->
+                                <div class="col-md-5 p-0" style="max-width: 400px;">
+                                    <div style="
+                                    position: relative;
+                                    width: 100%;
+                                    aspect-ratio: 1 / 1;
+                                    overflow: hidden;
+                                    border-top-left-radius: 0.5rem;
+                                    border-bottom-left-radius: 0.5rem;
+                                    ">
+                                    <img 
+                                        src="${collectors.cover}" 
+                                        alt="${collectors.title} ${collectors.editions} Edition" 
+                                        style="
+                                        width: 100%;
+                                        height: 100%;
+                                        object-fit: cover;
+                                        "
+                                    />
+                                    </div>
+                                </div>
+
+                                <!-- Info Card -->
+                                <div class="col-md-5 p-0">
+                                    <div style="
+                                    background-color: #6c757d;
+                                    color: white;
+                                    display: flex;
+                                    flex-direction: column;
+                                    padding: 1.5rem;
+                                    justify-content: center;
+                                    height: 100%;
+                                    border-top-right-radius: 0.5rem;
+                                    border-bottom-right-radius: 0.5rem;
+                                    ">
+                                    <h5 style="color: #dee2e6;">${collectors.title}</h5>
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <h3 class="mb-0">${collectors.editions} Edition</h3>
+                                        <span class="fw-bold">€${collectors.price}</span>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-6">
+                                        <ul class="list-unstyled text-start">
+                                            <li>• 20.000 tokens</li>
+                                            <li>• Minecraft Cook Book</li>
+                                            <li>• In-Game Cape</li>
+                                        </ul>
+                                        </div>
+                                        <div class="col-6">
+                                        <ul class="list-unstyled text-start">
+                                            <li>• 24/7 Game Hosting</li>
+                                            <li>• Limited Edition Soundtrack Vinyl</li>
+                                        </ul>
+                                        </div>
+                                    </div>
+
+                                    <button class="btn btn-light w-100 mt-3" data-product-id="${collectors.product_id}">
+                                        Add to Cart
+                                    </button>
+                                    </div>
+                                </div>
+
+                                </div>
+                            </div>
+                        </div>
+                       
+                    </div>
+                </section>        
         `;
     }
 
     private AddToCart(): void {
         if (!this.shadowRoot) return;
 
-        const buttons: NodeListOf<Element> = this.shadowRoot.querySelectorAll("[data-product-id]");
+        const buttons: NodeListOf<Element> = this.shadowRoot.querySelectorAll("[data-product-id][data-action='cart']");
 
         buttons.forEach(button => {
             button.addEventListener("click", () => {
@@ -307,10 +325,37 @@ class ProductPageComponent extends HTMLElement {
         });
     }
 
+    private AddToWishlist(): void {
+        if (!this.shadowRoot) return;
+
+        const buttons: NodeListOf<Element> = this.shadowRoot.querySelectorAll("[data-product-id][data-action='wishlist']");
+
+        buttons.forEach(button => {
+            button.addEventListener("click", () => {
+                const productId: string | null = (button as HTMLElement).getAttribute("data-product-id");
+                if (!productId) return;
+
+                const wishlistRaw: string | null = sessionStorage.getItem("wishlist");
+                const wishlist: { productId: number; quantity: number }[] = wishlistRaw ? JSON.parse(wishlistRaw) as { productId: number; quantity: number }[] : [];
+
+                const existingItem: { productId: number; quantity: number } | undefined = wishlist.find(item => item.productId === Number(productId));
+                if (existingItem) {
+                    existingItem.quantity += 0;
+                }
+                else {
+                    wishlist.push({ productId: Number(productId), quantity: 1 });
+                }
+
+                sessionStorage.setItem("wishlist", JSON.stringify(wishlist));
+                console.log(`Product ${productId} added to wishlist`, wishlist);
+            });
+        });
+    }
+
     private showToast(message: string): void {
         if (!this.shadowRoot) return;
 
-        const toast: HTMLElement | null = this.shadowRoot.querySelector("#toast") as HTMLElement | null;
+        const toast: HTMLElement | null = this.shadowRoot.querySelector("#toast");
         if (!toast) return;
 
         toast.textContent = message;
