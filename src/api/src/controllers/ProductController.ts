@@ -18,7 +18,7 @@ export class ProductController {
         }
     }
 
-    public async getAllProducts(_req: unknown, res: Response): Promise<void> {
+    public async getAllProducts(res: Response): Promise<void> {
         try {
             const products: Product[] = await this._productService.getAllProducts();
             res.json(products);

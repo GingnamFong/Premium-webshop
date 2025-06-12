@@ -21,17 +21,6 @@ class RegisterPageComponent extends HTMLElement {
         root.adoptedStyleSheets = [...root.adoptedStyleSheets, sheet];
 
         this.render();
-
-        const buttonElement: HTMLButtonElement = this.shadowRoot?.getElementById("button") as HTMLButtonElement;
-        const firstNameInput: HTMLInputElement = this.shadowRoot?.getElementById("firstName") as HTMLInputElement;
-        const lastNameInput: HTMLInputElement = this.shadowRoot?.getElementById("lastName") as HTMLInputElement;
-        const emailInput: HTMLInputElement = this.shadowRoot?.getElementById("email") as HTMLInputElement;
-        const passwordInput: HTMLInputElement = this.shadowRoot?.getElementById("password") as HTMLInputElement;
-        buttonElement.addEventListener("click", async () => {
-            const user: boolean = await this._userService.createUser(firstNameInput.value, lastNameInput.value, emailInput.value, passwordInput.value);
-            console.log(user);
-        });
-        console.log(buttonElement);
     }
 
     private render(): void {
