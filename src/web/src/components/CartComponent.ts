@@ -1,5 +1,6 @@
 import { html } from "@web/helpers/webComponents";
 import { Product, ProductService } from "@web/services/ProductService";
+import { bootstrapSheetPromise } from "@web/components/BootstrapSheetLoader";
 
 class CartPageComponent extends HTMLElement {
     private _productService = new ProductService();
@@ -7,29 +8,30 @@ class CartPageComponent extends HTMLElement {
 
     public async connectedCallback(): Promise<void> {
         this.attachShadow({ mode: "open" });
+
+        const root = this.shadowRoot as ShadowRoot & { adoptedStyleSheets: CSSStyleSheet[] };
+        const sheet: CSSStyleSheet = await bootstrapSheetPromise;
+        root.adoptedStyleSheets = [...root.adoptedStyleSheets, sheet];
+
         await this.loadCartProducts();
+
         this.render();
     }
 
     private async loadCartProducts(): Promise<void> {
-        const cartRaw: string | null = sessionStorage.getItem("cart");
-        const cart: { productId: number; quantity: number }[] = cartRaw
-            ? (JSON.parse(cartRaw) as { productId: number; quantity: number }[])
-            : [];
+        const cartRaw = sessionStorage.getItem("cart");
+        const cart = cartRaw ? JSON.parse(cartRaw) : [];
 
         const products = await Promise.all(
             cart.map(async item => {
                 try {
-                    const product = await this._productService.getProduct(item.productId);
-                    console.log("Fetched product from DB:", product);
-                    return product;
-                }
-                catch (error) {
-                    console.error(`Failed to fetch product ID ${item.productId}:`, error);
+                    return await this._productService.getProduct(item.productId);
+                } catch {
                     return {
                         id: item.productId,
                         title: "Unknown Product",
                         price: 0,
+                        cover: "",
                     };
                 }
             })
@@ -37,83 +39,109 @@ class CartPageComponent extends HTMLElement {
 
         this._cartItems = products.map((product, index) => ({
             product: {
-                id: (product as any).id ?? (product as any).product_id,
+                id: product.id ?? product.product_id,
                 title: product.title,
                 price: Number(product.price),
+                cover: product.cover,
+                edition: product.editions
             },
             quantity: cart[index].quantity,
         }));
     }
 
     private render(): void {
-        if (!this.shadowRoot) {
-            return;
-        }
+        if (!this.shadowRoot) return;
 
-        const container: HTMLDivElement = document.createElement("div");
-        container.className = "container py-5";
+        const subtotal: number = this._cartItems.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
+        const element: HTMLElement = html`
+            <div class="d-flex flex-column">
+                <main class="flex-grow-1 bg-light">
+                    <div class="container">
+                        <div class="row">
+                            <!-- Cart items (left) -->
+                            <div class="col-md-8 bg-light py-5" style="padding-right: 40px">
+                                <h2 class="mb-4">Shopping Cart</h2>
+                                ${this._cartItems.length === 0
+                                    ? "<p>Your cart is empty.</p>"
+                                    : `
+                                        <ul class="list-group">
+                                            ${this._cartItems.map(({ product, quantity }) => `
+                                            <li class="list-group-item p-3 mb-3 shadow-sm rounded-4 border-0 bg-white">
+                                                <div class="row align-items-center g-3">
+                                                
+                                                <!-- Spel afbeelding -->
+                                                <div class="col-auto">
+                                                    <img src="${product.cover}" alt="${product.title}" class="rounded-3" style="width: 130px; height: auto;">
+                                                </div>
 
-        if (this._cartItems.length === 0) {
-            container.innerHTML = `
-            <h1 class="mb-4">Your Cart</h1>
-            <p>Your cart is empty.</p>
-        `;
-        }
-        else {
-            container.innerHTML = `
-            <h1 class="mb-4">Your Cart</h1>
-            <ul class="list-group mb-4">
-                ${this._cartItems.map(({ product, quantity }) => {
-                console.log("Rendering select for productId:", product.id); // Debug log
+                                                <!-- Spelinformatie -->
+                                                <div class="col">
+                                                    <h5 class="mb-1">${product.title}</h5>
+                                                    <p class="mb-2 text-muted small">${product.edition} Edition</p>
 
-                return `
-        <li class="list-group-item d-flex justify-content-between align-items-center" data-product-id="${product.id}">
-            <div>
-                <strong>${product.title}</strong><br />
-                €${product.price.toFixed(2)} x 
-                <select class="quantity-select" data-product-id="${product.id}">
-                    ${[...Array(10).keys()]
-                    .map(i => `<option value="${i + 1}" ${i + 1 === quantity ? "selected" : ""}>${i + 1}</option>`)
-                    .join("")}
-                </select>
+                                                    <!-- Quantity & verwijderen -->
+                                                    <div class="d-flex align-items-center">
+                                                    <select class="form-select form-select-sm w-auto quantity-select me-3" data-product-id="${product.id}">
+                                                        ${[...Array(10).keys()].map(i => `
+                                                        <option value="${i + 1}" ${i + 1 === quantity ? "selected" : ""}>${i + 1}</option>
+                                                        `).join("")}
+                                                    </select>
+                                                    <button class="btn btn-sm btn-outline-secondary btn-trash" data-product-id="${product.id}" title="Delete"><img style="width: 20px; height: 20px" src="/assets/img/icons/trash.svg"></button>
+                                                    </div>
+                                                </div>
+
+                                                <!-- Prijzen -->
+                                                <div class="col-auto text-end">
+                                                    <div class="text-muted small">€${product.price.toFixed(2)} / piece</div>
+                                                    <div class="fw-bold fs-5">€${(product.price * quantity).toFixed(2)}</div>
+                                                </div>
+                                                
+                                                </div>
+                                            </li>
+                                            `).join("")}
+                                        </ul>
+                                    `}
+                            </div>
+
+                            <!-- Cost Summary (right) -->
+                            <div class="col-md-4 bg-white p-5">
+                                <div class="position-sticky" style="top: 30px;">
+                                    <h4 class="mb-4">Order Summary</h4>
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span>Subtotal</span><span>€${subtotal.toFixed(2)}</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span>Handling</span><span>€0.00</span>
+                                    </div>
+                                    <hr>
+                                    <div class="d-flex justify-content-between fw-bold mb-4">
+                                        <span>Total</span><span>€${subtotal.toFixed(2)}</span>
+                                    </div>
+                                    <button class="btn btn-dark w-100 mb-4">Proceed to Checkout</button>
+                                    <p class="text-muted small">
+                                        By proceeding, you agree to our Terms of Service and Refund Policy.
+                                    </p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </main>
             </div>
-            <div class="actions">
-                <span class="fw-bold">€${(product.price * quantity).toFixed(2)}</span>
-                <button class="btn-trash" data-product-id="${product.id}" title="Remove item">🗑️</button>
-            </div>
-        </li>
-    `;
-            }).join("")
-}
-            </ul>
-            <h5 class="text-end">
-                Total: €
-                ${this._cartItems.reduce((sum, item) => sum + item.product.price * item.quantity, 0).toFixed(2)}
-            </h5>
-            <h4 class="mt-4 text-end border-top pt-3">
-                Grand Total: €
-                <span class="text-success fw-bold">
-                    ${this._cartItems.reduce((sum, item) => sum + item.product.price * item.quantity, 0).toFixed(2)}
-                </span>
-            </h4>
-            <button class="btn btn-dark w-100 mt-3">Proceed to checkout</button>
         `;
-        }
 
-        this.shadowRoot.innerHTML = ""; // safer than while-removeChild
-        this.shadowRoot.appendChild(container);
+        this.shadowRoot.innerHTML = "";
+        this.shadowRoot.append(element);
 
         this.shadowRoot.querySelectorAll("select.quantity-select").forEach(select => {
             select.addEventListener("change", event => {
                 const target = event.target as HTMLSelectElement;
                 const productId = Number(target.dataset.productId);
                 const newQuantity = Number(target.value);
-                console.log("Quantity changed:", { productId, newQuantity });
                 this.handleQuantityChange(productId, newQuantity);
             });
         });
 
-        // Remove buttons
         this.shadowRoot.querySelectorAll("button.btn-trash").forEach(button => {
             button.addEventListener("click", () => {
                 const productId = Number(button.dataset.productId);
@@ -126,35 +154,14 @@ class CartPageComponent extends HTMLElement {
         const itemIndex = this._cartItems.findIndex(item => item.product.id === productId);
         if (itemIndex !== -1) {
             this._cartItems[itemIndex].quantity = newQuantity;
-
-            console.log("Updated _cartItems:", this._cartItems);
-
-            // Persist to sessionStorage
-            const updatedCart: { productId: number; quantity: number }[] = this._cartItems.map(({ product, quantity }) => ({
-                productId: (product as Product).id,
-                quantity,
-            }));
-
-            console.log("Saving to sessionStorage:", updatedCart);
-            sessionStorage.setItem("cart", JSON.stringify(updatedCart));
-
-            this.render(); // Force full re-render so new value is reflected
+            sessionStorage.setItem("cart", JSON.stringify(this._cartItems.map(({ product, quantity }) => ({ productId: product.id, quantity }))));
+            this.render();
         }
     }
 
     private handleRemoveItem(productId: number): void {
-    // Verwijder uit cart
         this._cartItems = this._cartItems.filter(item => item.product.id !== productId);
-
-        // Update sessionStorage
-        const updatedCart: { productId: number; quantity: number }[] = this._cartItems
-            .filter(({ product }) => typeof product === "object" && product !== null && "id" in product && typeof (product as Product).id === "number")
-            .map(({ product, quantity }) => ({
-                productId: (product).id,
-                quantity,
-            }));
-        sessionStorage.setItem("cart", JSON.stringify(updatedCart));
-
+        sessionStorage.setItem("cart", JSON.stringify(this._cartItems.map(({ product, quantity }) => ({ productId: product.id, quantity }))));
         this.render();
     }
 }
