@@ -2,6 +2,7 @@ import typechecksPlugin from "@hboictcloud/vite-plugin-typechecks";
 import { globSync } from "glob";
 import { resolve } from "path";
 import { defineConfig, loadEnv } from "vite";
+import tailwindcss from '@tailwindcss/vite'
 import tsconfigPaths from "vite-tsconfig-paths";
 
 export default defineConfig(config => {
@@ -45,6 +46,7 @@ export default defineConfig(config => {
             },
         },
         plugins: [
+            tailwindcss(),
             tsconfigPaths(),
             typechecksPlugin({
                 tsConfigPath: "./tsconfig.json",

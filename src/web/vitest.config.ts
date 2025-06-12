@@ -1,9 +1,11 @@
 import tsconfigPaths from "vite-tsconfig-paths";
 import { defineConfig } from "vitest/config";
+import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
     plugins: [
         tsconfigPaths(),
+        tailwindcss(),
     ],
     test: {
         setupFiles: [
