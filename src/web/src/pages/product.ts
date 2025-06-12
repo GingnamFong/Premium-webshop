@@ -47,8 +47,8 @@ class ProductPageComponent extends HTMLElement {
 
                 <main>
                     <section class="position-relative overflow-hidden" style="height: 60vh;">
-                        <img src="${product.banner}" 
-                                alt="${product.title}"
+                        <img src="${product?.banner}" 
+                                alt="${product?.title}"
                                 class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover"
                                 style="z-index: -2;">
 
@@ -63,12 +63,12 @@ class ProductPageComponent extends HTMLElement {
                                     <span class="me-2">/</span>
                                     <a href="/products" class="text-white text-decoration-none me-2">All Games</a>
                                     <span class="me-2">/</span>
-                                    <a href="/" class="text-white text-decoration-none">${product.title}</a>
+                                    <a href="/" class="text-white text-decoration-none">${product?.title}</a>
                                 </small>
                             </nav>
-                            <h1 class="display-4 fw-bold" style="margin-top: 10px; line-height: 1">${product.title}</h1>
+                            <h1 class="display-4 fw-bold" style="margin-top: 10px; line-height: 1">${product?.title}</h1>
                             <small class="text-muted fw-lighter">Mojang Studios</small>
-                            <h4 class="fw-lighter" style="margin-top: 15px;">€${Number(product!.price).toFixed(2)}</h4>
+                            <h4 class="fw-lighter" style="margin-top: 15px;">€${Number(product?.price).toFixed(2)}</h4>
                             <div class="d-flex align-center">
                                 <button class="btn btn-light me-2" style="width: 150px">Add to Cart</button>
                                 <button class="btn btn-light me-2"><img src="/assets/img/icons/heart.svg"></button>
@@ -82,19 +82,19 @@ class ProductPageComponent extends HTMLElement {
                             <div class="row g-4">
                                 <div class="col-md-4">
                                     <div class="image-container">
-                                        <img src="minecraft1.jpg" alt="${product.title}">
+                                        <img src="minecraft1.jpg" alt="${product?.title}">
                                         <div class="gradient-overlay"></div>
                                     </div>
                                 </div>
                                 <div class="col-md-4">
                                     <div class="image-container">
-                                        <img src="minecraft2.jpg" alt="${product.title}">
+                                        <img src="minecraft2.jpg" alt="${product?.title}">
                                         <div class="gradient-overlay"></div>
                                     </div>
                                 </div>
                                 <div class="col-md-4">
                                     <div class="image-container">
-                                        <img src="minecraft3.jpg" alt="${product.title}">
+                                        <img src="minecraft3.jpg" alt="${product?.title}">
                                         <div class="gradient-overlay"></div>
                                     </div>
                                 </div>

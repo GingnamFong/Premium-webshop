@@ -19,10 +19,13 @@ export class UserControllerNew {
     }
 
     public async createUser(req: Request, res: Response): Promise<void> {
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
         const { firstName, lastName, email, password } = req.body;
 
         try {
+            // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
             const createUser: User = await this._userService.createUser(firstName, lastName, email, password);
+            console.log(createUser);
         }
         catch (error) {
             res.status(404).json({ error: (error as Error).message });
