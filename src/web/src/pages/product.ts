@@ -312,6 +312,7 @@ class ProductPageComponent extends HTMLElement {
 
                 sessionStorage.setItem("cart", JSON.stringify(cart));
                 console.log(`Product ${productId} added to cart`, cart);
+                this.showToast("Added to cart!");
             });
         });
     }
@@ -341,6 +342,20 @@ class ProductPageComponent extends HTMLElement {
                 console.log(`Product ${productId} added to wishlist`, wishlist);
             });
         });
+    }
+
+    private showToast(message: string): void {
+        if (!this.shadowRoot) return;
+
+        const toast: HTMLElement | null = this.shadowRoot.querySelector("#toast");
+        if (!toast) return;
+
+        toast.textContent = message;
+        toast.style.opacity = "1";
+
+        setTimeout(() => {
+            toast.style.opacity = "0";
+        }, 3000);
     }
 }
 window.customElements.define("webshop-page-product", ProductPageComponent);
