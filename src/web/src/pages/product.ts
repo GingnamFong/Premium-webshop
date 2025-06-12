@@ -33,9 +33,6 @@ class ProductPageComponent extends HTMLElement {
 
         document.title = `GameHub | ${this._product?.title}`;
 
-        console.log("PRODUCT:", this._product);
-        console.log("EDITIONS:", this._editions);
-
         this.render();
         this.AddToCart();
     }
@@ -44,8 +41,6 @@ class ProductPageComponent extends HTMLElement {
         if (!this.shadowRoot) {
             return;
         }
-
-        const product: Product | null = this._product;
 
         const element: HTMLElement = html`
             <div>
@@ -58,23 +53,25 @@ class ProductPageComponent extends HTMLElement {
                     ${this.renderEditions()}
                 </main>
                 <webshop-footer></webshop-footer>
+                
                 <div id="toast" style="
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            background-color: #ffffff;
-            color: #212529;
-            padding: 12px 20px;
-            border-radius: 8px;
-            border: 1px solid #212529;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-            opacity: 0;
-            transition: opacity 0.3s ease-in-out;
-            z-index: 9999;
-            pointer-events: none;
-        ">
-            Added to cart!
-        </div>
+                    position: fixed;
+                    top: 20px;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    background-color: #ffffff;
+                    color: #212529;
+                    padding: 12px 20px;
+                    border-radius: 8px;
+                    border: 1px solid #212529;
+                    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+                    opacity: 0;
+                    transition: opacity 0.3s ease-in-out;
+                    z-index: 9999;
+                    pointer-events: none;
+                ">
+                    Added to cart!
+                </div>
             </div>
         `;
 
@@ -106,7 +103,6 @@ class ProductPageComponent extends HTMLElement {
                         </small>
                     </nav>
                     <h1 class="display-4 fw-bold" style="margin-top: 10px; line-height: 1">${product.title}</h1>
-                    <small class="text-muted fw-lighter">Mojang Studios</small>
                     <h4 class="fw-lighter" style="margin-top: 15px;">€${Number(product!.price).toFixed(2)}</h4>
                     <div class="d-flex align-center">
                         <button class="btn btn-light me-2" style="width: 150px" data-product-id="${product.product_id}">Add to Cart</button>

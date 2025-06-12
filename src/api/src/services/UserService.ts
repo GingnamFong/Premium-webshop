@@ -36,7 +36,7 @@ export class UserService implements IUserService {
             );
 
             return {
-                id: result.insertId,
+                user_id: result.insertId,
                 first_name: firstName,
                 last_name: lastName,
                 email,
@@ -83,5 +83,4 @@ export class UserService implements IUserService {
             connection.release();
         }
     }
-
 }
