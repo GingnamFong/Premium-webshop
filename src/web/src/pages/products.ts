@@ -41,46 +41,8 @@ class ProductsPageComponent extends HTMLElement {
         const element: HTMLElement = html`
             <div>
                 <webshop-navigation></webshop-navigation>
-
-                <main>
-                    <section class="text-center mb-5 mt-5 container">
-                        <nav class="mb-2">
-                            <small><a href="/" class="text-muted text-decoration-none">Home</a> / <span>All Games</span></small>
-                        </nav>
-                        <h1 class="">A Library Built with Intention</h1>
-                        <p class="text-muted">Not just a list of games — but a handpicked experience.<br>Explore, discover, and play with purpose.</p>
-
-                        <div class="d-flex justify-content-center align-items-center gap-2 mt-4 flex-wrap ">
-                            <div class="input-group w-auto">
-                                <span class="input-group-text bg-white border-end-0"><img src="/assets/img/icons/search.svg"></span>
-                                <input type="text" class="form-control border-start-0 search-game-function" placeholder="Search a game.." />
-                                <button class="btn btn-outline-secondary search-close-function" type="button">&times;</button>
-                            </div>
-                        </div>
-                    </section>   
-
-                    <section class="container">
-                        <div class="row g-3" id="product-list">
-                            ${this.renderProducts()}
-                        </div>
-                    </section>
-
-                    <section class="container">
-                        <nav aria-label="Page navigation example">
-                        <ul class="pagination justify-content-center">
-                            <li class="page-item disabled">
-                            <a class="page-link">Previous</a>
-                            </li>
-                            <li class="page-item"><a class="page-link" href="#">1</a></li>
-                            <li class="page-item"><a class="page-link" href="#">2</a></li>
-                            <li class="page-item"><a class="page-link" href="#">3</a></li>
-                            <li class="page-item">
-                            <a class="page-link" href="#">Next</a>
-                            </li>
-                        </ul>
-                        </nav>                     
-                    </section>
-                </main>
+                
+                ${this.renderProductsHTML()}
 
                 <webshop-footer></webshop-footer>
 
@@ -207,6 +169,50 @@ class ProductsPageComponent extends HTMLElement {
         setTimeout(() => {
             toast.style.opacity = "0";
         }, 3000);
+    }
+
+    private renderProductsHTML(): string {
+        return `
+                <main>
+                    <section class="text-center mb-5 mt-5 container">
+                        <nav class="mb-2">
+                            <small><a href="/" class="text-muted text-decoration-none">Home</a> / <span>All Games</span></small>
+                        </nav>
+                        <h1 class="">A Library Built with Intention</h1>
+                        <p class="text-muted">Not just a list of games — but a handpicked experience.<br>Explore, discover, and play with purpose.</p>
+
+                        <div class="d-flex justify-content-center align-items-center gap-2 mt-4 flex-wrap ">
+                            <div class="input-group w-auto">
+                                <span class="input-group-text bg-white border-end-0"><img src="/assets/img/icons/search.svg"></span>
+                                <input type="text" class="form-control border-start-0 search-game-function" placeholder="Search a game.." />
+                                <button class="btn btn-outline-secondary search-close-function" type="button">&times;</button>
+                            </div>
+                        </div>
+                    </section>   
+
+                    <section class="container">
+                        <div class="row g-3" id="product-list">
+                            ${this.renderProducts()}
+                        </div>
+                    </section>
+
+                    <section class="container">
+                        <nav aria-label="Page navigation example">
+                        <ul class="pagination justify-content-center">
+                            <li class="page-item disabled">
+                            <a class="page-link">Previous</a>
+                            </li>
+                            <li class="page-item"><a class="page-link" href="#">1</a></li>
+                            <li class="page-item"><a class="page-link" href="#">2</a></li>
+                            <li class="page-item"><a class="page-link" href="#">3</a></li>
+                            <li class="page-item">
+                            <a class="page-link" href="#">Next</a>
+                            </li>
+                        </ul>
+                        </nav>                     
+                    </section>
+                </main>        
+        `;
     }
 }
 

@@ -30,6 +30,56 @@ class LoginPageComponent extends HTMLElement {
             <div class="vh-100">
                 <webshop-navigation></webshop-navigation>
 
+                ${this.renderLoginHTML()}
+                
+                <webshop-footer></webshop-footer>
+
+                <div id="toast" style="
+                    position: fixed;
+                    top: 20px;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    background-color: #ffffff;
+                    color: #212529;
+                    padding: 12px 20px;
+                    border-radius: 8px;
+                    border: 1px solid #212529;
+                    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+                    opacity: 0;
+                    transition: opacity 0.3s ease-in-out;
+                    z-index: 9999;
+                    pointer-events: none;">
+                </div>     
+            </div>
+        `;
+
+        this.shadowRoot.firstChild?.remove();
+        this.shadowRoot.append(element);
+
+        this.shadowRoot.getElementById("login-form")?.addEventListener("submit", async e => {
+            e.preventDefault();
+
+            const email: string = (this.shadowRoot?.getElementById("email") as HTMLInputElement).value;
+            const password: string = (this.shadowRoot?.getElementById("password") as HTMLInputElement).value;
+            const errorLine: HTMLDivElement = this.shadowRoot?.getElementById("error") as HTMLDivElement;
+
+            try {
+                await this._userService.login(email, password);
+                this.showToast("Welcome back!");
+                // window.alert("Login succesvol!");
+
+                setTimeout(() => {
+                    window.location.href = "/";
+                }, 1000);
+            }
+            catch (error) {
+                errorLine.textContent = (error as Error).message;
+            }
+        });
+    }
+
+    private renderLoginHTML(): string {
+        return `
                 <main>
                     <div class="d-flex align-items-center justify-content-center bg-light">
                         <div class="container-fluid">
@@ -75,32 +125,23 @@ class LoginPageComponent extends HTMLElement {
                                 </div>
                             </div>
                         </div>
-                    </div>
-                </main>
-
-                <webshop-footer></webshop-footer>
-            </div>
+                    </div>   
+                </main>     
         `;
+    }
 
-        this.shadowRoot.firstChild?.remove();
-        this.shadowRoot.append(element);
+    private showToast(message: string): void {
+        if (!this.shadowRoot) return;
 
-        this.shadowRoot.getElementById("login-form")?.addEventListener("submit", async e => {
-            e.preventDefault();
+        const toast: HTMLElement | null = this.shadowRoot.querySelector("#toast");
+        if (!toast) return;
 
-            const email: string = (this.shadowRoot?.getElementById("email") as HTMLInputElement).value;
-            const password: string = (this.shadowRoot?.getElementById("password") as HTMLInputElement).value;
-            const errorLine: HTMLDivElement = this.shadowRoot?.getElementById("error") as HTMLDivElement;
+        toast.textContent = message;
+        toast.style.opacity = "1";
 
-            try {
-                await this._userService.login(email, password);
-                window.location.href = "/";
-                window.alert("Login succesvol!");
-            }
-            catch (error) {
-                errorLine.textContent = (error as Error).message;
-            }
-        });
+        setTimeout(() => {
+            toast.style.opacity = "0";
+        }, 3000);
     }
 }
 

@@ -53,6 +53,7 @@ class ProductPageComponent extends HTMLElement {
                     ${this.renderHeading()}
                     ${this.renderEditions()}
                 </main>
+                
                 <webshop-footer></webshop-footer>
                 
                 <div id="toast" style="
