@@ -131,7 +131,7 @@ class WishlistPageComponent extends HTMLElement {
                 }
 
                 sessionStorage.setItem("cart", JSON.stringify(cart));
-                this.showToast("Added to wishlist!");
+                this.showToast("Added to cart!");
                 console.log(`Product ${productId} added to cart`, cart);
             });
         });

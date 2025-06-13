@@ -53,7 +53,7 @@ class ProductPageComponent extends HTMLElement {
                     ${this.renderHeading()}
                     ${this.renderEditions()}
                 </main>
-                
+
                 <webshop-footer></webshop-footer>
                 
                 <div id="toast" style="
@@ -172,7 +172,7 @@ class ProductPageComponent extends HTMLElement {
         const standardEditionHTML: string = standardEdition.map(product => `
             <div class="col-md-6">
                 <div class="card shadow-sm rounded-4 h-100">
-                    <img src="${product.banner}" class="card-img-top rounded-top-4" alt="Minecraft ${product.editions} Edition">
+                    <img src="${product.banner}" class="card-img-top rounded-top-4" alt="Minecraft ${product.editions} Edition" style="height: 200px; object-fit: cover;">
                     <div class="card-body d-flex flex-column justify-content-between h-100">
                         <div>
                             <small class="text-muted">${product.title}</small>
