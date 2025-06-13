@@ -19,9 +19,7 @@ class CartPageComponent extends HTMLElement {
 
         const element: HTMLElement = html`
             <div>
-                <webshop-navigation></webshop-navigation>
                 <webshop-cart></webshop-cart>
-                <webshop-footer></webshop-footer>
             </div>
         `;
 

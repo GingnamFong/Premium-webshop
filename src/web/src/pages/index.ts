@@ -3,9 +3,8 @@ import "@web/components/WelcomeComponent";
 import "@web/components/HomepageComponent";
 import "@web/components/FooterComponent";
 import "@web/components/ProductComponent";
-import { WebshopEvent } from "@web/enums/WebshopEvent";
+
 import { html } from "@web/helpers/webComponents";
-import { WebshopEventService } from "@web/services/WebshopEventService";
 import { bootstrapSheetPromise } from "@web/components/BootstrapSheetLoader";
 
 interface ShadowRootWithAdopted extends ShadowRoot {
@@ -13,19 +12,12 @@ interface ShadowRootWithAdopted extends ShadowRoot {
 }
 
 export class IndexPageComponent extends HTMLElement {
-    private _webshopEventService: WebshopEventService = new WebshopEventService();
-
     public async connectedCallback(): Promise<void> {
         this.attachShadow({ mode: "open" });
 
         const root: ShadowRootWithAdopted = this.shadowRoot as ShadowRootWithAdopted;
         const sheet: CSSStyleSheet = await bootstrapSheetPromise;
         root.adoptedStyleSheets = [...root.adoptedStyleSheets, sheet];
-
-        // NOTE: This is just an example event, remove it!
-        this._webshopEventService.addEventListener<string>(WebshopEvent.Welcome, message => {
-            console.log(`Welcome event triggered: ${message}`);
-        });
 
         this.render();
     }
