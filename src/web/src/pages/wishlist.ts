@@ -42,7 +42,14 @@ class WishlistPageComponent extends HTMLElement {
             <webshop-navigation></webshop-navigation>
 
             <main class="container py-5">
-                <h2 class="mb-4">Wishlist</h2>
+                <nav class="mb-2">
+                    <small>
+                        <a href="/" class="text-black text-decoration-none me-2">Home</a>
+                        <span class="me-2">/</span>
+                        <a href="#" class="text-black text-decoration-none">Wishlist</a>
+                    </small>
+                </nav>                
+                <h2 class="mb-4">My wishlist</h2>
                 <div class="row g-4">
                     ${
                         this._wishlistProducts.length === 0
@@ -133,7 +140,7 @@ class WishlistPageComponent extends HTMLElement {
     private showToast(message: string): void {
         if (!this.shadowRoot) return;
 
-        const toast: HTMLElement | null = this.shadowRoot.querySelector("#toast") as HTMLElement | null;
+        const toast: HTMLElement | null = this.shadowRoot.querySelector("#toast");
         if (!toast) return;
 
         toast.textContent = message;

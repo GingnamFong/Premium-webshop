@@ -166,7 +166,7 @@ class ProductPageComponent extends HTMLElement {
         const editions: Product[] = this._editions;
 
         const standardEdition: Product[] = editions.filter(edition => edition.editions !== "Collectors");
-        const collectorEdition: Product[] = editions.find(edition => edition.editions === "Collectors");
+        const collectorEdition: Product = editions.find(edition => edition.editions === "Collectors");
 
         const standardEditionHTML: string = standardEdition.map(product => `
             <div class="col-md-6">
@@ -188,79 +188,65 @@ class ProductPageComponent extends HTMLElement {
 
         const collectorEditionHTML: string = collectorEdition
             ? `
-            <div class="bg-dark text-white py-5">
-                <div class="container text-center">
-                    <p class="text-warning mb-1">COLLECTORS EDITION</p>
-                    <h2 class="mb-4">Own a Piece of Gaming History.</h2>
+            <section class="bg-black text-white py-5">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <p class="text-uppercase text-warning mb-1 fw-light">COLLECTORS EDITION</p>
+                    <h2>Own a Piece of Gaming History.</h2>
+                </div>
 
-                    <div class="row justify-content-center align-items-stretch" style="gap: 0;">
-                    <!-- Image -->
-                    <div class="col-md-5 p-0" style="max-width: 400px;">
-                        <div style="
-                        position: relative;
-                        width: 100%;
-                        aspect-ratio: 1 / 1;
-                        overflow: hidden;
-                        border-top-left-radius: 0.5rem;
-                        border-bottom-left-radius: 0.5rem;
-                        ">
-                        <img 
-                            src="${collectorEdition.cover}" 
-                            alt="${collectorEdition.title} ${collectorEdition.editions} Edition" 
-                            style="
-                            width: 100%;
-                            height: 100%;
-                            object-fit: cover;
-                            "
-                        />
-                        </div>
+                <div class="row justify-content-center align-items-stretch g-0 shadow rounded overflow-hidden" style="background-color: #2A3132;">
+                <!-- Left: Image -->
+                <div class="col-md-5 position-relative">
+                    <img src="${collectorEdition.cover}" 
+                        alt="${collectorEdition.title} Collector's Edition" 
+                        class="img-fluid w-100 h-100 object-fit-cover">
+                </div>
+
+                <!-- Right: Content -->
+                <div class="col-md-7 p-5 position-relative d-flex flex-column justify-content-between">
+                    <!-- Wishlist Button -->
+                    <button class="btn btn-outline-light position-absolute top-0 end-0 m-3" data-product-id="${collectorEdition.product_id}" data-action="wishlist">
+                        <img src="/assets/img/icons/heart.svg" alt="Wishlist" width="20" style="filter: invert(1);">
+                    </button>
+
+                    <div>
+                    <h6 class="mb-1 fw-light" style="color: #EEEFF2">${collectorEdition.title}</h6>
+                    <div class="d-flex justify-content-between">
+                        <h3 class="text-white">${collectorEdition.editions} Edition</h3>
+                        <p class="h5 mt-2 text-light">€${collectorEdition.price}</p>
                     </div>
 
-                    <!-- Info Card -->
-                    <div class="col-md-5 p-0">
-                        <div style="
-                        background-color: #6c757d;
-                        color: white;
-                        display: flex;
-                        flex-direction: column;
-                        padding: 1.5rem;
-                        justify-content: center;
-                        height: 100%;
-                        border-top-right-radius: 0.5rem;
-                        border-bottom-right-radius: 0.5rem;
-                        ">
-                        <h5 style="color: #dee2e6;">${collectorEdition.title}</h5>
-                        <div class="d-flex justify-content-between align-items-center mb-3">
-                            <h3 class="mb-0">${collectorEdition.editions} Edition</h3>
-                            <span class="fw-bold">€${collectorEdition.price}</span>
-                        </div>
+                    <hr class="bg-secondary">
 
-                        <div class="row">
-                            <div class="col-6">
-                            <ul class="list-unstyled text-start">
-                                <li>• 20.000 tokens</li>
-                                <li>• Minecraft Cook Book</li>
-                                <li>• In-Game Cape</li>
-                            </ul>
-                            </div>
-                            <div class="col-6">
-                            <ul class="list-unstyled text-start">
-                                <li>• 24/7 Game Hosting</li>
-                                <li>• Limited Edition Soundtrack Vinyl</li>
-                            </ul>
-                            </div>
+                    <!-- Features -->
+                    <div class="row text-white">
+                        <div class="col-6">
+                        <ul class="list-unstyled small" style="color: #EEEFF2;">
+                            <li>• 20.000 tokens</li>
+                            <li>• Minecraft Cook Book</li>
+                            <li>• In-Game Cape</li>
+                        </ul>
                         </div>
-
-                        <button class="btn btn-light w-100 mt-3" data-product-id="${collectorEdition.product_id}">
-                            Add to Cart
-                        </button>
+                        <div class="col-6">
+                        <ul class="list-unstyled small" style="color: #EEEFF2;">
+                            <li>• 24/7 Game Hosting</li>
+                            <li>• Vinyl Soundtrack</li>
+                        </ul>
                         </div>
                     </div>
                     </div>
 
+                    <!-- Add to Cart -->
+                    <div class="mt-3">
+                    <button class="btn btn-light w-100 mt-2" data-product-id="${collectorEdition.product_id}">
+                        Add to Cart
+                    </button>
+                    </div>
+                </div>
                 </div>
             </div>
-            `
+            </section>`
             : "";
 
         return html`

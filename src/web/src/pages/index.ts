@@ -37,10 +37,7 @@ export class IndexPageComponent extends HTMLElement {
 
         const element: HTMLElement = html`
             <div>
-                <webshop-navigation></webshop-navigation>
                 <webshop-homepage></webshop-homepage>
-                <webshop-product></webshop-product>
-                <webshop-footer></webshop-footer>
             </div>
         `;
 

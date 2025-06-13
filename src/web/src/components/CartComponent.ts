@@ -58,13 +58,21 @@ class CartPageComponent extends HTMLElement {
 
         const subtotal: number = this._cartItems.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
         const element: HTMLElement = html`
+        
             <div class="d-flex flex-column">
                 <main class="flex-grow-1 bg-light">
                     <div class="container">
                         <div class="row">
-                            <!-- Cart items (left) -->
+                            <!-- Cart items (left) -->                             
                             <div class="col-md-8 bg-light py-5" style="padding-right: 40px">
-                                <h2 class="mb-4">Shopping Cart</h2>
+                                <nav class="mb-2">
+                                    <small>
+                                        <a href="/" class="text-black text-decoration-none me-2">Home</a>
+                                        <span class="me-2">/</span>
+                                        <a href="#" class="text-black text-decoration-none">Cart</a>
+                                    </small>
+                                </nav>   
+                                <h2 class="mb-4">My shopping cart</h2>
                                 ${this._cartItems.length === 0
                                     ? "<p>Your cart is empty.</p>"
                                     : `
