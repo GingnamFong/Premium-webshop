@@ -1,64 +1,98 @@
 /**
- * Represents a session
+ * Geeft de sessiegegevens terug
  */
 export type SessionResponse = {
-    /** ID of the session */
+    /** ID van de sessie */
     sessionId: string;
 };
 
 /**
- * Represents a welcome message
+ * Geeft een welkomstbericht terug
  */
 export type WelcomeResponse = {
-    /** Contents of the welcome message */
+    /** Inhoud van het welkomstbericht */
     message: string;
 };
 
 /**
- * Represents a secret message
+ * Geeft een geheimbericht terug
  */
 export type SecretResponse = {
-    /** ID of the session */
+    /** ID van de sessie */
     sessionId: string;
-    /** ID of the user */
+    /** ID van de gebruiker */
     userId: string;
 };
 
 /**
- * Represents a wishlist product
+ * Geeft het antwoord van de gebruikers terug
+ */
+export type UserResponse = {
+    /** Inhoud die wordt ontvangen van de API */
+    message: string;
+    /** ID van de gebruiker */
+    userId: number;
+};
+
+/**
+ * Geeft het antwoord van de gebruikers terug
+ */
+export type WishlistProductsResponse = {
+    /** ID van het product */
+    product_id: number;
+    /** Titel van het product */
+    title: string;
+    /** Prijs van het product */
+    price: number;
+};
+
+/**
+ * Geeft een foutmelding terug van de API
+ */
+export type ErrorResponse = {
+    /** Optioneel bericht van de API */
+    error?: string;
+};
+
+/**
+ * Een product op de verlanglijst
  */
 export type WishlistItem = {
+    /** ID van. het product */
     productId: number;
+    /** Kwantiteit van het product */
     quantity: number;
 };
 
 /**
- * Represents a cart product
+ * Een product in de cart
  */
 export type CartItem = {
+    /** ID van. het product */
     productId: number;
+    /** Kwantiteit van het product */
     quantity: number;
 };
 
 /**
- * Represents a product
+ * Beschrijft een product in de webshop
  */
 export interface Product {
-    /** ID of the product */
+    /** ID van het product */
     product_id: number;
-    /** Title of the product */
+    /** Naam van het product */
     title: string;
-    /** URL to the product's cover image */
+    /** URL naar de coverafbeelding van het product */
     cover: string;
-    /** URL to the product's banner image */
+    /** URL naar de bannerafbeelding van het product */
     banner: string;
-    /** Heading text of the product */
+    /** Hoofdtekst van het product */
     body_header: string;
-    /** Descripion text of the product */
+    /** Beschrijving van het product */
     body_description: string;
-    /** Type of edition of the product */
+    /** Soort editie (standaard/premium/collectors) */
     editions: string;
-    /** Price of the product */
+    /** Prijs van het product in euro's */
     price: number;
 };
 
