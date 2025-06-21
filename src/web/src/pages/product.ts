@@ -258,7 +258,7 @@ class ProductPageComponent extends HTMLElement {
 
                 // Haal winkelwagen data uit sessionStorage of maak een lege array aan
                 const cartRaw: string | null = sessionStorage.getItem("cart");
-                const cart: CartItem[] = cartRaw ? JSON.parse(cartRaw) as { productId: number; quantity: number }[] : [];
+                const cart: CartItem[] = cartRaw ? JSON.parse(cartRaw) as CartItem[] : [];
 
                 // Zoek item in winkelwagen
                 const existingItem: CartItem | undefined = cart.find(item => item.productId === Number(productId));
