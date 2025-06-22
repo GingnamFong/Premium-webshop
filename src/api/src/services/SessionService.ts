@@ -12,7 +12,7 @@ export class SessionService implements ISessionService {
     private static readonly OneMinuteInMilliseconds = 60_000;
     private static readonly ExpirationTimeInMinutes = 1;
 
-    private readonly _databaseService: DatabaseService = new DatabaseService();
+    private _databaseService: DatabaseService = DatabaseService.getInstance();
 
     public async createSession(userId: number): Promise<string | undefined> {
         const connection: PoolConnection = await this._databaseService.openConnection();

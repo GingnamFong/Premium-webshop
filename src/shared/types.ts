@@ -33,6 +33,7 @@ export interface Product {
     body_description: string;
     editions: string;
     price: number;
+    editions_visible: boolean;
 };
 
 export type RegisterDTO = {
