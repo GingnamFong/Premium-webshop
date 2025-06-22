@@ -31,9 +31,10 @@ router.use(sessionMiddleware);
 router.get("/product/:id", (req, res) => productController.getProduct(req, res));
 router.get("/products", (_req, res) => productController.getAllProducts(res));
 router.get("/editions/:name", (req, res) => productController.getProductEditions(req, res));
-
+// wishlist producten uit de database halen
 router.get("/wishlist/:id", (req, res) => wishlistController.getUserWishlistProducts(req, res));
-
+// product toevoegen aan wishlist
+router.post("/:userId/products/:productId", (req, res) => wishlistController.addProductToWishlist(req, res));
 router.post("/register", (req, res) => userController.register(req, res));
 router.post("/login", (req, res) => userController.login(req, res));
 

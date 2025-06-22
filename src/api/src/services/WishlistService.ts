@@ -1,21 +1,14 @@
-import { IProductService } from "@api/interfaces/IProductService";
-import { Product } from "@shared/types";
-import { DatabaseService } from "@api/services/DatabaseService";
-import { PoolConnection } from "mysql2/promise";
+import { WishlistRepository } from "@api/repositories/WishlistRepository";
+import { WishlistProduct } from "@shared/types";
 
 export class WishlistService {
-    private _dbService: DatabaseService = new DatabaseService();
+    public constructor(private readonly wishlistRepo: WishlistRepository) {}
 
-    public async getUserWishlistProducts(userId: number): Promise<{ product_id: number; title: string; price: number }[]> {
-        const connection: PoolConnection = await this._dbService.openConnection();
+    public async getUserWishlistProducts(userId: number): Promise<WishlistProduct[]> {
+        return this.wishlistRepo.getWishlistProducts(userId);
+    }
 
-        try {
-            const result = await this._dbService.query(connection, "SELECT p.product_id, p.title, p.price FROM wishlist w JOIN wishlist_product wp ON wp.wishlist_id = w.wishlist_id JOIN product p ON p.product_id = wp.product_id WHERE w.user_id = ?", userId);
-
-            return result as { product_id: number; title: string; price: number }[];
-        }
-        finally {
-            connection.release();
-        }
+    public async addProductToWishlist(userId: number, productId: number): Promise<void> {
+        await this.wishlistRepo.addProductToWishlist(userId, productId);
     }
 }

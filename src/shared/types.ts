@@ -47,6 +47,12 @@ export type LoginDTO = {
     password: string;
 };
 
+export type WishlistProduct = {
+    product_id: number;
+    title: string;
+    price: number;
+};
+
 export interface User {
     user_id: number;
     first_name: string;
