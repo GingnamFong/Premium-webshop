@@ -35,11 +35,23 @@ export interface Product {
     price: number;
 };
 
+export type RegisterDTO = {
+    first_name: string;
+    last_name: string;
+    email: string;
+    password: string;
+};
+
+export type LoginDTO = {
+    email: string;
+    password: string;
+};
+
 export interface User {
     user_id: number;
     first_name: string;
     last_name: string;
     email: string;
     password: string;
-    rank_id: null;
+    rank_id: number | null;
 };

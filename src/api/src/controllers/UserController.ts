@@ -1,35 +1,24 @@
 import { IUserService } from "@api/interfaces/IUserService";
-import { UserService } from "@api/services/UserService";
-import { Request, Response } from "express";
 import { User } from "@shared/types";
+import { Request, Response } from "express";
+import { RegisterDTO, LoginDTO } from "@shared/types";
 
 export class UserController {
-    private readonly _userService: IUserService = new UserService();
+    public constructor(private readonly _userService: IUserService) {}
 
-    public async register(req: Request, res: Response): Promise<void> {
-        const { first_name, last_name, email, password } = req.body;
+    public register = async (req: Request, res: Response): Promise<void> => {
+        const dataRegister: RegisterDTO = req.body as RegisterDTO;
+        const user: User = await this._userService.register(dataRegister);
+        res.status(201).json({ message: "User registered successfully", userId: user.user_id });
+    };
 
-        try {
-            const user: User = await this._userService.register(first_name, last_name, email, password);
-            res.status(201).json({ message: "User registered succesfully", userId: user.user_id });
-        }
-        catch (error) {
-            res.status(400).json({ error: (error as Error).message });
-        }
-    }
-
-    public async login(req: Request, res: Response): Promise<void> {
-        const { email, password } = req.body;
-
-        try {
-            const user: User = await this._userService.login(email, password);
-            res.status(200).json({
-                message: "Login successful",
-                userId: user.user_id,
-                email: user.email });
-        }
-        catch (error) {
-            res.status(400).json({ error: (error as Error).message });
-        }
-    }
+    public login = async (req: Request<object, object, LoginDTO>, res: Response): Promise<void> => {
+        const dataLogin: LoginDTO = req.body;
+        const user: User = await this._userService.login(dataLogin);
+        res.status(200).json({
+            message: "Login successful",
+            userId: user.user_id,
+            email: user.email,
+        });
+    };
 }
