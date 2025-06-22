@@ -6,7 +6,7 @@ import { config } from "dotenv";
 import express, { Express } from "express";
 import "express-async-errors";
 import { router } from "./routes";
-import { errorHandler } from "./middleware/errorMiddleware";
+import { errorMiddleware } from "./middleware/errorMiddleware";
 
 // Create an Express application
 export const app: Express = express();
@@ -33,7 +33,7 @@ app.use(cookieParser());
 app.use("/", router);
 
 // Handles incoming errors
-app.use(errorHandler);
+app.use(errorMiddleware);
 
 // Start the Express application by listening for connections on the configured port
 const port: number = (process.env.PORT || 8080) as number;

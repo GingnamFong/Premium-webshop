@@ -1,7 +1,7 @@
-export class UserError extends Error {
+export class errorHandler extends Error {
     public constructor(public statusCode: number, message: string) {
         super(message);
-        this.name = "UserError";
+        this.name = "errorHanler";
         Error.captureStackTrace(this, this.constructor);
     }
 }

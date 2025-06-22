@@ -1,8 +1,8 @@
 import { Request, Response, NextFunction } from "express";
-import { UserError } from "../errors/UserError";
+import { errorHandler } from "../errors/errorHandler";
 
-export function errorHandler(err: unknown, _req: Request, res: Response, _next: NextFunction): void {
-    if (err instanceof UserError) {
+export function errorMiddleware(err: unknown, _req: Request, res: Response, _next: NextFunction): void {
+    if (err instanceof errorHandler) {
         res.status(err.statusCode).json({ error: err.message });
     }
     else {

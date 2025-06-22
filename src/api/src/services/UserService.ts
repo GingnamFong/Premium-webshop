@@ -1,7 +1,7 @@
 import { IUserService } from "@api/interfaces/IUserService";
 import { UserRepository } from "../repositories/UserRepository";
 import { LoginDTO, RegisterDTO, User } from "@shared/types";
-import { UserError } from "../errors/UserError";
+import { errorHandler } from "../errors/errorHandler";
 import bcrypt from "bcryptjs";
 
 export class UserService implements IUserService {
@@ -11,7 +11,7 @@ export class UserService implements IUserService {
         const { first_name, last_name, email, password } = data;
 
         const userExists: User | null = await this._userRepo.findByEmail(email);
-        if (userExists) throw new UserError(400, "Email bestaat al!");
+        if (userExists) throw new errorHandler(400, "Email bestaat al!");
 
         const hashedPassword: string = await bcrypt.hash(password, 10);
         const userId: number = await this._userRepo.create({
@@ -35,13 +35,13 @@ export class UserService implements IUserService {
         const user: User | null = await this._userRepo.findByEmail(data.email);
 
         if (!user) {
-            throw new UserError(401, "Onjuiste email of wachtwoord");
+            throw new errorHandler(401, "Onjuiste email of wachtwoord");
         }
 
         const passwordMatch: boolean = await bcrypt.compare(data.password, user.password);
 
         if (!passwordMatch) {
-            throw new UserError(401, "Onjuiste email of wachtwoord");
+            throw new errorHandler(401, "Onjuiste email of wachtwoord");
         }
 
         return user;
