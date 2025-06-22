@@ -3,14 +3,14 @@ import { DatabaseService } from "@api/services/DatabaseService";
 import { PoolConnection } from "mysql2/promise";
 
 export class ProductRepository {
-    private _dbService: DatabaseService = DatabaseService.getInstance();
+    public constructor(private readonly db: DatabaseService) {}
 
     public async getProduct(productId: number): Promise<Product> {
-        const connection: PoolConnection = await this._dbService.openConnection();
+        const connection: PoolConnection = await this.db.openConnection();
 
         try {
             const query: string = "SELECT * FROM product WHERE product_id = ?";
-            const result: Product[] = await this._dbService.query<Product[]>(connection, query, productId);
+            const result: Product[] = await this.db.query<Product[]>(connection, query, productId);
 
             if (result.length === 0) {
                 throw new Error(`Product met ID ${productId} niet gevonden.`);
@@ -24,11 +24,11 @@ export class ProductRepository {
     }
 
     public async getAllProducts(): Promise<Product[]> {
-        const connection: PoolConnection = await this._dbService.openConnection();
+        const connection: PoolConnection = await this.db.openConnection();
 
         try {
             const query: string = "SELECT * FROM product WHERE editions = 'standard'";
-            const result: Product[] = await this._dbService.query<Product[]>(connection, query);
+            const result: Product[] = await this.db.query<Product[]>(connection, query);
 
             if (result.length === 0) {
                 throw new Error("Producten niet gevonden.");
@@ -41,7 +41,7 @@ export class ProductRepository {
     }
 
     public async getProductEditions(): Promise<Product[]> {
-        const connection: PoolConnection = await this._dbService.openConnection();
+        const connection: PoolConnection = await this.db.openConnection();
 
         try {
             const query: string = `
@@ -49,7 +49,7 @@ export class ProductRepository {
             FROM product 
             WHERE editions IN ('standard', 'collectors', 'premium')
         `;
-            const result: Product[] = await this._dbService.query<Product[]>(connection, query);
+            const result: Product[] = await this.db.query<Product[]>(connection, query);
 
             if (result.length === 0) {
                 throw new Error("Geen edities gevonden.");
