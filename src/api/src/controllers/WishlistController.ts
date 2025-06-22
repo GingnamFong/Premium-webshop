@@ -12,10 +12,15 @@ type WishlistProduct = {
 export class WishlistController {
     private readonly _wishlistService: WishlistService;
 
-    public constructor() {
-        const db: DatabaseService = DatabaseService.getInstance();
-        const wishlistRepo: WishlistRepository = new WishlistRepository(db);
-        this._wishlistService = new WishlistService(wishlistRepo);
+    public constructor(wishlistService?: WishlistService) {
+        if (wishlistService) {
+            this._wishlistService = wishlistService;
+        }
+        else {
+            const db: DatabaseService = DatabaseService.getInstance();
+            const wishlistRepo: WishlistRepository = new WishlistRepository(db);
+            this._wishlistService = new WishlistService(wishlistRepo);
+        }
     }
 
     public async addProductToWishlist(req: Request, res: Response): Promise<void> {
