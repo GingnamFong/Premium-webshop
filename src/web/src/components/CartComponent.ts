@@ -5,10 +5,23 @@ import { CartItem, Product, ShadowRootWithAdopted } from "@shared/types";
 import "@web/components/NavigationComponent";
 import "@web/components/FooterComponent";
 
+/**
+ * Web component voor de winkelwagenpagina.
+ * Beheert het laden, weergeven en bijwerken van de winkelwagenitems.
+ * @customElement webshop-cart
+ */
 class CartPageComponent extends HTMLElement {
+    /** Service om productdata op te halen */
     private _productService = new ProductService();
+
+    /** Interne representatie van winkelwagenitems met productgegevens en aantallen */
     private _cartItems: { product: Product; quantity: number }[] = [];
 
+    /**
+     * Typeguard om te controleren of de gegeven data een array van CartItem is.
+     * @param data - Onbekende data om te controleren.
+     * @returns `true` als `data` een CartItem-array is, anders `false`.
+     */
     private isCartItemArray(data: unknown): data is CartItem[] {
         return Array.isArray(data) &&
           data.every(item =>
@@ -19,6 +32,10 @@ class CartPageComponent extends HTMLElement {
           );
     }
 
+    /**
+     * Callback die wordt aangeroepen als het element aan de DOM wordt toegevoegd.
+     * Initialiseert de Shadow DOM, voegt stijlen toe en laadt de winkelwagenproducten.
+     */
     public async connectedCallback(): Promise<void> {
         this.attachShadow({ mode: "open" });
 
@@ -31,6 +48,10 @@ class CartPageComponent extends HTMLElement {
         this.render();
     }
 
+    /**
+     * Laadt de producten in de winkelwagen op basis van opgeslagen sessiegegevens.
+     * Vervangt ontbrekende producten door een fallback product.
+     */
     private async loadCartProducts(): Promise<void> {
         const fallbackProduct: Product = {
             product_id: 0,
@@ -75,6 +96,9 @@ class CartPageComponent extends HTMLElement {
         }));
     }
 
+    /**
+     * Render de volledige component inclusief eventlisteners voor interactie.
+     */
     private render(): void {
         if (!this.shadowRoot) return;
 
@@ -89,6 +113,7 @@ class CartPageComponent extends HTMLElement {
         this.shadowRoot.innerHTML = "";
         this.shadowRoot.append(element);
 
+        // Eventlisteners voor quantity-select dropdowns
         this.shadowRoot.querySelectorAll("select.quantity-select").forEach(select => {
             select.addEventListener("change", event => {
                 const target: HTMLSelectElement = event.target as HTMLSelectElement;
@@ -98,6 +123,7 @@ class CartPageComponent extends HTMLElement {
             });
         });
 
+        // Eventlisteners voor verwijderknoppen
         this.shadowRoot.querySelectorAll("button.btn-trash").forEach(button => {
             button.addEventListener("click", () => {
                 const productId: number = Number((button as HTMLElement).dataset.productId);
@@ -106,6 +132,12 @@ class CartPageComponent extends HTMLElement {
         });
     }
 
+    /**
+     * Handelt het wijzigen van de hoeveelheid van een product in de winkelwagen af.
+     * Slaat de gewijzigde winkelwagen op in sessionStorage en rendert opnieuw.
+     * @param productId - ID van het product dat aangepast wordt.
+     * @param newQuantity - Nieuwe hoeveelheid.
+     */
     private handleQuantityChange(productId: number, newQuantity: number): void {
         const itemIndex: number = this._cartItems.findIndex(item => item.product.product_id === productId);
         if (itemIndex !== -1) {
@@ -120,6 +152,10 @@ class CartPageComponent extends HTMLElement {
         }
     }
 
+    /**
+     * Verwijdert een item uit de winkelwagen, werkt sessionStorage bij en rendert opnieuw.
+     * @param productId - ID van het product dat verwijderd moet worden.
+     */
     private handleRemoveItem(productId: number): void {
         this._cartItems = this._cartItems.filter(item => item.product.product_id !== productId);
         sessionStorage.setItem("cart", JSON.stringify(
@@ -131,6 +167,10 @@ class CartPageComponent extends HTMLElement {
         this.render();
     }
 
+    /**
+     * Genereert de HTML-string voor het winkelwagenoverzicht.
+     * @returns HTML-string van de winkelwagenlijst en order summary.
+     */
     private renderCartHTML(): string {
         const subtotal: number = this._cartItems.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
         return `

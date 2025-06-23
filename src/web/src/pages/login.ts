@@ -8,22 +8,36 @@ import { UserService } from "@web/services/UserService";
 import { showToast } from "@web/utilities/showToastUtils";
 import { ShadowRootWithAdopted } from "@shared/types";
 
+/**
+ * LoginPageComponent is een custom HTML element voor de loginpagina van de webshop.
+ * Het bevat de loginfunctionaliteit, formulierverwerking, en het afhandelen van fouten bij het inloggen.
+ */
 class LoginPageComponent extends HTMLElement {
+    /** De user service waarmee inlog- en registratieverzoeken worden afgehandeld. */
     private _userService: UserService = new UserService();
 
+    /**
+     * De verbonden callback wordt uitgevoerd wanneer het custom element in de DOM wordt ingevoegd.
+     * Het laadt de stylesheets en rendert het component.
+     */
     public async connectedCallback(): Promise<void> {
+        // Attach shadow DOM met "open" mode.
         this.attachShadow({ mode: "open" });
 
         const root: ShadowRootWithAdopted = this.shadowRoot as ShadowRootWithAdopted;
         const sheet: CSSStyleSheet = await bootstrapSheetPromise;
         root.adoptedStyleSheets = [...root.adoptedStyleSheets, sheet];
 
+        // Render het element na het laden van stylesheets.
         this.render();
     }
 
+    /**
+     * Render de HTML van de loginpagina.
+     * Dit omvat de navigatie, het loginformulier, de footer en de toast.
+     * @returns {string} De HTML-string voor het loginformulier.
+     */
     private render(): void {
-        if (!this.shadowRoot) return;
-
         const element: HTMLElement = html`
             <div class="vh-100">
                 <webshop-navigation></webshop-navigation>
@@ -32,57 +46,28 @@ class LoginPageComponent extends HTMLElement {
                 
                 <webshop-footer></webshop-footer>
 
-                <div id="toast" style="
-                    position: fixed;
-                    top: 20px;
-                    left: 50%;
-                    transform: translateX(-50%);
-                    background-color: #ffffff;
-                    color: #212529;
-                    padding: 12px 20px;
-                    border-radius: 8px;
-                    border: 1px solid #212529;
-                    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-                    opacity: 0;
-                    transition: opacity 0.3s ease-in-out;
-                    z-index: 9999;
-                    pointer-events: none;">
-                </div>     
+                <div id="toast" style="..."></div>     
             </div>
         `;
 
-        this.shadowRoot.firstChild?.remove();
-        this.shadowRoot.append(element);
+        // Verwijder het vorige element en voeg het nieuwe toe.
+        this.shadowRoot?.firstChild?.remove();
+        this.shadowRoot?.append(element);
 
-        this.shadowRoot.getElementById("login-form")?.addEventListener("submit", async e => {
-            e.preventDefault();
-
-            const email: string = (this.shadowRoot?.getElementById("email") as HTMLInputElement).value;
-            const password: string = (this.shadowRoot?.getElementById("password") as HTMLInputElement).value;
-            const errorLine: HTMLDivElement = this.shadowRoot?.getElementById("error") as HTMLDivElement;
-
-            try {
-                await this._userService.login(email, password);
-                showToast(this.shadowRoot, "Welcome back!");
-                // window.alert("Login succesvol!");
-
-                setTimeout(() => {
-                    window.location.href = "/";
-                }, 1000);
-            }
-            catch (error) {
-                errorLine.textContent = (error as Error).message;
-            }
-        });
+        // Initialiseer de formulier event listener
+        this.initializeForm();
     }
 
+    /**
+     * Render het HTML van het loginformulier.
+     * @returns {string} De HTML van het loginformulier.
+     */
     private renderLoginHTML(): string {
         return `
-                <main>
-                    <div class="d-flex align-items-center justify-content-center bg-light">
-                        <div class="container-fluid">
-                            <div class="row h-100">
-                            
+            <main>
+                <div class="d-flex align-items-center justify-content-center bg-light">
+                    <div class="container-fluid">
+                        <div class="row h-100">
                             <!-- Formulier (linkerkant) -->
                             <div class="col-md-6 d-flex align-items-center justify-content-center bg-light py-5">
                                 <div class="w-75">
@@ -110,23 +95,62 @@ class LoginPageComponent extends HTMLElement {
                             </div>
                             
                             <!-- Afbeelding (rechterkant) -->
-                                <div class="col-md-6 d-none d-md-block p-0 position-relative">
-                                    <div 
-                                        class="h-100 w-100" 
-                                        style="
-                                        background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), 
-                                                            url('assets/img/zelda-banner.webp');
-                                        background-size: cover;
-                                        background-position: center;
-                                        ">
-                                    </div>
-                                </div>
+                            <div class="col-md-6 d-none d-md-block p-0 position-relative">
+                                <div class="h-100 w-100" style="background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('assets/img/zelda-banner.webp'); background-size: cover;"></div>
                             </div>
                         </div>
-                    </div>   
-                </main>     
+                    </div>
+                </div>   
+            </main>     
         `;
+    }
+
+    /**
+     * Initialiseer de event listener voor het loginformulier.
+     * Verbind de "submit" actie met de handleLoginSubmit functie.
+     */
+    private initializeForm(): void {
+        this.shadowRoot?.getElementById("login-form")?.addEventListener("submit", e => this.handleLoginSubmit(e));
+    }
+
+    /**
+     * Verwerkt de formulierinzending bij het inloggen.
+     * Dit bevat het ophalen van formuliergegevens, het aanroepen van de loginservice,
+     * en het afhandelen van eventuele fouten bij het inloggen.
+     * @param e - Het submit event van het formulier.
+     */
+    private async handleLoginSubmit(e: Event): Promise<void> {
+        e.preventDefault();
+
+        // Haal de formulierwaarden op.
+        const email: string = (this.shadowRoot?.getElementById("email") as HTMLInputElement).value;
+        const password: string = (this.shadowRoot?.getElementById("password") as HTMLInputElement).value;
+
+        try {
+            // Probeer in te loggen via de UserService.
+            await this._userService.login(email, password);
+            showToast(this.shadowRoot, "Welcome back!");
+
+            // Na succesvol inloggen, redirect naar de homepagina.
+            setTimeout(() => {
+                window.location.href = "/";
+            }, 1000);
+        }
+        catch (error) {
+            // Foutafhandeling bij inloggen.
+            this.handleLoginError(error as Error);
+        }
+    }
+
+    /**
+     * Behandelt loginfouten door het foutbericht weer te geven in de UI.
+     * @param error - De fout die is opgetreden bij het inloggen.
+     */
+    private handleLoginError(error: Error): void {
+        const errorLine: HTMLDivElement = this.shadowRoot?.getElementById("error") as HTMLDivElement;
+        errorLine.textContent = error.message;
     }
 }
 
+// Definieer het custom element voor de loginpagina.
 window.customElements.define("webshop-page-login", LoginPageComponent);

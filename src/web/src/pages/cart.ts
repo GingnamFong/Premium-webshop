@@ -5,6 +5,11 @@ import "@web/components/CartComponent";
 
 import { html } from "@web/helpers/webComponents";
 
+/**
+ * Winkelwagenpagina component.
+ * Toont de winkelwagen en de bijbehorende inhoud.
+ * @customElement webshop-page-cart
+ */
 class CartPageComponent extends HTMLElement {
     public connectedCallback(): void {
         this.attachShadow({ mode: "open" });
@@ -19,7 +24,7 @@ class CartPageComponent extends HTMLElement {
 
         const element: HTMLElement = html`
             <div> 
-                <webshop-cart></webshop-cart>
+                <webshop-cart></webshop-cart>  <!-- Hier wordt de winkelwagen getoond -->
             </div>
         `;
 

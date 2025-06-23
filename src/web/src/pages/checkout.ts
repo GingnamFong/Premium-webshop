@@ -3,7 +3,12 @@ import "@web/components/WelcomeComponent";
 
 import { html } from "@web/helpers/webComponents";
 
-class ExamplePageComponent extends HTMLElement {
+/**
+ * Checkout pagina component.
+ * Toont de checkout-omgeving en gerelateerde informatie.
+ * @customElement webshop-page-checkout
+ */
+class CheckoutPageComponent extends HTMLElement {
     public connectedCallback(): void {
         this.attachShadow({ mode: "open" });
 
@@ -17,7 +22,7 @@ class ExamplePageComponent extends HTMLElement {
 
         const element: HTMLElement = html`
             <div>
-                <webshop-navigation></webshop-navigation>
+                <webshop-navigation></webshop-navigation> <!-- Navigatie tonen -->
 
                 <div>
                     <h1>
@@ -25,7 +30,7 @@ class ExamplePageComponent extends HTMLElement {
                     </h1>
 
                     <p>
-                        Dit is checkout.html!
+                        Dit is de checkout-pagina!
                     </p>
                 </div>
             </div>
@@ -36,4 +41,5 @@ class ExamplePageComponent extends HTMLElement {
     }
 }
 
-window.customElements.define("webshop-page-example", ExamplePageComponent);
+// Definieer het custom element voor de checkoutpagina
+window.customElements.define("webshop-page-checkout", CheckoutPageComponent);
