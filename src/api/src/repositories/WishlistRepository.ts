@@ -2,15 +2,21 @@ import { DatabaseService } from "../services/DatabaseService";
 import { PoolConnection } from "mysql2/promise";
 
 export class WishlistRepository {
+    /**
+     * Maak een nieuwe instantie van WishlistRepository aan.
+     * @param db De database service voor het uitvoeren van queries.
+     */
     public constructor(private readonly db: DatabaseService) {}
 
-    // Haal wishlist id op van een gebruiker, return null als die niet bestaat
+    /**
+     * Haal de wishlist ID op van een gebruiker.
+     * @param userId Het ID van de gebruiker.
+     * @returns Het wishlist ID of null als er geen wishlist bestaat voor deze gebruiker.
+     */
     public async getWishlistId(userId: number): Promise<number | null> {
         const connection: PoolConnection = await this.db.openConnection();
         try {
-            const wishlistResult: {
-                wishlist_id: number;
-            }[] = await this.db.query<{ wishlist_id: number }[]>(
+            const wishlistResult: { wishlist_id: number }[] = await this.db.query<{ wishlist_id: number }[]>(
                 connection,
                 "SELECT wishlist_id FROM wishlist WHERE user_id = ?",
                 userId
@@ -25,7 +31,12 @@ export class WishlistRepository {
         }
     }
 
-    // Voeg product toe aan bestaande wishlist, gooi error als wishlist niet bestaat
+    /**
+     * Voeg een product toe aan de wishlist van een gebruiker.
+     * @param userId Het ID van de gebruiker.
+     * @param productId Het ID van het product dat toegevoegd moet worden.
+     * @throws Error als er geen wishlist bestaat voor de gebruiker.
+     */
     public async addProductToWishlist(userId: number, productId: number): Promise<void> {
         const connection: PoolConnection = await this.db.openConnection();
         try {
@@ -54,15 +65,15 @@ export class WishlistRepository {
         }
     }
 
-    // Haal producten uit wishlist op
+    /**
+     * Haal alle producten uit de wishlist van een gebruiker op.
+     * @param userId Het ID van de gebruiker.
+     * @returns Een lijst van producten met hun ID, titel en prijs.
+     */
     public async getWishlistProducts(userId: number): Promise<{ product_id: number; title: string; price: number }[]> {
         const connection: PoolConnection = await this.db.openConnection();
         try {
-            const result: {
-                product_id: number;
-                title: string;
-                price: number;
-            }[] = await this.db.query<{ product_id: number; title: string; price: number }[]>(
+            const result: { product_id: number; title: string; price: number }[] = await this.db.query<{ product_id: number; title: string; price: number }[]>(
                 connection,
                 `SELECT p.product_id, p.title, p.price
                  FROM wishlist w
