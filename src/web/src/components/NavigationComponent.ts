@@ -1,9 +1,6 @@
 import { html } from "@web/helpers/webComponents";
 import { bootstrapSheetPromise } from "@web/components/BootstrapSheetLoader";
-
-interface ShadowRootWithAdopted extends ShadowRoot {
-    adoptedStyleSheets: CSSStyleSheet[];
-}
+import { ShadowRootWithAdopted } from "@shared/types";
 
 export class NavigationComponent extends HTMLElement {
     public async connectedCallback(): Promise<void> {

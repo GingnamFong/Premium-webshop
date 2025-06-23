@@ -5,10 +5,8 @@ import "@web/components/FooterComponent";
 
 import { html } from "@web/helpers/webComponents";
 import { UserService } from "@web/services/UserService";
-
-interface ShadowRootWithAdopted extends ShadowRoot {
-    adoptedStyleSheets: CSSStyleSheet[];
-}
+import { showToast } from "@web/utilities/showToastUtils";
+import { ShadowRootWithAdopted } from "@shared/types";
 
 class LoginPageComponent extends HTMLElement {
     private _userService: UserService = new UserService();
@@ -65,7 +63,7 @@ class LoginPageComponent extends HTMLElement {
 
             try {
                 await this._userService.login(email, password);
-                this.showToast("Welcome back!");
+                showToast(this.shadowRoot, "Welcome back!");
                 // window.alert("Login succesvol!");
 
                 setTimeout(() => {
@@ -128,20 +126,6 @@ class LoginPageComponent extends HTMLElement {
                     </div>   
                 </main>     
         `;
-    }
-
-    private showToast(message: string): void {
-        if (!this.shadowRoot) return;
-
-        const toast: HTMLElement | null = this.shadowRoot.querySelector("#toast");
-        if (!toast) return;
-
-        toast.textContent = message;
-        toast.style.opacity = "1";
-
-        setTimeout(() => {
-            toast.style.opacity = "0";
-        }, 3000);
     }
 }
 

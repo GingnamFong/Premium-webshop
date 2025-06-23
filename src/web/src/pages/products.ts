@@ -1,4 +1,4 @@
-import { Product } from "@shared/types";
+import { Product, ShadowRootWithAdopted } from "@shared/types";
 import { bootstrapSheetPromise } from "@web/components/BootstrapSheetLoader";
 import "@web/components/NavigationComponent";
 import "@web/components/WelcomeComponent";
@@ -6,15 +6,17 @@ import "@web/components/FooterComponent";
 
 import { html } from "@web/helpers/webComponents";
 import { ProductService } from "@web/services/ProductService";
-
-interface ShadowRootWithAdopted extends ShadowRoot {
-    adoptedStyleSheets: CSSStyleSheet[];
-}
+import { AddToWishlist } from "@web/utilities/addToWishlistUtils";
+import { searchFunctionality } from "@web/utilities/searchFunctionalityUtils";
 
 class ProductsPageComponent extends HTMLElement {
     private _productService = new ProductService();
     private _products: Product[] = [];
     private _searchTerms: string = "";
+    private _getSearchTerms = (): string => this._searchTerms;
+    private setSearchTerms = (terms: string): void => {
+        this._searchTerms = terms;
+    };
 
     public async connectedCallback(): Promise<void> {
         this.attachShadow({ mode: "open" });
@@ -28,9 +30,18 @@ class ProductsPageComponent extends HTMLElement {
         console.log(this._products);
 
         this.render();
-        this.searchFunctionality();
+        if (!this.shadowRoot) return; // Of anders afhandelen
+
+        searchFunctionality(
+            this.shadowRoot,
+            this._getSearchTerms,
+            this.setSearchTerms,
+            this.renderProducts.bind(this),
+            this.productClickListeners.bind(this),
+            AddToWishlist
+        );
         this.productClickListeners();
-        this.AddToWishlist();
+        AddToWishlist(this.shadowRoot);
     }
 
     private render(): void {
@@ -71,28 +82,6 @@ class ProductsPageComponent extends HTMLElement {
         this.shadowRoot.append(element);
     }
 
-    private searchFunctionality(): void {
-        const productListElement: Element = this.shadowRoot?.querySelector("#product-list") as Element;
-        const searchInputElement: HTMLInputElement = this.shadowRoot?.querySelector(".search-game-function") as HTMLInputElement;
-        const searchButtonElement: HTMLButtonElement = this.shadowRoot?.querySelector(".search-close-function") as HTMLButtonElement;
-
-        searchInputElement.addEventListener("input", (e: Event) => {
-            // Haal de waardes op die wordt gegeven in de inputveld.
-            this._searchTerms = (e.target as HTMLInputElement).value.toLowerCase();
-            productListElement.innerHTML = this.renderProducts();
-            this.productClickListeners();
-            this.AddToWishlist();
-        });
-
-        searchButtonElement.addEventListener("click", () => {
-            this._searchTerms = "";
-            searchInputElement.value = "";
-            productListElement.innerHTML = this.renderProducts();
-            this.productClickListeners();
-            this.AddToWishlist();
-        });
-    }
-
     private renderProducts(): string {
         // Retourneer elke product in de database die beginnen met de letters in de zoekbalk.
         const filteredProducts: Product[] = this._products.filter(product => product.title.toLowerCase().startsWith(this._searchTerms));
@@ -126,49 +115,6 @@ class ProductsPageComponent extends HTMLElement {
                 }
             });
         });
-    }
-
-    private AddToWishlist(): void {
-        if (!this.shadowRoot) return;
-
-        const buttons: NodeListOf<Element> = this.shadowRoot.querySelectorAll("[data-product-id][data-action='wishlist']");
-
-        buttons.forEach(button => {
-            button.addEventListener("click", event => {
-                event.stopPropagation();
-
-                const productId: string | null = (button as HTMLElement).getAttribute("data-product-id");
-                if (!productId) return;
-
-                const wishlistRaw: string | null = sessionStorage.getItem("wishlist");
-                const wishlist: { productId: number; quantity: number }[] = wishlistRaw ? JSON.parse(wishlistRaw) as { productId: number; quantity: number }[] : [];
-
-                const existingItem: { productId: number; quantity: number } | undefined = wishlist.find(item => item.productId === Number(productId));
-                if (existingItem) {
-                    existingItem.quantity += 0;
-                }
-                else {
-                    wishlist.push({ productId: Number(productId), quantity: 1 });
-                }
-
-                sessionStorage.setItem("wishlist", JSON.stringify(wishlist));
-                this.showToast("Added to wishlist!");
-            });
-        });
-    }
-
-    private showToast(message: string): void {
-        if (!this.shadowRoot) return;
-
-        const toast: HTMLElement | null = this.shadowRoot.querySelector("#toast") as HTMLElement | null;
-        if (!toast) return;
-
-        toast.textContent = message;
-        toast.style.opacity = "1";
-
-        setTimeout(() => {
-            toast.style.opacity = "0";
-        }, 3000);
     }
 
     private renderProductsHTML(): string {

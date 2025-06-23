@@ -4,12 +4,8 @@ import "@web/components/FooterComponent";
 import { html } from "@web/helpers/webComponents";
 import { bootstrapSheetPromise } from "@web/components/BootstrapSheetLoader";
 import { ProductService } from "@web/services/ProductService";
-import { Product } from "@shared/types";
-
-interface ShadowRootWithAdopted extends ShadowRoot {
-    adoptedStyleSheets: CSSStyleSheet[];
-}
-
+import { Product, ShadowRootWithAdopted } from "@shared/types";
+import { AddToWishlist } from "@web/utilities/addToWishlistUtils";
 export class HomepageComponent extends HTMLElement {
     private _productService = new ProductService();
 
@@ -23,7 +19,7 @@ export class HomepageComponent extends HTMLElement {
         root.adoptedStyleSheets = [...root.adoptedStyleSheets, sheet];
 
         await this.render();
-        this.AddToWishlist();
+        AddToWishlist(this.shadowRoot);
     }
 
     private async render(): Promise<void> {
@@ -182,51 +178,6 @@ export class HomepageComponent extends HTMLElement {
         this.shadowRoot.firstChild?.remove();
         this.shadowRoot.append(element);
     }
-
-    private AddToWishlist(): void {
-        if (!this.shadowRoot) return;
-
-        const buttons: NodeListOf<Element> = this.shadowRoot.querySelectorAll("[data-product-id][data-action='wishlist']");
-
-        buttons.forEach(button => {
-            button.addEventListener("click", event => {
-                event.stopPropagation();
-
-                const productId: string | null = (button as HTMLElement).getAttribute("data-product-id");
-                if (!productId) return;
-
-                const wishlistRaw: string | null = sessionStorage.getItem("wishlist");
-                const wishlist: { productId: number; quantity: number }[] = wishlistRaw ? JSON.parse(wishlistRaw) as { productId: number; quantity: number }[] : [];
-
-                const existingItem: { productId: number; quantity: number } | undefined = wishlist.find(item => item.productId === Number(productId));
-                if (existingItem) {
-                    existingItem.quantity += 0;
-                }
-                else {
-                    wishlist.push({ productId: Number(productId), quantity: 1 });
-                }
-
-                sessionStorage.setItem("wishlist", JSON.stringify(wishlist));
-                this.showToast("Added to wishlist!");
-            });
-        });
-    }
-
-    private showToast(message: string): void {
-        if (!this.shadowRoot) return;
-
-        const toast: HTMLElement | null = this.shadowRoot.querySelector("#toast") as HTMLElement | null;
-        if (!toast) return;
-
-        toast.textContent = message;
-        toast.style.opacity = "1";
-
-        setTimeout(() => {
-            toast.style.opacity = "0";
-        }, 3000);
-    }
-
-    private 
 }
 
 window.customElements.define("webshop-homepage", HomepageComponent);

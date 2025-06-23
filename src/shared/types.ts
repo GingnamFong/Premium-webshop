@@ -62,3 +62,26 @@ export interface User {
     password: string;
     rank_id: number | null;
 };
+
+export interface AuthSuccessResponse {
+    message: string;
+    userId: number;
+}
+
+export interface ErrorResponse {
+    error: string;
+}
+
+export interface ShadowRootWithAdopted extends ShadowRoot {
+    adoptedStyleSheets: CSSStyleSheet[];
+}
+
+export interface CartItem {
+    productId: number;
+    quantity: number;
+}
+
+export interface SessionListItem {
+    productId: number;
+    quantity: number;
+}

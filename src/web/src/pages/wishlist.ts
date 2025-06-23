@@ -2,14 +2,11 @@ import "@web/components/NavigationComponent";
 import "@web/components/WelcomeComponent";
 import "@web/components/FooterComponent";
 import { ProductService } from "@web/services/ProductService";
-import { Product } from "@shared/types";
+import { Product, ShadowRootWithAdopted } from "@shared/types";
 
 import { html } from "@web/helpers/webComponents";
 import { bootstrapSheetPromise } from "@web/components/BootstrapSheetLoader";
-
-interface ShadowRootWithAdopted extends ShadowRoot {
-    adoptedStyleSheets: CSSStyleSheet[];
-}
+import { showToast } from "@web/utilities/showToastUtils";
 
 class WishlistPageComponent extends HTMLElement {
     private _productService = new ProductService();
@@ -131,24 +128,10 @@ class WishlistPageComponent extends HTMLElement {
                 }
 
                 sessionStorage.setItem("cart", JSON.stringify(cart));
-                this.showToast("Added to cart!");
+                showToast(this.shadowRoot, "Added to cart!");
                 console.log(`Product ${productId} added to cart`, cart);
             });
         });
-    }
-
-    private showToast(message: string): void {
-        if (!this.shadowRoot) return;
-
-        const toast: HTMLElement | null = this.shadowRoot.querySelector("#toast");
-        if (!toast) return;
-
-        toast.textContent = message;
-        toast.style.opacity = "1";
-
-        setTimeout(() => {
-            toast.style.opacity = "0";
-        }, 3000);
     }
 
     private RemoveFromWishlist(): void {
@@ -175,7 +158,7 @@ class WishlistPageComponent extends HTMLElement {
                 this._wishlistProducts = this._wishlistProducts.filter(p => p.product_id !== productId);
                 this.render();
                 this.AddToCart();
-                this.showToast("Removed from wishlist!");
+                showToast(this.shadowRoot, "Removed from wishlist!");
                 this.RemoveFromWishlist();
             });
         });

@@ -5,10 +5,8 @@ import "@web/components/FooterComponent";
 
 import { html } from "@web/helpers/webComponents";
 import { UserService } from "@web/services/UserService";
-
-interface ShadowRootWithAdopted extends ShadowRoot {
-    adoptedStyleSheets: CSSStyleSheet[];
-}
+import { showToast } from "@web/utilities/showToastUtils";
+import { ShadowRootWithAdopted } from "@shared/types";
 
 class RegisterPageComponent extends HTMLElement {
     private _userService: UserService = new UserService();
@@ -67,7 +65,7 @@ class RegisterPageComponent extends HTMLElement {
 
             try {
                 await this._userService.register(firstName, lastName, email, password);
-                this.showToast("Account created!");
+                showToast(this.shadowRoot, "Account created!");
 
                 setTimeout(() => {
                     window.location.href = "/login";
@@ -139,20 +137,6 @@ class RegisterPageComponent extends HTMLElement {
                     </div>
                 </main>        
         `;
-    }
-
-    private showToast(message: string): void {
-        if (!this.shadowRoot) return;
-
-        const toast: HTMLElement | null = this.shadowRoot.querySelector("#toast");
-        if (!toast) return;
-
-        toast.textContent = message;
-        toast.style.opacity = "1";
-
-        setTimeout(() => {
-            toast.style.opacity = "0";
-        }, 3000);
     }
 }
 
