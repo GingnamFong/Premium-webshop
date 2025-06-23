@@ -2,6 +2,7 @@ import "@web/components/NavigationComponent";
 import "@web/components/WelcomeComponent";
 import "@web/components/HomepageComponent";
 import "@web/components/FooterComponent";
+import "@web/components/ProductComponent";
 
 import { html } from "@web/helpers/webComponents";
 import { bootstrapSheetPromise } from "@web/components/BootstrapSheetLoader";
