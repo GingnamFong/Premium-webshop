@@ -24,7 +24,7 @@ router.use(sessionMiddleware);
 
 // Routes accessible with session
 router.get("/product/:id", (req, res) => productController.getProduct(req, res));
-router.get("/products", (_req, res) => productController.getAllProducts(res));
+router.get("/products", (_req, res) => productController.getAllProducts(_req, res));
 router.get("/editions/:name", (req, res) => productController.getProductEditions(req, res));
 
 router.get("/wishlist/:id", (req, res) => wishlistController.getUserWishlistProducts(req, res));
