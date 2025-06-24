@@ -1,35 +1,51 @@
 import { IUserService } from "@api/interfaces/IUserService";
 import { UserService } from "@api/services/UserService";
 import { Request, Response } from "express";
-import { User } from "@shared/types";
+import { User, RegisterRequestBody, LoginRequestBody } from "@shared/types";
+import { BaseController } from "./BaseController";
 
-export class UserController {
+/**
+ * Controller voor het afhandelen van HTTP verzoeken van gebruikers
+ * Communiceert met de UserService en stuurt een JSON terug.
+ */
+export class UserController extends BaseController {
     private readonly _userService: IUserService = new UserService();
 
+    /**
+     * Verwerkt een registratie van een nieuwe gebruiker.
+     * Stuurt een succesbericht terug met de ID van de gebruiker,
+     * of een foutmelding bij mislukking.
+     *
+     * @param req - De Express `Request`, verwacht `first_name`, `last_name`, `email` en `password` in de `body`.
+     * @param res - De Express `Response` om het resultaat terug naar de client te sturen.
+     */
     public async register(req: Request, res: Response): Promise<void> {
-        const { first_name, last_name, email, password } = req.body;
+        const { first_name, last_name, email, password } = req.body as RegisterRequestBody;
 
-        try {
+        await this.handleRequest(res, async () => {
             const user: User = await this._userService.register(first_name, last_name, email, password);
-            res.status(201).json({ message: "User registered succesfully", userId: user.user_id });
-        }
-        catch (error) {
-            res.status(400).json({ error: (error as Error).message });
-        }
+            return { message: "User registered successfully", userId: user.user_id };
+        }, 201);
     }
 
+    /**
+     * Verwerkt een login van een bestaande gebruiker.
+     * Stuurt gebruikersgegevens terug als de inlog succesvol is,
+     * of een foutmelding bij mislukking.
+     *
+     * @param req - De Express `Request`, verwacht `email` en `password` in de `body`.
+     * @param res - De Express `Response` om het resultaat terug naar de client te sturen.
+     */
     public async login(req: Request, res: Response): Promise<void> {
-        const { email, password } = req.body;
+        const { email, password } = req.body as LoginRequestBody;
 
-        try {
+        await this.handleRequest(res, async () => {
             const user: User = await this._userService.login(email, password);
-            res.status(200).json({
+            return {
                 message: "Login successful",
                 userId: user.user_id,
-                email: user.email });
-        }
-        catch (error) {
-            res.status(400).json({ error: (error as Error).message });
-        }
+                email: user.email,
+            };
+        });
     }
 }

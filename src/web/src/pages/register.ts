@@ -1,84 +1,63 @@
-import { bootstrapSheetPromise } from "@web/components/BootstrapSheetLoader";
+import { toastStyle } from "@web/helpers/inline-css";
 import "@web/components/NavigationComponent";
 import "@web/components/WelcomeComponent";
 import "@web/components/FooterComponent";
 
 import { html } from "@web/helpers/webComponents";
 import { UserService } from "@web/services/UserService";
+import { BasePageComponent } from "@web/components/BasePageComponent";
 
-interface ShadowRootWithAdopted extends ShadowRoot {
-    adoptedStyleSheets: CSSStyleSheet[];
-}
-
-class RegisterPageComponent extends HTMLElement {
+/**
+ * Component voor de Register pagina
+ * Laadt de DOM en form input events
+ */
+class RegisterPageComponent extends BasePageComponent {
     private _userService: UserService = new UserService();
 
+    /**
+     * Wordt aangeroepen wanneer het element aan de DOM wordt toegevoegd.
+     * Laadt Bootstrap CSS en rendert de component.
+     *
+     * @returns {Promise<void>} Een Promise die resolved als alles geladen en gerenderd is.
+     */
     public async connectedCallback(): Promise<void> {
         this.attachShadow({ mode: "open" });
 
-        const root: ShadowRootWithAdopted = this.shadowRoot as ShadowRootWithAdopted;
-        const sheet: CSSStyleSheet = await bootstrapSheetPromise;
-        root.adoptedStyleSheets = [...root.adoptedStyleSheets, sheet];
-
-        this.render();
+        try {
+            await this.loadBootstrapCSS();
+            this.render();
+        }
+        catch (error) {
+            console.error("Fout bij laden van register pagina:", error);
+            this.renderError();
+        }
     }
 
+    /**
+     * Rendert de volledige web layout met de event listeners.
+     */
     private render(): void {
         if (!this.shadowRoot) return;
 
         const element: HTMLElement = html`
-            <div class="vh-100">
+            <main class="vh-100">
                 <webshop-navigation></webshop-navigation>
-
                 ${this.renderRegisterHTML()}
-                
                 <webshop-footer></webshop-footer>
 
-                <div id="toast" style="
-                    position: fixed;
-                    top: 20px;
-                    left: 50%;
-                    transform: translateX(-50%);
-                    background-color: #ffffff;
-                    color: #212529;
-                    padding: 12px 20px;
-                    border-radius: 8px;
-                    border: 1px solid #212529;
-                    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-                    opacity: 0;
-                    transition: opacity 0.3s ease-in-out;
-                    z-index: 9999;
-                    pointer-events: none;">
-                </div>  
-            </div>
+                <div id="toast" style="${toastStyle}"></div>  
+            </main>
         `;
 
         this.shadowRoot.firstChild?.remove();
         this.shadowRoot.append(element);
 
-        this.shadowRoot.getElementById("register-form")?.addEventListener("submit", async e => {
-            e.preventDefault();
-
-            const firstName: string = (this.shadowRoot?.getElementById("firstName") as HTMLInputElement).value;
-            const lastName: string = (this.shadowRoot?.getElementById("lastName") as HTMLInputElement).value;
-            const email: string = (this.shadowRoot?.getElementById("email") as HTMLInputElement).value;
-            const password: string = (this.shadowRoot?.getElementById("password") as HTMLInputElement).value;
-            const errorLine: HTMLDivElement = this.shadowRoot?.getElementById("error") as HTMLDivElement;
-
-            try {
-                await this._userService.register(firstName, lastName, email, password);
-                this.showToast("Account created!");
-
-                setTimeout(() => {
-                    window.location.href = "/login";
-                }, 1000);
-            }
-            catch (error) {
-                errorLine.textContent = (error as Error).message;
-            }
-        });
+        this.registerFormHandler();
     }
 
+    /**
+     * Rendert de HTML voor het loginformulier.
+     */
     private renderRegisterHTML(): string {
         return `
                 <main>
@@ -141,18 +120,33 @@ class RegisterPageComponent extends HTMLElement {
         `;
     }
 
-    private showToast(message: string): void {
-        if (!this.shadowRoot) return;
+    /**
+     * Verwerkt het registerformulier.
+     * Slaat voornaam, achternaam, email en wachtwoord op en voert een registerpoging uit
+     * Toont foutmelding of leidt gebruiker om bij succes.
+     */
+    private registerFormHandler(): void {
+        this.shadowRoot?.getElementById("register-form")?.addEventListener("submit", async e => {
+            e.preventDefault();
 
-        const toast: HTMLElement | null = this.shadowRoot.querySelector("#toast");
-        if (!toast) return;
+            const firstName: string = (this.shadowRoot?.getElementById("firstName") as HTMLInputElement).value;
+            const lastName: string = (this.shadowRoot?.getElementById("lastName") as HTMLInputElement).value;
+            const email: string = (this.shadowRoot?.getElementById("email") as HTMLInputElement).value;
+            const password: string = (this.shadowRoot?.getElementById("password") as HTMLInputElement).value;
+            const errorLine: HTMLDivElement = this.shadowRoot?.getElementById("error") as HTMLDivElement;
 
-        toast.textContent = message;
-        toast.style.opacity = "1";
+            try {
+                await this._userService.register(firstName, lastName, email, password);
+                this.showToast("Account created!");
 
-        setTimeout(() => {
-            toast.style.opacity = "0";
-        }, 3000);
+                setTimeout(() => {
+                    window.location.href = "/login";
+                }, 1000);
+            }
+            catch (error) {
+                errorLine.textContent = (error as Error).message;
+            }
+        });
     }
 }
 

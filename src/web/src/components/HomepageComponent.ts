@@ -225,8 +225,6 @@ export class HomepageComponent extends HTMLElement {
             toast.style.opacity = "0";
         }, 3000);
     }
-
-    private 
 }
 
 window.customElements.define("webshop-homepage", HomepageComponent);

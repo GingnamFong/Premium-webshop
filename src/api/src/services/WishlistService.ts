@@ -1,5 +1,3 @@
-import { IProductService } from "@api/interfaces/IProductService";
-import { Product } from "@shared/types";
 import { DatabaseService } from "@api/services/DatabaseService";
 import { PoolConnection } from "mysql2/promise";
 

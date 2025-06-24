@@ -1,6 +1,7 @@
 import { html } from "@web/helpers/webComponents";
-import { Product, ProductService } from "@web/services/ProductService";
+import { ProductService } from "@web/services/ProductService";
 import { bootstrapSheetPromise } from "@web/components/BootstrapSheetLoader";
+import { CartItem, Product } from "@shared/types";
 
 import "@web/components/NavigationComponent";
 import "@web/components/FooterComponent";
@@ -30,7 +31,7 @@ class CartPageComponent extends HTMLElement {
         const cart = cartRaw ? JSON.parse(cartRaw) : [];
 
         const products = await Promise.all(
-            cart.map(async item => {
+            cart.map(async (item: CartItem) => {
                 try {
                     return await this._productService.getProduct(item.productId);
                 } catch {
