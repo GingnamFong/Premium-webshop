@@ -215,7 +215,7 @@ export class HomepageComponent extends HTMLElement {
     private showToast(message: string): void {
         if (!this.shadowRoot) return;
 
-        const toast: HTMLElement | null = this.shadowRoot.querySelector("#toast") as HTMLElement | null;
+        const toast: HTMLElement | null = this.shadowRoot.querySelector("#toast");
         if (!toast) return;
 
         toast.textContent = message;
