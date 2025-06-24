@@ -1,5 +1,4 @@
 import { Request, Response } from "express";
-import { Product } from "@shared/types";
 import { WishlistService } from "@api/services/WishlistService";
 
 export class WishlistController {
