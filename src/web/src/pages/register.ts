@@ -1,17 +1,17 @@
 import { toastStyle } from "@web/helpers/inline-css";
-import { loadBootstrapSheet } from "@web/helpers/bootstrap";
 import "@web/components/NavigationComponent";
 import "@web/components/WelcomeComponent";
 import "@web/components/FooterComponent";
 
 import { html } from "@web/helpers/webComponents";
 import { UserService } from "@web/services/UserService";
+import { BasePageComponent } from "@web/components/BasePageComponent";
 
 /**
  * Component voor de Register pagina
  * Laadt de DOM en form input events
  */
-class RegisterPageComponent extends HTMLElement {
+class RegisterPageComponent extends BasePageComponent {
     private _userService: UserService = new UserService();
 
     /**
@@ -21,15 +21,15 @@ class RegisterPageComponent extends HTMLElement {
      * @returns {Promise<void>} Een Promise die resolved als alles geladen en gerenderd is.
      */
     public async connectedCallback(): Promise<void> {
-        try {
-            this.attachShadow({ mode: "open" });
+        this.attachShadow({ mode: "open" });
 
+        try {
             await this.loadBootstrapCSS();
             this.render();
         }
         catch (error) {
             console.error("Fout bij laden van register pagina:", error);
-            this.showToast("Er is iets misgegaan tijdens het laden.");
+            this.renderError();
         }
     }
 
@@ -147,36 +147,6 @@ class RegisterPageComponent extends HTMLElement {
                 errorLine.textContent = (error as Error).message;
             }
         });
-    }
-
-    /**
-     * Toont (tijdelijk) een toastbericht.
-     * @param message - De message die je wilt tonen.
-     *
-     * @example
-     * this.showToast("Product is toegevoegd aan uw winkelwagen!")
-     */
-    private showToast(message: string): void {
-        if (!this.shadowRoot) return;
-
-        const toast: HTMLElement | null = this.shadowRoot.querySelector("#toast");
-        if (!toast) return;
-
-        toast.textContent = message;
-        toast.style.opacity = "1";
-
-        setTimeout(() => {
-            toast.style.opacity = "0";
-        }, 3000);
-    }
-
-    /**
-     * Laadt de Bootstrap CSS in de Shadow DOM.
-     */
-    private async loadBootstrapCSS(): Promise<void> {
-        const root: ShadowRoot = this.shadowRoot as ShadowRoot;
-        const sheet: CSSStyleSheet = await loadBootstrapSheet();
-        root.adoptedStyleSheets = [...root.adoptedStyleSheets, sheet];
     }
 }
 

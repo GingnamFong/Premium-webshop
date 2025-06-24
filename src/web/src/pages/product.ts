@@ -1,11 +1,11 @@
 import { Product, WishlistItem, CartItem } from "@shared/types";
 import { toastStyle } from "@web/helpers/inline-css";
-import { loadBootstrapSheet } from "@web/helpers/bootstrap";
 import "@web/components/NavigationComponent";
 import "@web/components/WelcomeComponent";
 import "@web/components/FooterComponent";
 import { html } from "@web/helpers/webComponents";
 import { ProductService } from "@web/services/ProductService";
+import { BasePageComponent } from "@web/components/BasePageComponent";
 
 /**
  * Component voor de product pagina.
@@ -13,7 +13,7 @@ import { ProductService } from "@web/services/ProductService";
  * Bevat productpagina, edities en functionaliteit
  * voor toevoegen aan wishlist en winkelwagen.
  */
-class ProductPageComponent extends HTMLElement {
+class ProductPageComponent extends BasePageComponent {
     private _productService = new ProductService();
     private _product: Product | null = null;
     private _editions: Product[] = [];
@@ -26,9 +26,9 @@ class ProductPageComponent extends HTMLElement {
      * Laadt de Bootstrap CSS en rendert het component
      */
     public async connectedCallback(): Promise<void> {
-        try {
-            this.attachShadow({ mode: "open" });
+        this.attachShadow({ mode: "open" });
 
+        try {
             await this.loadBootstrapCSS();
 
             const urlParams: URLSearchParams = new URLSearchParams(window.location.search);
@@ -47,7 +47,7 @@ class ProductPageComponent extends HTMLElement {
         }
         catch (error) {
             console.error("Fout bij laden van product:", error);
-            this.showToast("Er is iets misgegaan tijdens het laden.");
+            this.renderError();
         }
     }
 
@@ -311,36 +311,6 @@ class ProductPageComponent extends HTMLElement {
                 }
             });
         });
-    }
-
-    /**
-     * Toont (tijdelijk) een toastbericht.
-     * @param message - De message die je wilt tonen.
-     *
-     * @example
-     * this.showToast("Product is toegevoegd aan uw winkelwagen!")
-     */
-    private showToast(message: string): void {
-        if (!this.shadowRoot) return;
-
-        const toast: HTMLElement | null = this.shadowRoot.querySelector("#toast");
-        if (!toast) return;
-
-        toast.textContent = message;
-        toast.style.opacity = "1";
-
-        setTimeout(() => {
-            toast.style.opacity = "0";
-        }, 3000);
-    }
-
-    /**
-     * Laadt de Bootstrap CSS in de Shadow DOM.
-     */
-    private async loadBootstrapCSS(): Promise<void> {
-        const root: ShadowRoot = this.shadowRoot as ShadowRoot;
-        const sheet: CSSStyleSheet = await loadBootstrapSheet();
-        root.adoptedStyleSheets = [...root.adoptedStyleSheets, sheet];
     }
 
     /**

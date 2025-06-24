@@ -4,8 +4,8 @@ import { DatabaseService } from "@api/services/DatabaseService";
 import { PoolConnection } from "mysql2/promise";
 
 /**
- * Service voor het ophalen van productdata vanuit de database.
- */
+  * Service voor het ophalen van productdata vanuit de database.
+  */
 export class ProductService implements IProductService {
     private _dbService: DatabaseService = new DatabaseService();
 
