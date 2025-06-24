@@ -73,7 +73,7 @@ export class HomepageComponent extends HTMLElement {
                                     <div class="col-md-4">
                                         <div class="h-100 product-card" style="cursor: pointer;">
                                             <div class="position-relative" style="height: 200px; border-radius: 10px; overflow: hidden;">
-                                                <img src="${productOne.banner}" alt="s" class="w-100 h-100 object-fit-cover" style="border-radius: 10px;">
+                                                <a href="/product?id=1"><img src="${productOne.banner}" alt="s" class="w-100 h-100 object-fit-cover" style="border-radius: 10px;"></a>
                                                 <div class="position-absolute top-0 end-0 m-2">
                                                     <button class="btn btn-light rounded-sm wishlist-btn" type="button" data-product-id="${productOne.product_id}" data-action="wishlist">
                                                         <img src="/assets/img/icons/heart.svg">
@@ -90,7 +90,7 @@ export class HomepageComponent extends HTMLElement {
                                     <div class="col-md-4">
                                         <div class="h-100 product-card" style="cursor: pointer;">
                                             <div class="position-relative" style="height: 200px; border-radius: 10px; overflow: hidden;">
-                                                <img src="${productTwo.banner}" alt="s" class="w-100 h-100 object-fit-cover" style="border-radius: 10px;">
+                                                <a href="/product?id=2"><img src="${productTwo.banner}" alt="s" class="w-100 h-100 object-fit-cover" style="border-radius: 10px;"></a>
                                                 <div class="position-absolute top-0 end-0 m-2">
                                                     <button class="btn btn-light rounded-sm wishlist-btn" type="button" data-product-id="${productTwo.product_id}" data-action="wishlist">
                                                         <img src="/assets/img/icons/heart.svg">
@@ -107,7 +107,7 @@ export class HomepageComponent extends HTMLElement {
                                     <div class="col-md-4">
                                         <div class="h-100 product-card" style="cursor: pointer;">
                                             <div class="position-relative" style="height: 200px; border-radius: 10px; overflow: hidden;">
-                                                <img src="${productThree.banner}" alt="s" class="w-100 h-100 object-fit-cover" style="border-radius: 10px;">
+                                                <a href="/product?id=3"><img src="${productThree.banner}" alt="s" class="w-100 h-100 object-fit-cover" style="border-radius: 10px;"></a>
                                                 <div class="position-absolute top-0 end-0 m-2">
                                                     <button class="btn btn-light rounded-sm wishlist-btn" type="button" data-product-id="${productThree.product_id}" data-action="wishlist">
                                                         <img src="/assets/img/icons/heart.svg">
