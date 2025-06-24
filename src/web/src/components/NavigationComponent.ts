@@ -1,5 +1,5 @@
 import { html } from "@web/helpers/webComponents";
-import { loadBootstrapSheet } from "@shared/bootstrap";
+import { loadBootstrapSheet } from "@web/helpers/bootstrap";
 
 /**
  * Een custom component dat de navigatiebalk van de webshop weergeeft.

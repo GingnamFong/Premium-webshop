@@ -1,6 +1,6 @@
 import { Product, WishlistItem } from "@shared/types";
-import { toastStyle } from "@shared/inline-css";
-import { loadBootstrapSheet } from "@shared/bootstrap";
+import { toastStyle } from "@web/helpers/inline-css";
+import { loadBootstrapSheet } from "@web/helpers/bootstrap";
 import "@web/components/NavigationComponent";
 import "@web/components/WelcomeComponent";
 import "@web/components/FooterComponent";

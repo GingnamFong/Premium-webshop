@@ -4,8 +4,8 @@ import "@web/components/FooterComponent";
 import { ProductService } from "@web/services/ProductService";
 import { CartItem, Product, WishlistItem } from "@shared/types";
 import { html } from "@web/helpers/webComponents";
-import { toastStyle } from "@shared/inline-css";
-import { loadBootstrapSheet } from "@shared/bootstrap";
+import { toastStyle } from "@web/helpers/inline-css";
+import { loadBootstrapSheet } from "@web/helpers/bootstrap";
 
 /**
  * Component voor de wishlist pagina.
