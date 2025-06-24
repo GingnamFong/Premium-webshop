@@ -1,32 +1,14 @@
 import { Request, Response } from "express";
 import { IProductService } from "@api/interfaces/IProductService";
 import { ProductService } from "@api/services/ProductService";
+import { BaseController } from "./BaseController";
 
 /**
  * Controller voor het afhandelen van HTTP verzoeken van producten
  * Communiceert met de ProductService en stuurt een JSON terug.
  */
-export class ProductController {
+export class ProductController extends BaseController {
     private readonly _productService: IProductService = new ProductService();
-
-    /**
-     * Hulpfunctie. Voert een callback uit, stuurt het resultaat
-     * als JSON terug en vangt fouten op, mits aanwezig.
-     *
-     * @typeParam T - Het type van het resultaat dat de callback teruggeeft.
-     * @param res - De Express `Response` om het resultaat naar de client te sturen.
-     * @param callback - Een functie die een `Promise<T>` teruggeeft.
-     * @returns `void`, maar stuurt een JSON terug.
-     */
-    private async handleRequest<T>(res: Response, callback: () => Promise<T>): Promise<void> {
-        try {
-            const result: T = await callback();
-            res.json(result);
-        }
-        catch (error) {
-            res.status(404).json({ error: (error as Error).message });
-        }
-    }
 
     /**
      * Haalt een product op door middel van een ID uit de request parameters.

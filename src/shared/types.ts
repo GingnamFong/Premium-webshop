@@ -74,6 +74,18 @@ export type CartItem = {
     quantity: number;
 };
 
+export type RegisterRequestBody = {
+    first_name: string;
+    last_name: string;
+    email: string;
+    password: string;
+};
+
+export type LoginRequestBody = {
+    email: string;
+    password: string;
+};
+
 /**
  * Beschrijft een product in de webshop
  */
