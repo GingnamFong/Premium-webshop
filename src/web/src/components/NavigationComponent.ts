@@ -14,15 +14,15 @@ export class NavigationComponent extends HTMLElement {
      * Initialiseert Shadow DOM, voegt Bootstrap stylesheet toe en rendert de navigatie.
      */
     public async connectedCallback(): Promise<void> {
-        if (!this.shadowRoot) {
+        try {
             this.attachShadow({ mode: "open" });
+            await this.loadBootstrapCSS();
+
+            this.render();
         }
-
-        const root: ShadowRootWithAdopted = this.shadowRoot as ShadowRootWithAdopted;
-        const sheet: CSSStyleSheet = await bootstrapSheetPromise;
-        root.adoptedStyleSheets = [...root.adoptedStyleSheets, sheet];
-
-        this.render();
+        catch (error) {
+            console.error("Fout bij laden van Navigation Component:", error);
+        }
     }
 
     /**
@@ -52,6 +52,15 @@ export class NavigationComponent extends HTMLElement {
 
         this.shadowRoot.firstChild?.remove();
         this.shadowRoot.append(element);
+    }
+
+    /**
+     * Laadt de Bootstrap CSS in de Shadow DOM.
+     */
+    private async loadBootstrapCSS(): Promise<void> {
+        const root: ShadowRoot = this.shadowRoot as ShadowRoot;
+        const sheet: CSSStyleSheet = await loadBootstrapSheet();
+        root.adoptedStyleSheets = [...root.adoptedStyleSheets, sheet];
     }
 }
 

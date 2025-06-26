@@ -27,6 +27,8 @@ export class ProductService implements IProductService {
         catch (error) {
             throw new errorHandler(500, (error as Error).message);
         }
+
+        return result[0];
     }
 
     /**
