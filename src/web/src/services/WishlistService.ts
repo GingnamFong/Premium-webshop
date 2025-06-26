@@ -5,17 +5,27 @@ import { WishlistProductsResponse } from "@shared/types";
  */
 export class WishlistService {
     /**
-     * Haalt alle producten op die in de wenslijst van een gebruiker staan.
-     *
-     * @param userId - De ID van de gebruiker.
-     * @returns Een Promise die een array teruggeeft met producten in de wenslijst
-     *  met product_id, titel en prijs.
+     * Haal de producten op die aan de gebruikers-wishlist zijn toegevoegd.
+     * @param userId - Het ID van de gebruiker waarvoor de wishlist opgehaald moet worden.
+     * @returns Een Promise die resolveert naar een lijst van producten in de wishlist,
+     * waarbij elk product een ID, titel en prijs heeft.
+     * @throws Een fout als de wishlist niet kan worden opgehaald.
      */
-    public async getUserWishlistProducts(userId: number): Promise<WishlistProductsResponse[]> {
-        const response: Response = await fetch(`${VITE_API_URL}wishlist/${userId}`, {
-            credentials: "include",
-        });
+    public async getUserWishlistProducts(userId: number): Promise<{ product_id: number; title: string; price: number }[]> {
+        try {
+            const response: Response = await fetch(`${VITE_API_URL}wishlist/${userId}`, {
+                credentials: "include", // Stuur sessie-informatie mee
+            });
 
-        return await response.json() as WishlistProductsResponse[];
+            if (!response.ok) {
+                throw new Error("Unable to fetch wishlist.");
+            }
+
+            return await response.json() as { product_id: number; title: string; price: number }[];
+        }
+        catch (error) {
+            console.error("Failed to load wishlist products:", error);
+            throw error;
+        }
     }
 }

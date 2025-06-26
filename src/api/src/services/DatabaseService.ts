@@ -1,4 +1,4 @@
-import { PoolConnection, Pool, createPool, Connection } from "mysql2/promise";
+import { PoolConnection, Pool, createPool, Connection, PoolOptions } from "mysql2/promise";
 
 /**
  * Pool of database connections
@@ -37,8 +37,36 @@ export class DatabaseService {
      *
      * @returns Connection to the database
      */
+    private static instance: DatabaseService | null;
+    private readonly pool: Pool;
+
+    // Één constructor, private zodat alleen deze class hem kan aanroepen
+    private constructor(pool: Pool) {
+        this.pool = pool;
+    }
+
+    public static getInstance(): DatabaseService {
+        if (this.instance === null) {
+            const config: PoolOptions = {
+                host: "localhost",
+                user: "root",
+                password: "password",
+                database: "your_database",
+                waitForConnections: true,
+                connectionLimit: 10,
+            };
+            const pool: Pool = createPool(config); // pool lokaal aangemaakt
+            this.instance = new DatabaseService(pool);
+        }
+        return this.instance;
+    }
+
     public openConnection(): Promise<PoolConnection> {
         return getConnectionPool().getConnection();
+    }
+
+    public async getConnection(): Promise<PoolConnection> {
+        return this.pool.getConnection();
     }
 
     /**

@@ -2,46 +2,57 @@ import { Product } from "@shared/types";
 import { BaseService } from "./BaseService";
 
 /**
- * Serviceklasse vanuit de frontend voor het ophalen van productgegevens via de API.
- * Extends {@link BaseService} om herbruikbare logica te gebruiken.
+ * ProductService is een klasse die verantwoordelijk is voor het communiceren met de API om productgegevens op te halen.
+ * Het biedt methoden voor het ophalen van een enkel product, alle producten en product-edities.
  */
-export class ProductService extends BaseService {
+export class ProductService {
     /**
-     * Haalt een product op met zijn productId.
-     *
-     * @param productId - Het unieke ID van het product.
-     * @returns Een `Promise` met een `Product` object.
-     *
-     * @throws {Error} Als het verzoek mislukt of de server een foutstatus geeft.
-     *
-     * @example
-     * const productService = new ProductService();
-     * const product = this.productService.getProduct(1)
+     * Haal een specifiek product op via de API.
+     * @param productId Het ID van het product.
+     * @returns Een Promise die resolveert naar een enkel product.
      */
     public async getProduct(productId: number): Promise<Product> {
-        return this.handleRequest<Product>(`${VITE_API_URL}product/${productId}`);
+        const response: Response = await fetch(`${VITE_API_URL}product/${productId}`, {
+            credentials: "include", // Stuur sessie-informatie mee
+        });
+
+        if (!response.ok) {
+            throw new Error(`Failed to fetch product with ID ${productId}`);
+        }
+
+        return await response.json() as Product;
     }
 
     /**
-     * Haalt alle beschikbare producten op
-     *
-     * @returns Een `Promise` met een array van `Product` objecten.
-     *
-     * @throws {Error} Als het verzoek mislukt of de server een foutstatus geeft.
+     * Haal alle producten op via de API.
+     * @returns Een Promise die resolveert naar een lijst van producten.
      */
     public async getAllProducts(): Promise<Product[]> {
-        return this.handleRequest<Product[]>(`${VITE_API_URL}products`);
+        const response: Response = await fetch(`${VITE_API_URL}products`, {
+            credentials: "include", // Stuur sessie-informatie mee
+        });
+
+        if (!response.ok) {
+            throw new Error("Failed to fetch all products");
+        }
+
+        return await response.json() as Product[];
     }
 
     /**
-     * Haalt alle edities op van een product op basis van de naam.
-     *
-     * @param productName - De naam van het product waarvoor edities worden opgehaald.
-     * @returns Een `Promise` die een array van `Product` objecten geeft.
-     *
-     * @throws {Error} Als het verzoek mislukt of de server een foutstatus geeft.
+     * Haal edities van een specifiek product op via de API.
+     * @param productName De naam van het product waarvan de edities moeten worden opgehaald.
+     * @returns Een Promise die resolveert naar een lijst van product-edities.
      */
     public async getProductEditions(productName: string): Promise<Product[]> {
-        return this.handleRequest<Product[]>(`${VITE_API_URL}editions/${productName}`);
+        const response: Response = await fetch(`${VITE_API_URL}editions/${productName}`, {
+            credentials: "include", // Stuur sessie-informatie mee
+        });
+
+        if (!response.ok) {
+            throw new Error(`Failed to fetch editions for product ${productName}`);
+        }
+
+        return await response.json() as Product[];
     }
 }

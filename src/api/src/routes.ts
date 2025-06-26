@@ -4,6 +4,9 @@ import { ProductController } from "./controllers/ProductController";
 import { requireValidSessionMiddleware, sessionMiddleware } from "./middleware/sessionMiddleware";
 import { WishlistController } from "./controllers/WishlistController";
 import { UserController } from "./controllers/UserController";
+import { UserService } from "./services/UserService";
+import { UserRepository } from "./repositories/UserRepository";
+import { DatabaseService } from "./services/DatabaseService";
 
 // Create a router
 export const router: Router = Router();
@@ -17,8 +20,10 @@ router.get("/", (_, res) => {
 const welcomeController: WelcomeController = new WelcomeController();
 const productController: ProductController = new ProductController();
 const wishlistController: WishlistController = new WishlistController();
-const userController: UserController = new UserController();
-
+const db: DatabaseService = DatabaseService.getInstance();
+const userRepo: UserRepository = new UserRepository(db);
+const userService: UserService = new UserService(userRepo);
+const userController: UserController = new UserController(userService);
 // Middleware to parse/check session
 router.use(sessionMiddleware);
 
@@ -26,9 +31,10 @@ router.use(sessionMiddleware);
 router.get("/product/:id", (req, res) => productController.getProduct(req, res));
 router.get("/products", (_req, res) => productController.getAllProducts(_req, res));
 router.get("/editions/:name", (req, res) => productController.getProductEditions(req, res));
-
+// wishlist producten uit de database halen
 router.get("/wishlist/:id", (req, res) => wishlistController.getUserWishlistProducts(req, res));
-
+// product toevoegen aan wishlist
+router.post("/:userId/products/:productId", (req, res) => wishlistController.addProductToWishlist(req, res));
 router.post("/register", (req, res) => userController.register(req, res));
 router.post("/login", (req, res) => userController.login(req, res));
 

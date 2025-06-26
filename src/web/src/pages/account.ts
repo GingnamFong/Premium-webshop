@@ -3,6 +3,11 @@ import "@web/components/WelcomeComponent";
 
 import { html } from "@web/helpers/webComponents";
 
+/**
+ * Voorbeeldpagina component met navigatie en content.
+ * Toont een simpele accountpagina met een navigatiebalk erboven.
+ * @customElement webshop-page-example
+ */
 class ExamplePageComponent extends HTMLElement {
     public connectedCallback(): void {
         this.attachShadow({ mode: "open" });

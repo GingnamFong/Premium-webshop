@@ -1,22 +1,17 @@
 import { html } from "@web/helpers/webComponents";
-import { loadBootstrapSheet } from "@web/helpers/bootstrap";
+import { bootstrapSheetPromise } from "@web/components/BootstrapSheetLoader";
+import { ShadowRootWithAdopted } from "@shared/types";
 
 /**
- * Een custom component dat de navigatiebalk van de webshop weergeeft.
- *
- * Bij het toevoegen aan de DOM:
- * - Wordt Bootstrap CSS geladen in de Shadow DOM
- * - Wordt de nav HTML gerenderd
- *
- * @example
- * <webshop-navigation></webshop-navigation>
+ * Web component voor de navigatiebalk van de webshop.
+ * Laadt en toont een navigatie met logo en iconen voor wishlist, winkelwagen en login.
+ * Integreert Bootstrap CSS via adoptedStyleSheets.
+ * @customElement webshop-navigation
  */
 export class NavigationComponent extends HTMLElement {
     /**
-     * Wordt aangeroepen wanneer het element aan de DOM wordt toegevoegd.
-     * Laadt Bootstrap CSS en rendert de component.
-     *
-     * @returns {Promise<void>} Een Promise die resolved als alles geladen en gerenderd is.
+     * Lifecycle callback die wordt aangeroepen wanneer het element in de DOM geplaatst wordt.
+     * Initialiseert Shadow DOM, voegt Bootstrap stylesheet toe en rendert de navigatie.
      */
     public async connectedCallback(): Promise<void> {
         try {
@@ -31,7 +26,7 @@ export class NavigationComponent extends HTMLElement {
     }
 
     /**
-     * Rendert de navigatiebalk
+     * Render methode die de navigatie HTML in de Shadow DOM plaatst.
      */
     private render(): void {
         if (!this.shadowRoot) {
@@ -42,13 +37,14 @@ export class NavigationComponent extends HTMLElement {
             <nav class="navbar bg-white border-bottom py-3 shadow-sm">
                 <div class="container d-flex justify-content-between align-items-center">
                     <!-- Logo -->
-                    <a href="/"><span class="navbar-brand"><img src="/assets/img/gamehub-logo.svg"></span></a>
+                    <a href="/"><span class="navbar-brand"><img src="/assets/img/gamehub-logo.svg" alt="Gamehub Logo"></span></a>
 
                     <!-- Icons Right -->
                     <div class="d-flex gap-3 ms-auto">
-                        <a href="/wishlist" class="text-dark"><img src="/assets/img/icons/heart.svg"></a>
-                        <a href="/cart.html" class="text-dark"><img src="/assets/img/icons/cart.svg"></a>
-                        <a href="/login.html" class="text-dark"><img src="/assets/img/icons/account.svg"></a>
+                        <a href="/wishlist" class="text-dark"><img src="/assets/img/icons/heart.svg" alt="Wishlist"></a>
+                        <!-- <a href="/products.html" class="text-dark"><i class="bi bi-heart fs-5">Products</i></a> -->
+                        <a href="/cart.html" class="text-dark"><img src="/assets/img/icons/cart.svg" alt="Cart"></a>
+                        <a href="/login.html" class="text-dark"><img src="/assets/img/icons/account.svg" alt="Login"></a>
                     </div>
                 </div>
             </nav>

@@ -1,22 +1,17 @@
 import { html } from "@web/helpers/webComponents";
-import { loadBootstrapSheet } from "@web/helpers/bootstrap";
+import { bootstrapSheetPromise } from "@web/components/BootstrapSheetLoader";
+import { ShadowRootWithAdopted } from "@shared/types";
 
 /**
- * Een custom component dat de footer van de webshop weergeeft.
- *
- * Bij het toevoegen aan de DOM:
- * - Wordt Bootstrap CSS geladen in de Shadow DOM
- * - Wordt de nav footer gerenderd
- *
- * @example
- * <webshop-footer></webshop-footer>
+ * Web component voor de footer van de webshop.
+ * Zorgt voor het laden van Bootstrap stijlen en het renderen van
+ * de footersectie met links en een logo.
+ * @customElement webshop-footer
  */
 export class FooterComponent extends HTMLElement {
     /**
-     * Wordt aangeroepen wanneer het element aan de DOM wordt toegevoegd.
-     * Laadt Bootstrap CSS en rendert de component.
-     *
-     * @returns {Promise<void>} Een Promise die resolved als alles geladen en gerenderd is.
+     * Lifecycle callback, wordt aangeroepen als het element aan de DOM wordt toegevoegd.
+     * Initialiseert de Shadow DOM, voegt Bootstrap CSS toe en rendert de footer.
      */
     public async connectedCallback(): Promise<void> {
         try {
@@ -31,7 +26,8 @@ export class FooterComponent extends HTMLElement {
     }
 
     /**
-     * Rendert de footer
+     * Render methode die de HTML-structuur van de footer opbouwt
+     * en in de Shadow DOM plaatst.
      */
     private render(): void {
         if (!this.shadowRoot) {
@@ -40,33 +36,34 @@ export class FooterComponent extends HTMLElement {
 
         const element: HTMLElement = html`
             <footer class="bg-white border-top py-4">
-            <div class="container">
-                <div class="row justify-content-between text-center text-md-start">
+                <div class="container">
+                    <div class="row justify-content-between text-center text-md-start">
 
-                <!-- Linkerkant -->
-                <div class="col-md-4 mb-3 mb-md-0 d-flex justify-content-center justify-content-md-start gap-3">
-                    <a href="#" class="text-dark text-decoration-none">All Games</a>
-                    <a href="#" class="text-dark text-decoration-none">Exclusive</a>
-                </div>
+                        <!-- Linkerkant -->
+                        <div class="col-md-4 mb-3 mb-md-0 d-flex justify-content-center justify-content-md-start gap-3">
+                            <a href="#" class="text-dark text-decoration-none">All Games</a>
+                            <a href="#" class="text-dark text-decoration-none">Exclusive</a>
+                        </div>
 
-                <!-- Rechterkant -->
-                <div class="col-md-4 mb-3 mb-md-0 d-flex justify-content-center justify-content-md-end gap-3">
-                    <a href="#" class="text-dark text-decoration-none">Legal & Privacy</a>
-                    <a href="#" class="text-dark text-decoration-none">Terms & Service</a>
-                </div>
+                        <!-- Rechterkant -->
+                        <div class="col-md-4 mb-3 mb-md-0 d-flex justify-content-center justify-content-md-end gap-3">
+                            <a href="#" class="text-dark text-decoration-none">Legal & Privacy</a>
+                            <a href="#" class="text-dark text-decoration-none">Terms & Service</a>
+                        </div>
 
-                </div>
+                    </div>
 
-                <!-- Middenonder: gamehub -->
-                <div class="row mt-3">
-                <div class="col text-center">
-                    <img src="/assets/img/gamehub-logo.svg">
+                    <!-- Middenonder: gamehub -->
+                    <div class="row mt-3">
+                        <div class="col text-center">
+                            <img src="/assets/img/gamehub-logo.svg" alt="GameHub Logo">
+                        </div>
+                    </div>
                 </div>
-                </div>
-            </div>
             </footer>
         `;
 
+        // Verwijder de oude content (indien aanwezig) en voeg de nieuwe toe
         this.shadowRoot.firstChild?.remove();
         this.shadowRoot.append(element);
     }

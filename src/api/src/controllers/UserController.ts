@@ -1,51 +1,56 @@
 import { IUserService } from "@api/interfaces/IUserService";
-import { UserService } from "@api/services/UserService";
+import { User } from "@shared/types";
 import { Request, Response } from "express";
-import { User, RegisterRequestBody, LoginRequestBody } from "@shared/types";
-import { BaseController } from "./BaseController";
+import { RegisterDTO, LoginDTO } from "@shared/types";
 
 /**
- * Controller voor het afhandelen van HTTP verzoeken van gebruikers
- * Communiceert met de UserService en stuurt een JSON terug.
+ * Controller klasse die verantwoordelijk is voor het afhandelen
+ * van HTTP-aanvragen gerelateerd aan gebruikers.
  */
-export class UserController extends BaseController {
-    private readonly _userService: IUserService = new UserService();
+export class UserController {
+    /**
+     * Maakt een nieuwe instantie van UserController aan.
+     * @param _userService - Service laag die de gebruikerslogica bevat.
+     */
+    public constructor(private readonly _userService: IUserService) {}
 
     /**
-     * Verwerkt een registratie van een nieuwe gebruiker.
-     * Stuurt een succesbericht terug met de ID van de gebruiker,
-     * of een foutmelding bij mislukking.
-     *
-     * @param req - De Express `Request`, verwacht `first_name`, `last_name`, `email` en `password` in de `body`.
-     * @param res - De Express `Response` om het resultaat terug naar de client te sturen.
+     * Registreert een nieuwe gebruiker met de meegegeven gegevens.
+     * @param req - Express Request object met registratiegegevens in de body.
+     * @param res - Express Response object om de HTTP-respons terug te sturen.
+     * @returns Promise<void>
+     * @voorbeeld
+     * POST /register met body { email: string, password: string, ... }
      */
-    public async register(req: Request, res: Response): Promise<void> {
-        const { first_name, last_name, email, password } = req.body as RegisterRequestBody;
+    public register = async (req: Request, res: Response): Promise<void> => {
+        const dataRegister: RegisterDTO = req.body as RegisterDTO;
+        const user: User = await this._userService.register(dataRegister);
 
-        await this.handleRequest(res, async () => {
-            const user: User = await this._userService.register(first_name, last_name, email, password);
-            return { message: "User registered successfully", userId: user.user_id };
-        }, 201);
-    }
-
-    /**
-     * Verwerkt een login van een bestaande gebruiker.
-     * Stuurt gebruikersgegevens terug als de inlog succesvol is,
-     * of een foutmelding bij mislukking.
-     *
-     * @param req - De Express `Request`, verwacht `email` en `password` in de `body`.
-     * @param res - De Express `Response` om het resultaat terug naar de client te sturen.
-     */
-    public async login(req: Request, res: Response): Promise<void> {
-        const { email, password } = req.body as LoginRequestBody;
-
-        await this.handleRequest(res, async () => {
-            const user: User = await this._userService.login(email, password);
-            return {
-                message: "Login successful",
-                userId: user.user_id,
-                email: user.email,
-            };
+        res.status(201).json({
+            message: "Gebruiker succesvol geregistreerd",
+            userId: user.user_id,
         });
-    }
+    };
+
+    /**
+     * Logt een gebruiker in met de opgegeven inloggegevens.
+     * @param req - Express Request object met login gegevens in de body.
+     * @param res - Express Response object om de HTTP-respons terug te sturen.
+     * @returns Promise<void>
+     * @voorbeeld
+     * POST /login met body { email: string, password: string }
+     */
+    public login = async (
+        req: Request<object, object, LoginDTO>,
+        res: Response
+    ): Promise<void> => {
+        const dataLogin: LoginDTO = req.body;
+        const user: User = await this._userService.login(dataLogin);
+
+        res.status(200).json({
+            message: "Succesvol ingelogd",
+            userId: user.user_id,
+            email: user.email,
+        });
+    };
 }

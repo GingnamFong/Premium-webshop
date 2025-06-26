@@ -1,20 +1,24 @@
 import { Request, Response } from "express";
 import { IProductService } from "@api/interfaces/IProductService";
 import { ProductService } from "@api/services/ProductService";
-import { BaseController } from "./BaseController";
+import { Product } from "@shared/types";
+import { ProductRepository } from "@api/repositories/ProductRepository";
+import { DatabaseService } from "@api/services/DatabaseService";
+
+const db: DatabaseService = DatabaseService.getInstance();
+const productRepo: ProductRepository = new ProductRepository(db);
 
 /**
- * Controller voor het afhandelen van HTTP verzoeken van producten
- * Communiceert met de ProductService en stuurt een JSON terug.
+ * Controller voor product-gerelateerde HTTP-aanvragen.
  */
-export class ProductController extends BaseController {
-    private readonly _productService: IProductService = new ProductService();
+export class ProductController {
+    // Service laag voor product logica
+    private readonly _productService: IProductService = new ProductService(productRepo);
 
     /**
-     * Haalt een product op door middel van een ID uit de request parameters.
-     *
-     * @param req - De Express `Request`, met het productId in `params.id`.
-     * @param res - De Express `Response` voor het terugsturen van het resultaat.
+     * Haalt één product op aan de hand van het product ID uit de route-parameters.
+     * @param req - Express Request object met product ID in params
+     * @param res - Express Response object om het product of een foutmelding terug te sturen
      */
     public async getProduct(req: Request, res: Response): Promise<void> {
         const id: number = parseInt(req.params.id);
@@ -22,23 +26,32 @@ export class ProductController extends BaseController {
     }
 
     /**
-     * Haalt alle beschikbare producten op.
-     *
-     * @param _req - De Express `Request`, wordt hier niet gebruikt.
-     * @param res - De Express `Response` voor het terugsturen van de productenlijst.
+     * Haalt alle producten op.
+     * @param _req - Express Request object (niet gebruikt hier)
+     * @param res - Express Response object om de productenlijst of een foutmelding terug te sturen
      */
     public async getAllProducts(_req: Request, res: Response): Promise<void> {
-        await this.handleRequest(res, () => this._productService.getAllProducts());
+        try {
+            const products: Product[] = await this._productService.getAllProducts();
+            res.json(products);
+        }
+        catch (error) {
+            res.status(404).json({ error: (error as Error).message });
+        }
     }
 
     /**
-     * Haalt alle edities van een product op basis van de naam van het product.
-     *
-     * @param req - De Express `Request`, met de productnaam in `params.name`.
-     * @param res - De Express `Response` voor het terugsturen van de edities.
+     * Haalt alle productedities op.
+     * @param _req - Express Request object (niet gebruikt hier)
+     * @param res - Express Response object om de productedities of een foutmelding terug te sturen
      */
-    public async getProductEditions(req: Request, res: Response): Promise<void> {
-        const name: string = req.params.name;
-        await this.handleRequest(res, () => this._productService.getProductEditions(name));
+    public async getProductEditions(_req: Request, res: Response): Promise<void> {
+        try {
+            const editions: Product[] = await this._productService.getAllEditions();
+            res.json(editions);
+        }
+        catch (error) {
+            res.status(404).json({ error: (error as Error).message });
+        }
     }
 }

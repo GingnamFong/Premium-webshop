@@ -4,20 +4,28 @@ import { WebshopEventService } from "@web/services/WebshopEventService";
 import { WelcomeService } from "@web/services/WelcomeService";
 
 /**
- * This component demonstrates the use of sessions, cookies and Services.
- *
- * @remarks This class should be removed from the final product!
+ * Web component dat het gebruik van sessies, cookies en services demonstreert.
+ * @remarks
+ * Deze component is bedoeld voor demonstratie- en testdoeleinden en moet verwijderd worden uit het eindproduct.
+ * @customElement webshop-welcome
  */
 export class WelcomeComponent extends HTMLElement {
     private _webshopEventService: WebshopEventService = new WebshopEventService();
     private _welcomeService: WelcomeService = new WelcomeService();
 
+    /**
+     * Lifecycle callback die wordt aangeroepen wanneer het element aan de DOM wordt toegevoegd.
+     * Initialiseert Shadow DOM en rendert de content.
+     */
     public connectedCallback(): void {
         this.attachShadow({ mode: "open" });
 
         this.render();
     }
 
+    /**
+     * Render methode die de HTML voor de component genereert en event listeners toevoegt aan de buttons.
+     */
     private render(): void {
         if (!this.shadowRoot) {
             return;
@@ -44,27 +52,22 @@ export class WelcomeComponent extends HTMLElement {
 
         createSessionButtonElement.addEventListener("click", async () => {
             const sessionId: string = await this._welcomeService.getSession();
-
             resultElement.innerHTML = `Je hebt nu een session-cookie met de volgende ID: ${sessionId}`;
         });
 
         deleteSessionButtonElement.addEventListener("click", async () => {
             await this._welcomeService.deleteSession();
-
             resultElement.innerHTML = "Je sessie is nu ongeldig!";
         });
 
         publicTextButtonElement.addEventListener("click", async () => {
             const welcomeText: string = await this._welcomeService.getWelcome();
-
             this._webshopEventService.dispatchEvent<string>(WebshopEvent.Welcome, welcomeText);
-
             resultElement.innerHTML = welcomeText;
         });
 
         secretTextButtonElement.addEventListener("click", async () => {
             const secretText: string = await this._welcomeService.getSecret();
-
             resultElement.innerHTML = secretText;
         });
 

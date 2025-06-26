@@ -44,6 +44,25 @@ export type WishlistProductsResponse = {
     title: string;
     /** Prijs van het product */
     price: number;
+    editions_visible: boolean;
+};
+
+export type RegisterDTO = {
+    first_name: string;
+    last_name: string;
+    email: string;
+    password: string;
+};
+
+export type LoginDTO = {
+    email: string;
+    password: string;
+};
+
+export type WishlistProduct = {
+    product_id: number;
+    title: string;
+    price: number;
 };
 
 /**
@@ -79,49 +98,28 @@ export type RegisterRequestBody = {
     last_name: string;
     email: string;
     password: string;
+    rank_id: number | null;
 };
 
-export type LoginRequestBody = {
-    email: string;
-    password: string;
-};
+export interface AuthSuccessResponse {
+    message: string;
+    userId: number;
+}
 
-/**
- * Beschrijft een product in de webshop
- */
-export interface Product {
-    /** ID van het product */
-    product_id: number;
-    /** Naam van het product */
-    title: string;
-    /** URL naar de coverafbeelding van het product */
-    cover: string;
-    /** URL naar de bannerafbeelding van het product */
-    banner: string;
-    /** Hoofdtekst van het product */
-    body_header: string;
-    /** Beschrijving van het product */
-    body_description: string;
-    /** Soort editie (standaard/premium/collectors) */
-    editions: string;
-    /** Prijs van het product in euro's */
-    price: number;
-};
+export interface ErrorResponse {
+    error: string;
+}
 
-/**
- * Represents a user
- */
-export interface User {
-    /** ID of the user */
-    user_id: number;
-    /** First name of the user */
-    first_name: string;
-    /** Last name of the user */
-    last_name: string;
-    /** Email address of the user */
-    email: string;
-    /** Hashed password of the user */
-    password: string;
-    /** ID of the user's rank */
-    rank_id: null;
-};
+export interface ShadowRootWithAdopted extends ShadowRoot {
+    adoptedStyleSheets: CSSStyleSheet[];
+}
+
+export interface CartItem {
+    productId: number;
+    quantity: number;
+}
+
+export interface SessionListItem {
+    productId: number;
+    quantity: number;
+}

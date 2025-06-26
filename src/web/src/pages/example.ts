@@ -3,7 +3,12 @@ import "@web/components/WelcomeComponent";
 
 import { html } from "@web/helpers/webComponents";
 
-class ExamplePageComponent extends HTMLElement {
+/**
+ * Welkomstpagina component voor de LucaStars Webshop.
+ * Deze pagina verwelkomt de gebruiker bij de webshop.
+ * @customElement webshop-page-welcome
+ */
+class WelcomePageComponent extends HTMLElement {
     public connectedCallback(): void {
         this.attachShadow({ mode: "open" });
 
@@ -17,7 +22,7 @@ class ExamplePageComponent extends HTMLElement {
 
         const element: HTMLElement = html`
             <div>
-                <webshop-navigation></webshop-navigation>
+                <webshop-navigation></webshop-navigation> <!-- Navigatie component -->
 
                 <div>
                     <h1>
@@ -25,7 +30,7 @@ class ExamplePageComponent extends HTMLElement {
                     </h1>
 
                     <p>
-                        Dit is example.html!
+                        Dit is de welkomstpagina van de webshop.
                     </p>
                 </div>
             </div>
@@ -36,4 +41,5 @@ class ExamplePageComponent extends HTMLElement {
     }
 }
 
-window.customElements.define("webshop-page-example", ExamplePageComponent);
+// Definieer het custom element voor de welkomstpagina
+window.customElements.define("webshop-page-welcome", WelcomePageComponent);

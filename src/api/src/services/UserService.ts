@@ -1,86 +1,67 @@
 import { IUserService } from "@api/interfaces/IUserService";
-import { PoolConnection, ResultSetHeader } from "mysql2/promise";
-import { DatabaseService } from "./DatabaseService";
-import { User } from "@shared/types";
+import { UserRepository } from "../repositories/UserRepository";
+import { LoginDTO, RegisterDTO, User } from "@shared/types";
+import { errorHandler } from "../errors/errorHandler";
 import bcrypt from "bcryptjs";
 
 export class UserService implements IUserService {
-    private readonly _dbService: DatabaseService = new DatabaseService();
+    public constructor(private readonly _userRepo: UserRepository) {}
 
-    public async register(firstName: string, lastName: string, email: string, password: string): Promise<User> {
-        const connection: PoolConnection = await this._dbService.openConnection();
+    /**
+     * Registreer een nieuwe gebruiker.
+     * @param data - De gegevens die nodig zijn om een gebruiker te registreren.
+     * @returns Een belofte die het geregistreerde gebruiker object retourneert.
+     * @throws Een fout als het emailadres al in gebruik is.
+     */
+    public async register(data: RegisterDTO): Promise<User> {
+        const { first_name, last_name, email, password } = data;
 
-        try {
-            const existingUser: User[] = await this._dbService.query<User[]>(
-                connection,
-                "SELECT * FROM user WHERE email = ?",
-                email
-            );
+        // Check of de gebruiker al bestaat
+        const userExists: User | null = await this._userRepo.findByEmail(email);
+        if (userExists) throw new errorHandler(400, "Email bestaat al!");
 
-            if (existingUser.length > 0) {
-                throw new Error("Email bestaat al!");
-            }
+        // Wachtwoord hashen
+        const hashedPassword: string = await bcrypt.hash(password, 10);
 
-            const hashedPassword: string = await bcrypt.hash(password, 10);
+        // Gebruiker aanmaken
+        const userId: number = await this._userRepo.create({
+            first_name,
+            last_name,
+            email,
+            password: hashedPassword,
+        });
 
-            const result: ResultSetHeader = await this._dbService.query<ResultSetHeader>(
-                connection,
-                `
-                INSERT INTO user (first_name, last_name, email, password, rank_id)
-                VALUES (?, ?, ?, ?, NULL)
-                `,
-                firstName,
-                lastName,
-                email,
-                hashedPassword
-            );
-
-            return {
-                user_id: result.insertId,
-                first_name: firstName,
-                last_name: lastName,
-                email,
-                password,
-                rank_id: null,
-            };
-        }
-        catch (e) {
-            throw new Error(`Gebruiker registratie mislukt: ${e}`);
-        }
-        finally {
-            connection.release();
-        }
+        // Het geretourneerde gebruiker object bevat de basisgegevens van de gebruiker.
+        return {
+            user_id: userId,
+            first_name,
+            last_name,
+            email,
+            password: hashedPassword,
+            rank_id: null,
+        };
     }
 
-    public async login(email: string, password: string): Promise<User> {
-        const connection: PoolConnection = await this._dbService.openConnection();
-
-        try {
-            const users: User[] = await this._dbService.query<User[]>(
-                connection,
-                "SELECT * FROM user WHERE email = ?",
-                email
-            );
-
-            if (users.length !== 1) {
-                throw new Error("Onjuiste email en/of wachtwoord");
-            }
-
-            const user: User = users[0];
-
-            const passwordMatch: boolean = await bcrypt.compare(password, user.password);
-
-            if (!passwordMatch) {
-                throw new Error("Onjuiste email en/of wachtwoord");
-            }
-
-            return user;
+    /**
+     * Log een gebruiker in.
+     * @param data - De login gegevens van de gebruiker.
+     * @returns Een belofte die de gebruiker teruggeeft als de login succesvol is.
+     * @throws Een fout als de inloggegevens onjuist zijn.
+     */
+    public async login(data: LoginDTO): Promise<User> {
+        // Check of de gebruiker bestaat
+        const user: User | null = await this._userRepo.findByEmail(data.email);
+        if (!user) {
+            throw new errorHandler(401, "Onjuiste email of wachtwoord");
         }
-        catch (e) {
-            throw new Error(`Login mislukt: ${(e as Error).message}`);
+
+        // Vergelijk het ingevoerde wachtwoord met het gehashte wachtwoord in de database
+        const passwordMatch: boolean = await bcrypt.compare(data.password, user.password);
+        if (!passwordMatch) {
+            throw new errorHandler(401, "Onjuiste email of wachtwoord");
         }
-        finally {
-            connection.release();
-        }
+
+        // Geeft de gebruiker terug
+        return user;
     }
 }
