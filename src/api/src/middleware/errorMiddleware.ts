@@ -1,9 +1,9 @@
 import { Request, Response, NextFunction } from "express";
-import { errorHandler } from "../errors/errorHandler";
+import { errorAPI } from "../errors/errorHandler";
 
 /**
  * Middleware voor foutafhandeling in de Express-applicatie.
- * Wanneer de fout een instantie is van de eigen errorHandler klasse,
+ * Wanneer de fout een instantie is van de eigen errorAPI klasse,
  * wordt de meegegeven statuscode en foutmelding teruggestuurd.
  * Anders wordt een generieke 500 interne serverfout geretourneerd en de fout gelogd.
  * @param err De opgetreden fout (kan elk type zijn).
@@ -12,7 +12,7 @@ import { errorHandler } from "../errors/errorHandler";
  * @param _next De volgende middleware functie (wordt hier niet gebruikt).
  */
 export function errorMiddleware(err: unknown, _req: Request, res: Response, _next: NextFunction): void {
-    if (err instanceof errorHandler) {
+    if (err instanceof errorAPI) {
         res.status(err.statusCode).json({ error: err.message });
     }
     else {

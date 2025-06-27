@@ -1,3 +1,4 @@
+import { errorAPI } from "@api/errors/errorHandler";
 import { DatabaseService } from "@api/services/DatabaseService";
 import { User } from "@shared/types";
 import { PoolConnection, ResultSetHeader } from "mysql2/promise";
@@ -30,10 +31,19 @@ export class UserRepository {
     }
 
     /**
-     * Maak een nieuwe gebruiker aan in de database.
-     * @param user Een gedeeltelijk User-object met de gegevens voor de nieuwe gebruiker.
-     * @returns Het ID van de nieuw aangemaakte gebruiker.
-     * @throws Error als de transactie mislukt.
+     * Maakt een nieuwe gebruiker aan in de database via een transactie.
+     *
+     * @param user Een gedeeltelijk `User`-object met de verplichte eigenschappen:
+     *  - `first_name`: Voornaam van de gebruiker.
+     *  - `last_name`: Achternaam van de gebruiker.
+     *  - `email`: E-mailadres van de gebruiker.
+     *  - `password`: Gehasht wachtwoord van de gebruiker.
+     *
+     * @returns Een `Promise<number>` met het ID (`insertId`) van de nieuw aangemaakte gebruiker.
+     *
+     * @throws {errorAPI}
+     * - Bij een fout tijdens de databasebewerking of transactie (500).
+     * - Als het `insertId` ontbreekt na de insert (500).
      */
     public async create(user: Partial<User>): Promise<number> {
         const connection: PoolConnection = await this.db.getConnection();
@@ -50,11 +60,12 @@ export class UserRepository {
             );
 
             await connection.commit();
+
             return result.insertId;
         }
         catch (error) {
             await connection.rollback();
-            throw error;
+            throw new errorAPI(500, (error as Error).message);
         }
         finally {
             connection.release();

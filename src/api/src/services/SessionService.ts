@@ -1,7 +1,7 @@
 import { ISessionService } from "@api/interfaces/ISessionService";
 import { PoolConnection, ResultSetHeader } from "mysql2/promise";
 import { DatabaseService } from "./DatabaseService";
-import { errorHandler } from "../errors/errorHandler";
+import { errorAPI } from "../errors/errorHandler";
 
 type SessionQueryResult = {
     id: string;
@@ -23,7 +23,7 @@ export class SessionService implements ISessionService {
      * Maakt een nieuwe sessie aan voor een gebruiker.
      * @param userId Het ID van de gebruiker waarvoor de sessie wordt aangemaakt.
      * @returns Het nieuwe sessie-ID als string, of undefined als het aanmaken mislukt.
-     * @throws errorHandler Bij een fout tijdens het aanmaken van de sessie.
+     * @throws errorAPI Bij een fout tijdens het aanmaken van de sessie.
      */
     public async createSession(userId: number): Promise<string | undefined> {
         const connection: PoolConnection = await this._databaseService.openConnection();
@@ -45,9 +45,9 @@ export class SessionService implements ISessionService {
         }
         catch (error: unknown) {
             if (error instanceof Error) {
-                throw new errorHandler(500, `Fout bij aanmaken sessie: ${error.message}`);
+                throw new errorAPI(500, `Fout bij aanmaken sessie: ${error.message}`);
             }
-            throw new errorHandler(500, "Fout bij aanmaken sessie: onbekende fout");
+            throw new errorAPI(500, "Fout bij aanmaken sessie: onbekende fout");
         }
         finally {
             connection.release();
@@ -59,7 +59,7 @@ export class SessionService implements ISessionService {
      * Controleert ook of de sessie nog geldig is (niet verlopen).
      * @param sessionId Het ID van de sessie.
      * @returns Het gebruikers-ID als number, of undefined als de sessie niet bestaat of verlopen is.
-     * @throws errorHandler Bij een fout tijdens het ophalen van de sessie.
+     * @throws errorAPI Bij een fout tijdens het ophalen van de sessie.
      */
     public async getUserIdBySession(sessionId: string): Promise<number | undefined> {
         const connection: PoolConnection = await this._databaseService.openConnection();
@@ -97,9 +97,9 @@ export class SessionService implements ISessionService {
         }
         catch (error: unknown) {
             if (error instanceof Error) {
-                throw new errorHandler(500, `Fout bij ophalen gebruiker sessie: ${error.message}`);
+                throw new errorAPI(500, `Fout bij ophalen gebruiker sessie: ${error.message}`);
             }
-            throw new errorHandler(500, "Fout bij ophalen gebruiker sessie: onbekende fout");
+            throw new errorAPI(500, "Fout bij ophalen gebruiker sessie: onbekende fout");
         }
         finally {
             connection.release();
@@ -110,7 +110,7 @@ export class SessionService implements ISessionService {
      * Verwijdert een sessie op basis van het sessie-ID.
      * @param sessionId Het ID van de te verwijderen sessie.
      * @returns true als de sessie succesvol verwijderd is, false anders.
-     * @throws errorHandler Bij een fout tijdens het verwijderen van de sessie.
+     * @throws errorAPI Bij een fout tijdens het verwijderen van de sessie.
      */
     public async deleteSession(sessionId: string): Promise<boolean> {
         const connection: PoolConnection = await this._databaseService.openConnection();
@@ -129,9 +129,9 @@ export class SessionService implements ISessionService {
         }
         catch (error: unknown) {
             if (error instanceof Error) {
-                throw new errorHandler(500, `Fout bij verwijderen sessie: ${error.message}`);
+                throw new errorAPI(500, `Fout bij verwijderen sessie: ${error.message}`);
             }
-            throw new errorHandler(500, "Fout bij verwijderen sessie: onbekende fout");
+            throw new errorAPI(500, "Fout bij verwijderen sessie: onbekende fout");
         }
         finally {
             connection.release();
@@ -141,7 +141,7 @@ export class SessionService implements ISessionService {
     /**
      * Verwijdert alle sessies die verlopen zijn.
      * Gebruikt de ingestelde expiratie tijd om te bepalen welke sessies verwijderd moeten worden.
-     * @throws errorHandler Bij een fout tijdens het verwijderen van verlopen sessies.
+     * @throws errorAPI Bij een fout tijdens het verwijderen van verlopen sessies.
      */
     public async deleteExpiredSessions(): Promise<void> {
         const connection: PoolConnection = await this._databaseService.openConnection();
@@ -160,9 +160,9 @@ export class SessionService implements ISessionService {
         }
         catch (error: unknown) {
             if (error instanceof Error) {
-                throw new errorHandler(500, `Fout bij verwijderen verlopen sessies: ${error.message}`);
+                throw new errorAPI(500, `Fout bij verwijderen verlopen sessies: ${error.message}`);
             }
-            throw new errorHandler(500, "Fout bij verwijderen verlopen sessies: onbekende fout");
+            throw new errorAPI(500, "Fout bij verwijderen verlopen sessies: onbekende fout");
         }
         finally {
             connection.release();
