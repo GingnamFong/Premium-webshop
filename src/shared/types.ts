@@ -1,48 +1,37 @@
 /**
- * Geeft de sessiegegevens terug
+ * Represents a session
  */
 export type SessionResponse = {
-    /** ID van de sessie */
+    /** ID of the session */
     sessionId: string;
 };
 
 /**
- * Geeft een welkomstbericht terug
+ * Represents a welcome message
  */
 export type WelcomeResponse = {
-    /** Inhoud van het welkomstbericht */
+    /** Contents of the welcome message */
     message: string;
 };
 
 /**
- * Geeft een geheimbericht terug
+ * Represents a secret message
  */
 export type SecretResponse = {
-    /** ID van de sessie */
+    /** ID of the session */
     sessionId: string;
-    /** ID van de gebruiker */
+    /** ID of the user */
     userId: string;
 };
 
-/**
- * Geeft het antwoord van de gebruikers terug
- */
-export type UserResponse = {
-    /** Inhoud die wordt ontvangen van de API */
-    message: string;
-    /** ID van de gebruiker */
-    userId: number;
-};
-
-/**
- * Geeft het antwoord van de gebruikers terug
- */
-export type WishlistProductsResponse = {
-    /** ID van het product */
+export interface Product {
     product_id: number;
-    /** Titel van het product */
     title: string;
-    /** Prijs van het product */
+    cover: string;
+    banner: string;
+    body_header: string;
+    body_description: string;
+    editions: string;
     price: number;
     editions_visible: boolean;
 };
@@ -65,35 +54,8 @@ export type WishlistProduct = {
     price: number;
 };
 
-/**
- * Geeft een foutmelding terug van de API
- */
-export type ErrorResponse = {
-    /** Optioneel bericht van de API */
-    error?: string;
-};
-
-/**
- * Een product op de verlanglijst
- */
-export type WishlistItem = {
-    /** ID van. het product */
-    productId: number;
-    /** Kwantiteit van het product */
-    quantity: number;
-};
-
-/**
- * Een product in de cart
- */
-export type CartItem = {
-    /** ID van. het product */
-    productId: number;
-    /** Kwantiteit van het product */
-    quantity: number;
-};
-
-export type RegisterRequestBody = {
+export interface User {
+    user_id: number;
     first_name: string;
     last_name: string;
     email: string;

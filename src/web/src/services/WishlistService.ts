@@ -1,8 +1,3 @@
-import { WishlistProductsResponse } from "@shared/types";
-
-/**
- * Serviceklasse vanuit de frontend voor het ophalen van wishlistgegevens via de API.
- */
 export class WishlistService {
     /**
      * Haal de producten op die aan de gebruikers-wishlist zijn toegevoegd.

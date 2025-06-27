@@ -14,15 +14,15 @@ export class FooterComponent extends HTMLElement {
      * Initialiseert de Shadow DOM, voegt Bootstrap CSS toe en rendert de footer.
      */
     public async connectedCallback(): Promise<void> {
-        try {
+        if (!this.shadowRoot) {
             this.attachShadow({ mode: "open" });
-            await this.loadBootstrapCSS();
+        }
 
-            this.render();
-        }
-        catch (error) {
-            console.error("Fout bij laden van Navigation Component:", error);
-        }
+        const root: ShadowRootWithAdopted = this.shadowRoot as ShadowRootWithAdopted;
+        const sheet: CSSStyleSheet = await bootstrapSheetPromise;
+        root.adoptedStyleSheets = [...root.adoptedStyleSheets, sheet];
+
+        this.render();
     }
 
     /**
@@ -66,15 +66,6 @@ export class FooterComponent extends HTMLElement {
         // Verwijder de oude content (indien aanwezig) en voeg de nieuwe toe
         this.shadowRoot.firstChild?.remove();
         this.shadowRoot.append(element);
-    }
-
-    /**
-     * Laadt de Bootstrap CSS in de Shadow DOM.
-     */
-    private async loadBootstrapCSS(): Promise<void> {
-        const root: ShadowRoot = this.shadowRoot as ShadowRoot;
-        const sheet: CSSStyleSheet = await loadBootstrapSheet();
-        root.adoptedStyleSheets = [...root.adoptedStyleSheets, sheet];
     }
 }
 

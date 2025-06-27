@@ -31,8 +31,9 @@ export class ProductPageComponent extends HTMLElement {
         // Attach shadow DOM met "open" mode.
         this.attachShadow({ mode: "open" });
 
-        try {
-            await this.loadBootstrapCSS();
+        const root: ShadowRootWithAdopted = this.shadowRoot as ShadowRootWithAdopted;
+        const sheet: CSSStyleSheet = await bootstrapSheetPromise;
+        root.adoptedStyleSheets = [...root.adoptedStyleSheets, sheet];
 
         // Haal product ID op uit de URL.
         const productId: string | null = new URLSearchParams(window.location.search).get("id");
@@ -249,7 +250,7 @@ export class ProductPageComponent extends HTMLElement {
                                 <span class="fw-semibold">€${Number(product.price).toFixed(2)}</span>
                             </div>
                         </div>
-                        <button class="btn btn-dark w-100 mt-3" data-product-id="${product.product_id}" data-action="add-to-cart">Add to Cart</button>
+                        <button class="btn btn-dark w-100 mt-3" data-product-id="${product.product_id}">Add to Cart</button>
                     </div>
                 </div>
             </div>

@@ -20,7 +20,7 @@
         "mysql2": "3.14.0"
     },
     "devDependencies": {
-        "@hboictcloud/esbuild-plugin-interfaces": "^1.0.0",
+        "@hboictcloud/esbuild-plugin-interfaces": "^1.x",
         "@hboictcloud/esbuild-plugin-typechecks": "^1.x",
         "@hboictcloud/esbuild-scripts": "^1.x",
         "@types/bcrypt": "^5.0.2",

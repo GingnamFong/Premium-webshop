@@ -1,5 +1,4 @@
 import { Product } from "@shared/types";
-import { BaseService } from "./BaseService";
 
 /**
  * ProductService is een klasse die verantwoordelijk is voor het communiceren met de API om productgegevens op te halen.

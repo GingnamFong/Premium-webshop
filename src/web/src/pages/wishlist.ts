@@ -22,7 +22,9 @@ class WishlistPageComponent extends HTMLElement {
     public async connectedCallback(): Promise<void> {
         this.attachShadow({ mode: "open" });
 
-        await this.loadBootstrapCSS();
+        const root: ShadowRootWithAdopted = this.shadowRoot as ShadowRootWithAdopted;
+        const sheet: CSSStyleSheet = await bootstrapSheetPromise;
+        root.adoptedStyleSheets = [...root.adoptedStyleSheets, sheet];
 
         this._wishlistProducts = await this.loadWishlistProducts();
         this.render();
@@ -67,7 +69,13 @@ class WishlistPageComponent extends HTMLElement {
     private renderMainContent(): string {
         return `
             <main class="container py-5">
-                ${this.renderBreadcrumbs()}           
+                <nav class="mb-2">
+                    <small>
+                        <a href="/" class="text-black text-decoration-none me-2">Home</a>
+                        <span class="me-2">/</span>
+                        <a href="#" class="text-black text-decoration-none">Wishlist</a>
+                    </small>
+                </nav>                
                 <h2 class="mb-4">My wishlist</h2>
                 <div class="row g-4">
                     ${this._wishlistProducts.length === 0
