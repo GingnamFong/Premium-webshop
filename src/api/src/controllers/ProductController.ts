@@ -22,14 +22,7 @@ export class ProductController {
      */
     public async getProduct(req: Request, res: Response): Promise<void> {
         const id: number = parseInt(req.params.id);
-
-        try {
-            const product: Product = await this._productService.getProduct(id);
-            res.json(product);
-        }
-        catch (error) {
-            res.status(404).json({ error: (error as Error).message });
-        }
+        await this.handleRequest(res, () => this._productService.getProduct(id));
     }
 
     /**

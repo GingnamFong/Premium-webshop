@@ -37,9 +37,9 @@ class ProductsPageComponent extends HTMLElement {
     public async connectedCallback(): Promise<void> {
         this.attachShadow({ mode: "open" });
 
-        const root: ShadowRootWithAdopted = this.shadowRoot as ShadowRootWithAdopted;
-        const sheet: CSSStyleSheet = await bootstrapSheetPromise;
-        root.adoptedStyleSheets = [...root.adoptedStyleSheets, sheet];
+        try {
+            await this.loadBootstrapCSS();
+            this._products = await this._productService.getAllProducts();
 
         // Haal producten op
         this._products = await this._productService.getAllProducts();

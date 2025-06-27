@@ -1,4 +1,4 @@
-import { bootstrapSheetPromise } from "@web/components/BootstrapSheetLoader";
+import { toastStyle } from "@web/helpers/inline-css";
 import "@web/components/NavigationComponent";
 import "@web/components/WelcomeComponent";
 import "@web/components/FooterComponent";
@@ -23,11 +23,14 @@ class RegisterPageComponent extends HTMLElement {
     public async connectedCallback(): Promise<void> {
         this.attachShadow({ mode: "open" });
 
-        const root: ShadowRootWithAdopted = this.shadowRoot as ShadowRootWithAdopted;
-        const sheet: CSSStyleSheet = await bootstrapSheetPromise;
-        root.adoptedStyleSheets = [...root.adoptedStyleSheets, sheet];
-
-        this.render();
+        try {
+            await this.loadBootstrapCSS();
+            this.render();
+        }
+        catch (error) {
+            console.error("Fout bij laden van register pagina:", error);
+            this.renderError();
+        }
     }
 
     /**

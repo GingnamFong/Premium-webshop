@@ -1,37 +1,48 @@
 /**
- * Represents a session
+ * Geeft de sessiegegevens terug
  */
 export type SessionResponse = {
-    /** ID of the session */
+    /** ID van de sessie */
     sessionId: string;
 };
 
 /**
- * Represents a welcome message
+ * Geeft een welkomstbericht terug
  */
 export type WelcomeResponse = {
-    /** Contents of the welcome message */
+    /** Inhoud van het welkomstbericht */
     message: string;
 };
 
 /**
- * Represents a secret message
+ * Geeft een geheimbericht terug
  */
 export type SecretResponse = {
-    /** ID of the session */
+    /** ID van de sessie */
     sessionId: string;
-    /** ID of the user */
+    /** ID van de gebruiker */
     userId: string;
 };
 
-export interface Product {
+/**
+ * Geeft het antwoord van de gebruikers terug
+ */
+export type UserResponse = {
+    /** Inhoud die wordt ontvangen van de API */
+    message: string;
+    /** ID van de gebruiker */
+    userId: number;
+};
+
+/**
+ * Geeft het antwoord van de gebruikers terug
+ */
+export type WishlistProductsResponse = {
+    /** ID van het product */
     product_id: number;
+    /** Titel van het product */
     title: string;
-    cover: string;
-    banner: string;
-    body_header: string;
-    body_description: string;
-    editions: string;
+    /** Prijs van het product */
     price: number;
     editions_visible: boolean;
 };
@@ -54,8 +65,35 @@ export type WishlistProduct = {
     price: number;
 };
 
-export interface User {
-    user_id: number;
+/**
+ * Geeft een foutmelding terug van de API
+ */
+export type ErrorResponse = {
+    /** Optioneel bericht van de API */
+    error?: string;
+};
+
+/**
+ * Een product op de verlanglijst
+ */
+export type WishlistItem = {
+    /** ID van. het product */
+    productId: number;
+    /** Kwantiteit van het product */
+    quantity: number;
+};
+
+/**
+ * Een product in de cart
+ */
+export type CartItem = {
+    /** ID van. het product */
+    productId: number;
+    /** Kwantiteit van het product */
+    quantity: number;
+};
+
+export type RegisterRequestBody = {
     first_name: string;
     last_name: string;
     email: string;
