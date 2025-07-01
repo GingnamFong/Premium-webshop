@@ -21,15 +21,17 @@ class LoginPageComponent extends HTMLElement {
      * Het laadt de stylesheets en rendert het component.
      */
     public async connectedCallback(): Promise<void> {
-        // Attach shadow DOM met "open" mode.
+        // Attach shadow DOM in "open" mode zodat externe code (zoals devtools of testtools) toegang heeft tot de shadowRoot.
+        // Dit maakt debugging en testen eenvoudiger.
         this.attachShadow({ mode: "open" });
 
+        // De shadow root laat ons HTML-code maken of aanpassen in een typescript bestand
         const root: ShadowRootWithAdopted = this.shadowRoot as ShadowRootWithAdopted;
         const sheet: CSSStyleSheet = await bootstrapSheetPromise;
         root.adoptedStyleSheets = [...root.adoptedStyleSheets, sheet];
 
-        // Render het element na het laden van stylesheets.
         this.render();
+        this.initializeForm();
     }
 
     /**
@@ -39,23 +41,20 @@ class LoginPageComponent extends HTMLElement {
      */
     private render(): void {
         const element: HTMLElement = html`
-            <div class="vh-100">
-                <webshop-navigation></webshop-navigation>
+        <div class="vh-100">
+            <webshop-navigation></webshop-navigation>
 
-                ${this.renderLoginHTML()}
-                
-                <webshop-footer></webshop-footer>
+            ${this.renderLoginHTML()}
+            
+            <webshop-footer></webshop-footer>
 
-                <div id="toast" style="..."></div>     
-            </div>
-        `;
+            <div id="toast" style="..."></div>     
+        </div>
+    `;
 
-        // Verwijder het vorige element en voeg het nieuwe toe.
+        // Vervang de oude inhoud door de nieuwe
         this.shadowRoot?.firstChild?.remove();
         this.shadowRoot?.append(element);
-
-        // Initialiseer de formulier event listener
-        this.initializeForm();
     }
 
     /**

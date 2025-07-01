@@ -19,46 +19,63 @@ export class ProductController {
      * Haalt één product op aan de hand van het product ID uit de route-parameters.
      * @param req - Express Request object met product ID in params
      * @param res - Express Response object om het product of een foutmelding terug te sturen
+     * @returns status 200 - Een product is succesvol uit de database opgehaald.
+     *          status 500 - Een product is niet succesvol uit de database opgehaald en geeft een error weer.
      */
     public async getProduct(req: Request, res: Response): Promise<void> {
         const id: number = parseInt(req.params.id);
 
         try {
             const product: Product = await this._productService.getProduct(id);
-            res.json(product);
+            res.status(200).json({
+                message: "Product succesvol opgehaald.",
+                Product: product,
+            });
         }
         catch (error) {
-            res.status(404).json({ error: (error as Error).message });
+            res.status(500).json({ error: (error as Error).message });
         }
     }
 
     /**
      * Haalt alle producten op.
-     * @param _req - Express Request object (niet gebruikt hier)
+     * @param req - Express Request object met product ID in params
      * @param res - Express Response object om de productenlijst of een foutmelding terug te sturen
+     * @returns status 200 - Alle producten zijn succesvol uit de database opgehaald.
+     *          status 500 - Alle producten zijn niet succesvol uit de database opgehaald en geeft een error weer.
      */
-    public async getAllProducts(_req: Request, res: Response): Promise<void> {
+    public async getAllProducts(req: Request, res: Response): Promise<void> {
+        const id: number = parseInt(req.params.id);
         try {
-            const products: Product[] = await this._productService.getAllProducts();
-            res.json(products);
+            const products: Product[] = await this._productService.getAllProducts(id);
+            res.status(200).json({
+                message: "Producten succesvol opgehaald.",
+                Product: products,
+            });
         }
         catch (error) {
-            res.status(404).json({ error: (error as Error).message });
+            res.status(500).json({ error: (error as Error).message });
         }
     }
 
     /**
      * Haalt alle productedities op.
-     * @param _req - Express Request object (niet gebruikt hier)
+     * @param req - Express Request object met product ID in params
      * @param res - Express Response object om de productedities of een foutmelding terug te sturen
+     * @returns status 200 - Een editie van een product is succesvol uit de database opgehaald.
+     *          status 500 - Een editie van een product is niet succesvol uit de database opgehaald en geeft een error weer.
      */
-    public async getProductEditions(_req: Request, res: Response): Promise<void> {
+    public async getProductEditions(req: Request, res: Response): Promise<void> {
+        const id: number = parseInt(req.params.id);
         try {
-            const editions: Product[] = await this._productService.getAllEditions();
-            res.json(editions);
+            const editions: Product[] = await this._productService.getAllEditions(id);
+            res.status(200).json({
+                message: "Edities succesvol opgehaald.",
+                Edities: editions,
+            });
         }
         catch (error) {
-            res.status(404).json({ error: (error as Error).message });
+            res.status(500).json({ error: (error as Error).message });
         }
     }
 }

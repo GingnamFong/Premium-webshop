@@ -1,4 +1,4 @@
-import { errorAPI } from "@api/errors/errorHandler";
+import { ErrorAPI } from "@api/errors/errorHandler";
 import { DatabaseService } from "@api/services/DatabaseService";
 import { User } from "@shared/types";
 import { PoolConnection, ResultSetHeader } from "mysql2/promise";
@@ -13,7 +13,8 @@ export class UserRepository {
     /**
      * Zoek een gebruiker op basis van het e-mailadres.
      * @param email Het e-mailadres van de gebruiker.
-     * @returns De gevonden gebruiker of null als er geen gebruiker gevonden is.
+     * @returns Een promise met de gevonde gebruiker of null als er geen gebruiker gevonden is.
+     * @throws {ErrorAPI} 500 - Interne serverfout bij het vinden van een gebruiker.
      */
     public async findByEmail(email: string): Promise<User | null> {
         const connection: PoolConnection = await this.db.getConnection();
@@ -24,6 +25,10 @@ export class UserRepository {
                 email
             );
             return result[0] || null;
+        }
+        catch (error) {
+            await connection.rollback();
+            throw new ErrorAPI(500, (error as Error).message);
         }
         finally {
             connection.release();
@@ -41,9 +46,7 @@ export class UserRepository {
      *
      * @returns Een `Promise<number>` met het ID (`insertId`) van de nieuw aangemaakte gebruiker.
      *
-     * @throws {errorAPI}
-     * - Bij een fout tijdens de databasebewerking of transactie (500).
-     * - Als het `insertId` ontbreekt na de insert (500).
+     * @throws {ErrorAPI} 500 - Interne serverfout bij het toevoegen van een gebruiker.
      */
     public async create(user: Partial<User>): Promise<number> {
         const connection: PoolConnection = await this.db.getConnection();
@@ -65,7 +68,7 @@ export class UserRepository {
         }
         catch (error) {
             await connection.rollback();
-            throw new errorAPI(500, (error as Error).message);
+            throw new ErrorAPI(500, (error as Error).message);
         }
         finally {
             connection.release();

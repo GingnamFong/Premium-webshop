@@ -87,27 +87,12 @@ class ProductsPageComponent extends HTMLElement {
     }
 
     /**
-     * Render een toastmelding die bijvoorbeeld verschijnt als een product aan de winkelwagen wordt toegevoegd.
-     * @returns {string} HTML voor de toastmelding.
+     * Render een toastmelding die verschijnt wanneer een product aan de winkelwagen is toegevoegd.
+     * @returns {HTMLElement} De HTML van de toast.
      */
-    private renderToast(): string {
-        return `  
-        <div id="toast" style="
-            position: fixed;
-            top: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            background-color: #ffffff;
-            color: #212529;
-            padding: 12px 20px;
-            border-radius: 8px;
-            border: 1px solid #212529;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-            opacity: 0;
-            transition: opacity 0.3s ease-in-out;
-            z-index: 9999;
-            pointer-events: none;
-        ">Added to cart!</div>
+    private renderToast(): HTMLElement {
+        return html`
+        <div id="toast" class="toast">Added to cart!</div>
     `;
     }
 

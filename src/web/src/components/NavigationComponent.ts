@@ -14,9 +14,7 @@ export class NavigationComponent extends HTMLElement {
      * Initialiseert Shadow DOM, voegt Bootstrap stylesheet toe en rendert de navigatie.
      */
     public async connectedCallback(): Promise<void> {
-        if (!this.shadowRoot) {
-            this.attachShadow({ mode: "open" });
-        }
+        this.attachShadow({ mode: "open" });
 
         const root: ShadowRootWithAdopted = this.shadowRoot as ShadowRootWithAdopted;
         const sheet: CSSStyleSheet = await bootstrapSheetPromise;

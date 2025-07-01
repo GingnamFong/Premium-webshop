@@ -14,9 +14,7 @@ export class FooterComponent extends HTMLElement {
      * Initialiseert de Shadow DOM, voegt Bootstrap CSS toe en rendert de footer.
      */
     public async connectedCallback(): Promise<void> {
-        if (!this.shadowRoot) {
-            this.attachShadow({ mode: "open" });
-        }
+        this.attachShadow({ mode: "open" });
 
         const root: ShadowRootWithAdopted = this.shadowRoot as ShadowRootWithAdopted;
         const sheet: CSSStyleSheet = await bootstrapSheetPromise;

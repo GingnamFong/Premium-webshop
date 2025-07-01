@@ -1,7 +1,7 @@
 import { IUserService } from "@api/interfaces/IUserService";
 import { UserRepository } from "../repositories/UserRepository";
 import { LoginDTO, RegisterDTO, User } from "@shared/types";
-import { errorAPI } from "../errors/errorHandler";
+import { ErrorAPI } from "../errors/errorHandler";
 import bcrypt from "bcryptjs";
 
 export class UserService implements IUserService {
@@ -10,58 +10,68 @@ export class UserService implements IUserService {
     /**
      * Registreer een nieuwe gebruiker.
      * @param data - De gegevens die nodig zijn om een gebruiker te registreren.
-     * @returns Een belofte die het geregistreerde gebruiker object retourneert.
-     * @throws Een fout als het emailadres al in gebruik is.
+     * @returns Een Promise die het geregistreerde gebruiker object retourneert.
+     * @throws {ErrorAPI} 500 - fout als het emailadres al in gebruik is of een onverwachte serverfout optreedt.
      */
     public async register(data: RegisterDTO): Promise<User> {
-        const { first_name, last_name, email, password } = data;
+        try {
+            const { first_name, last_name, email, password } = data;
 
-        // Check of de gebruiker al bestaat
-        const userExists: User | null = await this._userRepo.findByEmail(email);
-        if (userExists) throw new errorAPI(400, "Email bestaat al!");
+            // Check of de gebruiker al bestaat
+            const userExists: User | null = await this._userRepo.findByEmail(email);
+            if (userExists) {
+                throw new ErrorAPI(500, "Email bestaat al!");
+            }
 
-        // Wachtwoord hashen
-        const hashedPassword: string = await bcrypt.hash(password, 10);
+            // Wachtwoord hashen
+            const hashedPassword: string = await bcrypt.hash(password, 10);
 
-        // Gebruiker aanmaken
-        const userId: number = await this._userRepo.create({
-            first_name,
-            last_name,
-            email,
-            password: hashedPassword,
-        });
+            // Gebruiker aanmaken
+            const userId: number = await this._userRepo.create({
+                first_name,
+                last_name,
+                email,
+                password: hashedPassword,
+            });
 
-        // Het geretourneerde gebruiker object bevat de basisgegevens van de gebruiker.
-        return {
-            user_id: userId,
-            first_name,
-            last_name,
-            email,
-            password: hashedPassword,
-            rank_id: null,
-        };
+            // Retourneer de gebruiker zonder wachtwoord
+            return {
+                user_id: userId,
+                first_name,
+                last_name,
+                email,
+                rank_id: null,
+            } as User;
+        }
+        catch (error) {
+            console.error(error);
+            throw new ErrorAPI(500, (error as Error).message);
+        }
     }
 
     /**
-     * Log een gebruiker in.
+     * Logt een gebruiker in.
      * @param data - De login gegevens van de gebruiker.
-     * @returns Een belofte die de gebruiker teruggeeft als de login succesvol is.
-     * @throws Een fout als de inloggegevens onjuist zijn.
+     * @returns Een Promise die `true` teruggeeft als de login succesvol is, anders `false`.
+     * @throws {ErrorAPI} 500 - Fout als het emailadres nog niet in gebruik is of wachtwoord niet correct is ingevuld of als er een onverwachte serverfout optreedt.
      */
-    public async login(data: LoginDTO): Promise<User> {
-        // Check of de gebruiker bestaat
-        const user: User | null = await this._userRepo.findByEmail(data.email);
-        if (!user) {
-            throw new errorAPI(401, "Onjuiste email of wachtwoord");
-        }
+    public async login(data: LoginDTO): Promise<boolean> {
+        try {
+            const user: User | null = await this._userRepo.findByEmail(data.email);
+            if (!user) {
+                throw new ErrorAPI(500, "Email bestaat niet!");
+            }
 
-        // Vergelijk het ingevoerde wachtwoord met het gehashte wachtwoord in de database
-        const passwordMatch: boolean = await bcrypt.compare(data.password, user.password);
-        if (!passwordMatch) {
-            throw new errorAPI(401, "Onjuiste email of wachtwoord");
-        }
+            const passwordMatch: boolean = await bcrypt.compare(data.password, user.password);
+            if (!passwordMatch) {
+                throw new ErrorAPI(500, "Wachtwoord is niet correct!");
+            }
 
-        // Geeft de gebruiker terug
-        return user;
+            return true;
+        }
+        catch (error) {
+            console.error(error);
+            throw new ErrorAPI(500, (error as Error).message);
+        }
     }
 }

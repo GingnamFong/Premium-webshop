@@ -32,13 +32,10 @@ export class IndexPageComponent extends HTMLElement {
         // Maak de pagina met de benodigde componenten
         const element: HTMLElement = html`
             <div>
-                <!-- Navigatie component -->
                 <webshop-navigation></webshop-navigation>
 
-                <!-- Hoofdpagina component -->
                 <webshop-homepage></webshop-homepage>
 
-                <!-- Footer component -->
                 <webshop-footer></webshop-footer>
             </div>
         `;

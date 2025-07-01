@@ -22,7 +22,7 @@ class WelcomePageComponent extends HTMLElement {
 
         const element: HTMLElement = html`
             <div>
-                <webshop-navigation></webshop-navigation> <!-- Navigatie component -->
+                <webshop-navigation></webshop-navigation>
 
                 <div>
                     <h1>

@@ -24,7 +24,7 @@ class CartPageComponent extends HTMLElement {
 
         const element: HTMLElement = html`
             <div> 
-                <webshop-cart></webshop-cart>  <!-- Hier wordt de winkelwagen getoond -->
+                <webshop-cart></webshop-cart>
             </div>
         `;
 

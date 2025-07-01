@@ -18,39 +18,41 @@ export class UserController {
      * Registreert een nieuwe gebruiker met de meegegeven gegevens.
      * @param req - Express Request object met registratiegegevens in de body.
      * @param res - Express Response object om de HTTP-respons terug te sturen.
-     * @returns Promise<void>
-     * @voorbeeld
-     * POST /register met body { email: string, password: string, ... }
+     * @returns status 200 - Een gebruiker is succesvol toegevoegd aan de database.
+     *          status 500 - Een gebruiker is niet correct toegevoegd aan de database en geeft een error weer.
      */
     public register = async (req: Request, res: Response): Promise<void> => {
         const dataRegister: RegisterDTO = req.body as RegisterDTO;
-        const user: User = await this._userService.register(dataRegister);
-
-        res.status(201).json({
-            message: "Gebruiker succesvol geregistreerd",
-            userId: user.user_id,
-        });
+        try {
+            const user: User = await this._userService.register(dataRegister);
+            res.status(200).json({
+                message: "Gebruiker succesvol geregistreerd",
+                userId: user.user_id,
+            });
+        }
+        catch (error) {
+            res.status(500).json({ error: (error as Error).message });
+        }
     };
 
     /**
      * Logt een gebruiker in met de opgegeven inloggegevens.
      * @param req - Express Request object met login gegevens in de body.
      * @param res - Express Response object om de HTTP-respons terug te sturen.
-     * @returns Promise<void>
-     * @voorbeeld
-     * POST /login met body { email: string, password: string }
+     * @returns status 200 - Een gebruiker is succesvol ingelogd.
+     *          status 500 - Een gebruiker is niet correct ingelogd en geeft een error weer.
      */
-    public login = async (
-        req: Request<object, object, LoginDTO>,
-        res: Response
-    ): Promise<void> => {
+    public login = async (req: Request<object, object, LoginDTO>, res: Response): Promise<void> => {
         const dataLogin: LoginDTO = req.body;
-        const user: User = await this._userService.login(dataLogin);
-
-        res.status(200).json({
-            message: "Succesvol ingelogd",
-            userId: user.user_id,
-            email: user.email,
-        });
+        try {
+            const user: boolean = await this._userService.login(dataLogin);
+            res.status(200).json({
+                message: "Succesvol ingelogd",
+                result: user,
+            });
+        }
+        catch (error) {
+            res.status(500).json({ error: (error as Error).message });
+        }
     };
 }

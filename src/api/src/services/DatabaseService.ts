@@ -40,11 +40,22 @@ export class DatabaseService {
     private static instance: DatabaseService | null;
     private readonly pool: Pool;
 
-    // Één constructor, private zodat alleen deze class hem kan aanroepen
+    /**
+     * Private constructor zodat alleen de klasse zelf een instantie kan maken (singleton pattern).
+     *
+     * @param pool De database pool die gebruikt wordt voor verbindingen.
+     */
     private constructor(pool: Pool) {
         this.pool = pool;
     }
 
+    /**
+     * Geeft de singleton-instantie van de `DatabaseService`.
+     *
+     * Als er nog geen instantie bestaat, wordt er één aangemaakt met vooraf ingestelde databaseconfiguratie.
+     *
+     * @returns De singleton-instantie van de `DatabaseService`.
+     */
     public static getInstance(): DatabaseService {
         if (this.instance === null) {
             const config: PoolOptions = {
@@ -61,10 +72,20 @@ export class DatabaseService {
         return this.instance;
     }
 
+    /**
+     * Opent een nieuwe databaseverbinding via een externe poolbron.
+     *
+    * @returns Een Promise met een actieve databaseverbinding.
+     */
     public openConnection(): Promise<PoolConnection> {
         return getConnectionPool().getConnection();
     }
 
+    /**
+     * Haalt een nieuwe verbinding uit de interne pool van deze instantie.
+     *
+     * @returns Een Promise met een nieuwe `PoolConnection`.
+     */
     public async getConnection(): Promise<PoolConnection> {
         return this.pool.getConnection();
     }

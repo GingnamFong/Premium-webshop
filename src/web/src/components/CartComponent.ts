@@ -46,6 +46,7 @@ class CartPageComponent extends HTMLElement {
         await this.loadCartProducts();
 
         this.render();
+        this.addEventListeners();
     }
 
     /**
@@ -97,24 +98,42 @@ class CartPageComponent extends HTMLElement {
     }
 
     /**
-     * Render de volledige component inclusief eventlisteners voor interactie.
+     * Render de volledige component (alleen HTML-structuur).
      */
     private render(): void {
         if (!this.shadowRoot) return;
 
-        const element: HTMLElement = html`
-            <div>
-                <webshop-navigation></webshop-navigation>
-                ${this.renderCartHTML()}
-                <webshop-footer></webshop-footer>             
-            </div>        
-        `;
-
+        const element: HTMLElement = this.renderStructure();
         this.shadowRoot.innerHTML = "";
         this.shadowRoot.append(element);
+    }
 
-        // Eventlisteners voor quantity-select dropdowns
-        this.shadowRoot.querySelectorAll("select.quantity-select").forEach(select => {
+    /**
+     * Koppel alle eventlisteners. Wordt na render() aangeroepen.
+     */
+    private addEventListeners(): void {
+        this.attachQuantityListeners();
+        this.attachRemoveListeners();
+    }
+
+    /**
+     * Genereer de HTML-structuur van de component.
+     */
+    private renderStructure(): HTMLElement {
+        return html`
+        <div>
+            <webshop-navigation></webshop-navigation>
+            ${this.renderCartHTML()}
+            <webshop-footer></webshop-footer>             
+        </div>
+    `;
+    }
+
+    /**
+     * Voeg eventlisteners toe voor hoeveelheidselectie.
+     */
+    private attachQuantityListeners(): void {
+        this.shadowRoot?.querySelectorAll("select.quantity-select").forEach(select => {
             select.addEventListener("change", event => {
                 const target: HTMLSelectElement = event.target as HTMLSelectElement;
                 const productId: number = Number(target.dataset.productId);
@@ -122,9 +141,13 @@ class CartPageComponent extends HTMLElement {
                 this.handleQuantityChange(productId, newQuantity);
             });
         });
+    }
 
-        // Eventlisteners voor verwijderknoppen
-        this.shadowRoot.querySelectorAll("button.btn-trash").forEach(button => {
+    /**
+     * Voeg eventlisteners toe voor verwijderknoppen.
+     */
+    private attachRemoveListeners(): void {
+        this.shadowRoot?.querySelectorAll("button.btn-trash").forEach(button => {
             button.addEventListener("click", () => {
                 const productId: number = Number((button as HTMLElement).dataset.productId);
                 this.handleRemoveItem(productId);

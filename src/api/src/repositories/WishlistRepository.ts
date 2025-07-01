@@ -1,5 +1,7 @@
+import { ErrorAPI } from "@api/errors/errorHandler";
 import { DatabaseService } from "../services/DatabaseService";
 import { PoolConnection } from "mysql2/promise";
+import { WishlistProduct } from "@shared/types";
 
 export class WishlistRepository {
     /**
@@ -11,7 +13,8 @@ export class WishlistRepository {
     /**
      * Haal de wishlist ID op van een gebruiker.
      * @param userId Het ID van de gebruiker.
-     * @returns Het wishlist ID of null als er geen wishlist bestaat voor deze gebruiker.
+     * @returns Een Promise van de wishlist ID of null als er geen wishlist bestaat voor deze gebruiker.
+     * @throws {ErrorAPI} 500 - Interne serverfout bij het ophalen van de wishlist.
      */
     public async getWishlistId(userId: number): Promise<number | null> {
         const connection: PoolConnection = await this.db.openConnection();
@@ -21,10 +24,11 @@ export class WishlistRepository {
                 "SELECT wishlist_id FROM wishlist WHERE user_id = ?",
                 userId
             );
-            if (wishlistResult.length === 0) {
-                return null;
-            }
             return wishlistResult[0].wishlist_id;
+        }
+        catch (error) {
+            await connection.rollback();
+            throw new ErrorAPI(500, (error as Error).message);
         }
         finally {
             connection.release();
@@ -35,7 +39,7 @@ export class WishlistRepository {
      * Voeg een product toe aan de wishlist van een gebruiker.
      * @param userId Het ID van de gebruiker.
      * @param productId Het ID van het product dat toegevoegd moet worden.
-     * @throws Error als er geen wishlist bestaat voor de gebruiker.
+     * @throws {ErrorAPI} 500 - Interne serverfout bij het toevoegen van een product aan de wishlist.
      */
     public async addProductToWishlist(userId: number, productId: number): Promise<void> {
         const connection: PoolConnection = await this.db.openConnection();
@@ -43,9 +47,6 @@ export class WishlistRepository {
             await connection.beginTransaction();
 
             const wishlistId: number | null = await this.getWishlistId(userId);
-            if (wishlistId === null) {
-                throw new Error("Wishlist bestaat niet voor deze gebruiker.");
-            }
 
             await this.db.query(
                 connection,
@@ -56,9 +57,9 @@ export class WishlistRepository {
 
             await connection.commit();
         }
-        catch (err) {
+        catch (error) {
             await connection.rollback();
-            throw err;
+            throw new ErrorAPI(500, (error as Error).message);
         }
         finally {
             connection.release();
@@ -66,23 +67,29 @@ export class WishlistRepository {
     }
 
     /**
-     * Haal alle producten uit de wishlist van een gebruiker op.
-     * @param userId Het ID van de gebruiker.
-     * @returns Een lijst van producten met hun ID, titel en prijs.
-     */
-    public async getWishlistProducts(userId: number): Promise<{ product_id: number; title: string; price: number }[]> {
+ * Haal alle producten uit de wishlist van een gebruiker op.
+ * @param userId Het ID van de gebruiker.
+ * @returns Een Promise met een lijst van producten met hun ID, titel en prijs.
+ * @throws {ErrorAPI} 500 - Interne serverfout bij het ophalen van de wishlist-producten.
+ */
+    public async getWishlistProducts(userId: number): Promise<WishlistProduct[]> {
         const connection: PoolConnection = await this.db.openConnection();
         try {
-            const result: { product_id: number; title: string; price: number }[] = await this.db.query<{ product_id: number; title: string; price: number }[]>(
+            const result: WishlistProduct[] = await this.db.query<WishlistProduct[]>(
                 connection,
-                `SELECT p.product_id, p.title, p.price
-                 FROM wishlist w
-                 JOIN wishlist_product wp ON wp.wishlist_id = w.wishlist_id
-                 JOIN product p ON p.product_id = wp.product_id
-                 WHERE w.user_id = ?`,
-                userId
+            `
+            SELECT p.product_id, p.title, p.price
+            FROM wishlist w
+            JOIN wishlist_product wp ON wp.wishlist_id = w.wishlist_id
+            JOIN product p ON p.product_id = wp.product_id
+            WHERE w.user_id = ?`,
+            userId
             );
             return result;
+        }
+        catch (error) {
+            await connection.rollback();
+            throw new ErrorAPI(500, (error as Error).message);
         }
         finally {
             connection.release();

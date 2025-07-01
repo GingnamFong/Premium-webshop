@@ -22,7 +22,7 @@ class CheckoutPageComponent extends HTMLElement {
 
         const element: HTMLElement = html`
             <div>
-                <webshop-navigation></webshop-navigation> <!-- Navigatie tonen -->
+                <webshop-navigation></webshop-navigation>
 
                 <div>
                     <h1>
